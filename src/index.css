@@ -601,15 +601,27 @@ html.high-contrast button:focus-visible {
   --color-border: #CBD5E1;
   --color-brand: #1769AA;
   --color-surface-soft: #E8F2FB;
+  /* Surface ramp mirroring the Audio & Documents reference page. The dark values
+     are the reference page's own hex, lifted into tokens so light mode gets a
+     matching ramp instead of the dark one showing through. */
+  --surface-page: #F3F7FC;
+  --surface-card: #FFFFFF;
+  --surface-control: #E8F2FB;
+  --surface-raised: #DCE9F7;
 }
 
-@layer utilities {
-  /* Theme-aware text. One class, both themes; the value comes from the token
-     ramp above, so a component never has to know which theme is active. */
-  .text-main { color: var(--color-text-main, #0B1220); }
-  .text-sub { color: var(--color-text-muted, #4A5A70); }
-  .text-faint { color: var(--color-text-faint, #64748B); }
-}
+/* Theme-aware text and surfaces. Deliberately NOT inside @layer utilities: a
+   layered rule loses to the utilities Tailwind generates after it, which is how
+   `text-main` kept being overridden by a hard-coded white left in the same
+   element. Unlayered wins, so the token is the one that paints.
+   One class works in both themes; the value comes from the token ramp above. */
+.text-main { color: var(--color-text-main, #0B1220); }
+.text-sub { color: var(--color-text-muted, #4A5A70); }
+.text-faint { color: var(--color-text-faint, #64748B); }
+.surface-page { background-color: var(--surface-page); }
+.surface-card { background-color: var(--surface-card); }
+.surface-control { background-color: var(--surface-control); }
+.surface-raised { background-color: var(--surface-raised); }
 
 :root:not(.dark) body,
 :root:not(.dark) #root {
@@ -1746,6 +1758,10 @@ textarea:not(.vision-ref *):focus {
   --color-text-main: #F4F7FC;
   --color-text-muted: #B3C1D2;
   --color-text-faint: #8FA0B6;
+  --surface-page: #0A2342;
+  --surface-card: #112C4F;
+  --surface-control: #17355C;
+  --surface-raised: #0D4778;
   --rf-tg-page: #17212B;
   --rf-tg-raised: #26323F;
   --rf-tg-inset: #0E1621;

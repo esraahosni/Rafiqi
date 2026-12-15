@@ -1723,13 +1723,15 @@ export default function AudioDocumentIntelligenceView({
                 announce(isAr ? tab.labelAr : L(tab.labelEn));
               }}
               title={isAr ? tab.labelAr : L(tab.labelEn)}
-              /* A tab is not a surface: no fill and no border in either state.
-                 The open one is weight and full-strength ink, the rest sit at
-                 90% strength. */
+              /* A tab is not a surface: no fill in either state. The open one is
+                 weight, full-strength ink and a brand underline drawn as an inset
+                 shadow so the bar does not shift; the rest sit on the secondary
+                 token. Both come from the theme tokens, so the bar reads on the
+                 light and the dark canvas alike. */
               className={`min-w-0 min-h-[48px] px-3 rounded-xl text-xs transition-all flex items-center justify-center gap-2 text-center leading-snug sm:shrink-0 sm:whitespace-nowrap cursor-pointer focus:ring-2 focus:ring-[#1769AA] border-0 bg-transparent ${
                 isSelected
-                  ? 'text-white font-extrabold'
-                  : 'text-white/90 font-semibold hover:text-white'
+                  ? 'text-main font-extrabold shadow-[inset_0_-2px_0_0_#1769AA]'
+                  : 'text-sub font-semibold hover:text-main'
               }`}
             >
               <tab.Icon className="w-4 h-4 shrink-0" aria-hidden="true" />

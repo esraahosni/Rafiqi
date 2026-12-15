@@ -21,15 +21,21 @@ function check(label: string, ok: boolean) {
   else { failed++; console.error(`✗ FAIL: ${label}`); }
 }
 
+// Every screen that renders inside the theme shell, plus the reference page: it
+// was excluded as "do not touch", and that is exactly how a white-on-white tab bar
+// shipped. Reference means do not redesign it, not do not test it.
 const THEMED_FILES = [
   'src/components/HomeDashboard.tsx',
   'src/components/GlobalHeader.tsx',
   'src/components/SectionToolBar.tsx',
+  'src/components/AudioDocumentIntelligenceView.tsx',
+  'src/components/DisabilityModeView.tsx',
+  'src/components/Sidebar.tsx',
 ];
 
 // A hard-coded text colour is allowed only when the same element carries its own
 // filled surface, or when the class is scoped to the dark theme.
-const FILLED = ['bg-[#1769AA]', 'bg-[#112C4F]', 'bg-[#0D4778]', 'bg-gradient', 'hover:bg-'];
+const FILLED = ['bg-[#1769AA]', 'bg-[#112C4F]', 'bg-[#0D4778]', 'surface-card', 'surface-control', 'surface-page', 'bg-gradient', 'hover:bg-'];
 const HARD_CODED = ['text-white', 'text-[#F8FAFC]'];
 
 for (const file of THEMED_FILES) {
