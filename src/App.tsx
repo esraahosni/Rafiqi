@@ -82,6 +82,46 @@ const DisabilityModeView = lazyWithRetry(() => import("./components/DisabilityMo
 import type { DisabilityTab } from "./components/DisabilityModeView";
 const Login = lazyWithRetry(() => import("./components/Login"));
 const Onboarding = lazyWithRetry(() => import("./components/Onboarding"));
+
+/**
+ * The preferences the onboarding wizard used to collect, with the safe defaults,
+ * written once on a first run so no screen reads an empty value. Settings and the
+ * header switch still change them.
+ */
+function seedFirstRunPreferences(language?: UserProfile['language']) {
+  try {
+    const defaults: Array<[string, string]> = [
+      ['rafiqi_language', language || detectDeviceLanguage()],
+      ['rafiqi_theme', 'dark'],
+      ['rafiqi_dialect', 'ar-EG'],
+      ['rafiqi_high_contrast', 'false'],
+      ['rafiqi_font_scale', 'medium'],
+      ['rafiqi_reduce_motion', 'false'],
+      ['rafiqi_speech_rate', '1'],
+      ['rafiqi_auto_speak', 'true'],
+      ['rafiqi_description_detail', 'balanced'],
+    ];
+    for (const [key, value] of defaults) {
+      if (window.localStorage.getItem(key) === null) window.localStorage.setItem(key, value);
+    }
+  } catch {}
+}
+
+/** The device's language, used on a first run now that no wizard asks for it. */
+function detectDeviceLanguage(): NonNullable<UserProfile['language']> {
+  if (typeof navigator === 'undefined') return 'Arabic';
+  const tag = (navigator.language || '').toLowerCase();
+  if (tag.startsWith('ar')) return 'Arabic';
+  if (tag.startsWith('fr')) return 'French';
+  if (tag.startsWith('es')) return 'Spanish';
+  if (tag.startsWith('de')) return 'German';
+  if (tag.startsWith('it')) return 'Italian';
+  if (tag.startsWith('pt')) return 'Portuguese';
+  if (tag.startsWith('ru')) return 'Russian';
+  if (tag.startsWith('zh')) return 'Chinese';
+  if (tag.startsWith('ja')) return 'Japanese';
+  return 'English';
+}
 const ProfilePage = lazyWithRetry(() => import("./components/ProfilePage"));
 const AdminDashboard = lazyWithRetry(() => import("./components/AdminDashboard"));
 const SupportCenter = lazyWithRetry(() => import("./components/SupportCenter"));
@@ -142,6 +182,8 @@ export default function App() {
   const [currentView, setCurrentView] = useState<AppView>(initialRouteRef.current.view);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
+  // One seed per mount: the first run writes its defaults once, never in a loop.
+  const seedingRef = useRef(false);
   // True once a profile snapshot has actually been applied for the current user.
   // Guards the "ignore our own pending writes" rule so it can only skip AFTER we
   // have real data — otherwise the very first snapshot can be skipped and the
@@ -1024,6 +1066,10 @@ export default function App() {
       field: 'General',
       accessibilityMode: 'None',
       questionScore: 0,
+      // First run seeds the language the wizard used to ask for, so every screen
+      // that reads it finds a value instead of undefined. The rest of the
+      // preferences live in local storage (see seedFirstRunPreferences below).
+      language: (data.language as UserProfile['language']) || detectDeviceLanguage(),
       name: user.displayName || user.email?.split('@')[0] || "User",
       country: userCountry && userCountry !== 'Unknown' ? userCountry : undefined,
       ...data,
@@ -1038,6 +1084,7 @@ export default function App() {
     try {
       localStorage.setItem(`rafiqi_profile_${user.uid}`, JSON.stringify(newProfile));
       localStorage.setItem(`rafiqi_onboarded_${user.uid}`, 'true');
+      seedFirstRunPreferences(newProfile.language);
     } catch {}
 
     const cleanedProfile = cleanDataForFirestore(newProfile);
@@ -1190,9 +1237,24 @@ export default function App() {
     );
   }
 
-  // If user exists but no profile, show Onboarding
+  // There is no onboarding wizard: a first run seeds the defaults above and goes
+  // straight to the app. The screen below is the same sync state the app already
+  // shows while the profile loads.
   if (!profile || !profile.onboardingComplete) {
-    return <Onboarding user={user} onComplete={handleOnboardingComplete} />;
+    if (!seedingRef.current) {
+      seedingRef.current = true;
+      void handleOnboardingComplete({});
+    }
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center" role="status" aria-live="polite">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="w-10 h-10 text-primary animate-spin" aria-hidden="true" />
+          <p className="text-slate-400 font-mono text-xs uppercase tracking-[0.3em] animate-pulse">
+            Setting things up...
+          </p>
+        </div>
+      </div>
+    );
   }
 
   const renderView = () => {
