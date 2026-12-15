@@ -83,7 +83,6 @@ const VisionCompanionView = lazyWithRetry(() => import("./components/VisionCompa
 const DisabilityModeView = lazyWithRetry(() => import("./components/DisabilityModeView"));
 import type { DisabilityTab } from "./components/DisabilityModeView";
 const Login = lazyWithRetry(() => import("./components/Login"));
-const Onboarding = lazyWithRetry(() => import("./components/Onboarding"));
 const ProfilePage = lazyWithRetry(() => import("./components/ProfilePage"));
 const AdminDashboard = lazyWithRetry(() => import("./components/AdminDashboard"));
 const SupportCenter = lazyWithRetry(() => import("./components/SupportCenter"));
@@ -148,12 +147,39 @@ export default function App() {
   // "no profile yet", which used to flash the setup wizard. Hold the wizard back
   // for a moment and show the loading state instead; a genuinely new account just
   // sees the spinner a little longer before the wizard opens.
-  const [onboardingGraceElapsed, setOnboardingGraceElapsed] = useState(false);
+  // The setup wizard was removed from the flow: a signed-in user without a stored
+  // profile gets the app's defaults immediately, written under the same keys the
+  // rest of the app reads (`rafiqi_profile_<uid>`, `rafiqi_onboarded_<uid>`), and
+  // lands on the home screen. Settings stay editable afterwards as before.
+  const defaultProfileSeededRef = useRef(false);
   useEffect(() => {
-    if (!user || profile?.onboardingComplete) { setOnboardingGraceElapsed(false); return; }
-    const t = setTimeout(() => setOnboardingGraceElapsed(true), 3000);
-    return () => clearTimeout(t);
-  }, [user, profile]);
+    if (!user || profileLoading || defaultProfileSeededRef.current) return;
+    if (profile?.onboardingComplete) return;
+    defaultProfileSeededRef.current = true;
+    const defaults = {
+      uid: user.uid,
+      email: (user.email || '').trim(),
+      name: user.displayName || user.email?.split('@')[0] || 'User',
+      language: 'Arabic',
+      role: 'Student',
+      educationLevel: 'University',
+      field: 'General',
+      accessibilityMode: 'None',
+      accountPath: 'Normal',
+      level: 'Intermediate',
+      points: 0,
+      questionScore: 0,
+      onboardingComplete: true,
+    } as UserProfile;
+    try {
+      localStorage.setItem(`rafiqi_profile_${user.uid}`, JSON.stringify(defaults));
+      localStorage.setItem(`rafiqi_onboarded_${user.uid}`, 'true');
+    } catch {}
+    setProfile(defaults);
+    const targetView: AppView = isAccessibilityUser(defaults) ? 'disability' : 'chat';
+    setCurrentView(targetView);
+    window.history.replaceState(null, '', `#${targetView}`);
+  }, [user, profile, profileLoading]);
   // True once a profile snapshot has actually been applied for the current user.
   // Guards the "ignore our own pending writes" rule so it can only skip AFTER we
   // have real data — otherwise the very first snapshot can be skipped and the
@@ -1262,7 +1288,7 @@ export default function App() {
   // Also wait for the first profile snapshot before rendering anything behind it.
   // Without this a returning user sees the five-step setup wizard flash (and, before
   // the language fix, in the wrong language) while the profile is still loading.
-  if (loading || profileLoading || (user && !profileAppliedRef.current && !profileSyncFailed) || (user && !profile?.onboardingComplete && !profileSyncFailed && !onboardingGraceElapsed)) {
+  if (loading || profileLoading || (user && !profileAppliedRef.current && !profileSyncFailed)) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center" role="status" aria-live="polite">
           <div className="flex flex-col items-center gap-4">
@@ -1316,11 +1342,6 @@ export default function App() {
         </div>
       </div>
     );
-  }
-
-  // If user exists but no profile, show Onboarding
-  if (!profile || !profile.onboardingComplete) {
-    return <Onboarding user={user} onComplete={handleOnboardingComplete} />;
   }
 
   const renderView = () => {
