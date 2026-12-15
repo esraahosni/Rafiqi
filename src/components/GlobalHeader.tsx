@@ -327,6 +327,22 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
 
         {/* Dynamic Breadcrumbs — not on the home page: it would repeat the section
             name the cards already carry. */}
+        {/* One bar on every screen: on phones the bar carries the page title and
+            the way back, since the pages no longer render a second header. */}
+        {!isHome && (
+          <button
+            type="button"
+            onClick={() => { if (typeof window !== 'undefined') window.history.back(); }}
+            aria-label={t('Go back', 'الرجوع')}
+            className="sm:hidden min-h-[44px] min-w-[44px] -ms-1 p-2 rounded-xl text-sub hover:text-accent flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+          >
+            <ChevronRight className={`w-5 h-5 ${isAr ? '' : 'rotate-180'}`} aria-hidden="true" />
+          </button>
+        )}
+        <span className="sm:hidden flex-1 min-w-0 truncate text-sm font-extrabold text-main" title={breadcrumbs.sectionTitle}>
+          {breadcrumbs.subTab || breadcrumbs.sectionTitle}
+        </span>
+
         {!isHome && (
         <nav aria-label={t('Breadcrumbs', 'مسار الصفحة')} className="max-sm:hidden flex items-center gap-1.5 text-xs sm:text-sm font-bold min-w-0 overflow-hidden">
           <button

@@ -1666,23 +1666,9 @@ export default function AudioDocumentIntelligenceView({
         {announceText}
       </div>
 
-      {/* Top Header: back, title, tool switcher, "..." menu */}
-      <header className="px-3 sm:px-4 py-2.5 border-b border-[#1769AA]/30 bg-transparent flex items-center gap-2">
-        {onNavigateBack && (
-          <button
-            type="button"
-            onClick={onNavigateBack}
-            aria-label={isAr ? 'الرجوع للقائمة السابقة' : L('Navigate back')}
-            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised hover:bg-[#1769AA]/20 text-accent border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
-          >
-            <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
-          </button>
-        )}
-        <span className="hidden"><BrandLogo size="sm" /></span>
-        <h1 className="flex-1 min-w-0 truncate text-base font-bold text-main">
-          <span>{isAr ? 'الصوت والمستندات' : L('Audio & Documents')}</span>
-          <span className="hidden">{isAr ? 'رفيقي — ذكاء الصوت والمستندات' : L('Rafiqi — Audio & Document Intelligence')}</span>
-        </h1>
+      {/* The page title and the way back live in the single global bar; only the
+          page-specific actions stay here, as a slim row without its own surface. */}
+      <header className="px-3 sm:px-4 py-1 flex items-center justify-end gap-2">
         <ToolSwitcherSlot />
         <HeaderMenu
           ariaLabel={isAr ? 'المزيد' : L('More actions')}
@@ -1698,7 +1684,7 @@ export default function AudioDocumentIntelligenceView({
             },
           ]}
         />
-      </header>
+            </header>
 
       {/* 4 Accessible Module Navigation Tabs */}
       <nav

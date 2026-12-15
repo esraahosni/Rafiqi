@@ -312,12 +312,6 @@ const VoiceNavigationView: React.FC<VoiceNavigationViewProps> = ({ profile, isAr
   return (
     <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
-        <header className="space-y-1">
-          <h1 className="text-3xl font-black">{isArabic ? 'التنقل بالصوت' : L('Voice navigation')}</h1>
-          <p className="text-base text-sky-800 dark:text-sky-300 font-semibold" role="note">
-            {isArabic ? MOBILITY_SAFETY_DISCLAIMER_AR : L(MOBILITY_SAFETY_DISCLAIMER_EN)}
-          </p>
-        </header>
 
         {geoError && (
           <p role="alert" className="rounded-2xl bg-red-50 dark:bg-red-900/60 border border-red-500 text-red-900 dark:text-white p-4 text-lg font-bold">

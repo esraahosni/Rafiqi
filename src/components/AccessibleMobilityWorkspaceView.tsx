@@ -475,19 +475,12 @@ export default function AccessibleMobilityWorkspaceView({
       </div>
 
       {/* ── HEADER ── */}
+
       <header
         role="banner"
-        className="flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 surface-control/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
+        className="flex items-center justify-end gap-2 px-3 sm:px-6 py-1"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <button
-            type="button"
-            onClick={onNavigateBack}
-            aria-label={localize(profile.language, 'Back to Move & Explore Section', 'الرجوع لقسم الحركة والاستكشاف')}
-            className="min-h-[48px] min-w-[48px] p-2.5 rounded-xl surface-raised hover:bg-[#1769AA]/20 text-accent border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
-          >
-            <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
-          </button>
           {onMenuClick && (
             <button
               type="button"
@@ -510,17 +503,7 @@ export default function AccessibleMobilityWorkspaceView({
                 {localize(profile.language, 'Safety Critical Zone', 'منطقة حساسة للأمان')}
               </span>
             </div>
-            <h1 className="text-base sm:text-lg font-black text-main truncate">
-              <span>{localize(profile.language, 'Mobility & Places', 'الحركة والأماكن')}</span>
-              <span className="hidden">
-                {localize(
-                  profile.language,
-                  'Mobility, Places & Public Transport Assistant',
-                  'مساعد الحركة واستكشاف الأماكن والنقل الميسر'
-                )}
-              </span>
-            </h1>
-          </div>
+            </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">

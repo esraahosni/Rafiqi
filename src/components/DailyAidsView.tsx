@@ -93,14 +93,6 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
   return (
     <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
-        <header className="space-y-1">
-          <h1 className="text-3xl font-black">{isArabic ? 'التذكيرات والمساعدات اليومية' : L('Daily reminders and aids')}</h1>
-          <p className="text-base text-slate-700 dark:text-slate-300" role="note">
-            {isArabic
-              ? 'التذكيرات بتشتغل لما التطبيق مفتوح. المتصفح مش بيقدر يصحيك لو الشاشة مقفولة — للمنبه الأساسي استخدم منبه الموبايل.'
-              : L('Reminders fire while the app is open. A browser cannot wake you with the screen off — use the phone alarm for critical wake-ups.')}
-          </p>
-        </header>
 
         {/* Quick answers */}
         <div className="grid grid-cols-2 gap-3">

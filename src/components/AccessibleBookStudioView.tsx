@@ -420,6 +420,7 @@ export default function AccessibleBookStudioView({
       className={`rf-field-page flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 text-main`}
     >
       {/* ── TOP HEADER ── */}
+
       <header
         className={`px-4 py-2.5 sm:px-6 sm:py-3 border-b backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 z-20 transition-colors duration-300 ${
           isDarkMode
@@ -427,7 +428,7 @@ export default function AccessibleBookStudioView({
             : 'border-stone-200/90 bg-white/95 text-stone-900 shadow-sm'
         }`}
       >
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        <div className="flex items-center justify-end gap-2 px-3 sm:px-6 py-1">
           <div className="hidden">
             <Breadcrumbs
               items={getRouteBreadcrumbs({ view: 'book_studio' }, profile?.language)}
@@ -439,24 +440,6 @@ export default function AccessibleBookStudioView({
               isDarkMode={isDarkMode}
             />
           </div>
-          {onNavigateBack && (
-            <button
-              type="button"
-              onClick={onNavigateBack}
-              aria-label={isArLocale ? 'الرجوع للوحة الميزات' : L('Back')}
-              className={`min-h-[44px] min-w-[44px] p-2.5 rounded-xl border flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
-                isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-accent' : 'bg-stone-100 border-stone-200 text-accent'
-              }`}
-            >
-              <ArrowLeft className={`w-5 h-5 ${isArLocale ? 'rotate-180' : ''}`} />
-            </button>
-          )}
-          <h1 className="font-black text-base leading-tight truncate">
-            <span>{localize(profile?.language, 'Book Studio', 'استوديو الكتب')}</span>
-            <span className="hidden">
-              {localize(profile?.language, 'Accessible Book & Document Studio', 'استوديو الكتب والمستندات التعليمية الميسرة')}
-            </span>
-          </h1>
           <p className="hidden">
             {localize(
               profile?.language,

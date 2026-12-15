@@ -378,20 +378,12 @@ ${incomingMessageText}`;
       </div>
 
       {/* ── HEADER ── */}
+
       <header
         role="banner"
-        className="flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 surface-control/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
+        className="flex items-center justify-end gap-2 px-3 sm:px-6 py-1"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <button
-            type="button"
-            onClick={onNavigateBack}
-            aria-label={localize(profile.language, 'Back to Move & Explore', 'الرجوع للقسم السابق')}
-            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised border border-[#24476F] text-sub hover:text-white hover:border-[#1769AA] transition-all cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
-          >
-            <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
-          </button>
-
           <button
             type="button"
             onClick={onMenuClick}
@@ -413,11 +405,7 @@ ${incomingMessageText}`;
                 </span>
               )}
             </div>
-            <h1 className="text-base sm:text-lg font-black text-main truncate">
-              <span>{localize(profile.language, 'Communication', 'التواصل')}</span>
-              <span className="hidden">{localize(profile.language, 'Accessible Communication Assistant', 'مساعد التواصل الشامل')}</span>
-            </h1>
-          </div>
+            </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">

@@ -203,15 +203,6 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
   return (
     <div className="flex-1 w-full h-full overflow-y-auto bg-white text-slate-900 dark:bg-slate-950 dark:text-main" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
-        <header>
-          <h1 className="text-3xl font-black flex items-center gap-2">
-            <Users className="w-8 h-8" aria-hidden="true" />
-            {isArabic ? 'الأشخاص المعروفين' : L('Known people')}
-          </h1>
-          <p className="text-base text-slate-700 dark:text-slate-300">
-            {isArabic ? `${people.length} مسجل على الجهاز ده فقط` : `${people.length} saved on this device only`}
-          </p>
-        </header>
 
         <video ref={videoRef} className="w-full rounded-2xl bg-black aspect-video" muted playsInline aria-hidden="true" />
 
