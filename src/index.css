@@ -24,7 +24,7 @@
   --color-rafiqi-primary: #1769AA;
   --color-rafiqi-primary-dark: #0D4778;
   --color-rafiqi-primary-light: #EAF4FC;
-  --color-rafiqi-primary-muted: #2789D8;
+  --color-rafiqi-primary-muted: #A6D4FA;
   --color-rafiqi-bg: #F5F9FD;
   --color-rafiqi-bg-dark: #0B1220;
   --color-rafiqi-surface-dark: #152238;
@@ -2563,13 +2563,13 @@ html.dark .rf-field-page :is(div, section, article, aside, form, ul, li):is(
 /* Rafiqi blue replaces the inherited violet gradient on primary actions and icon tiles. */
 .rf-accent-solid {
   background-color: #1769AA !important;
-  background-image: linear-gradient(135deg, #2789D8 0%, #1769AA 58%, #0D4778 100%) !important;
+  background-image: linear-gradient(135deg, #1769AA 0%, #0D4778 100%) !important;
   color: #FFFFFF !important;
 }
 
 .rf-accent-glyph {
   background-color: #2789D8 !important;
-  background-image: linear-gradient(135deg, #2789D8 0%, #4B9FE1 100%) !important;
+  background-image: linear-gradient(135deg, #1769AA 0%, #2789D8 100%) !important;
   color: #FFFFFF !important;
 }
 
