@@ -748,7 +748,7 @@ export default function AccessibleProductivityWorkspaceView({
       {/* ── HEADER & NAVIGATION ── */}
       <header
         role="banner"
-        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 surface-control/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
+        className="flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 surface-control/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <button
@@ -885,7 +885,7 @@ export default function AccessibleProductivityWorkspaceView({
         role="tabpanel"
         aria-labelledby={`tool-tab-${activeTool}`}
         tabIndex={-1}
-        className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-5 pb-24 space-y-4"
+        className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-5 pb-8 space-y-4"
       >
         {/* ═════════════════════════════════════════════════════════════════════
             1. VOICE DOCUMENT CREATION TAB

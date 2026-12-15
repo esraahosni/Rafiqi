@@ -255,7 +255,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
   return (
     // pb-40 clears the fixed chrome at the bottom of the phone: the voice dock sits
-    // 12px + safe area off the floor and is ~56px tall, so 96px (pb-24) let the last
+    // voice dock now sits in the flow, so only normal page padding is needed; the last
     // card slide under it (Esraa, Dec 2026). The two section headings carry
     // scroll-mt-24 so a jump to them never lands beneath the sticky header.
     <div className="max-w-6xl mx-auto pb-40 space-y-7 sm:space-y-9 text-start">

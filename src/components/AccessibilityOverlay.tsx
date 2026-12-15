@@ -708,7 +708,7 @@ export default function AccessibilityOverlay({
         onClick={() => toggleControlsHidden(false)}
         title={localize(profile.language, "Show accessibility controls", "إظهار أدوات الإتاحة")}
         aria-label={localize(profile.language, "Show accessibility controls", "إظهار أدوات الإتاحة")}
-        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:surface-control/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[#24476F] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[#24476F] active:scale-95 pointer-events-auto transition-all"
+        className="relative z-50 w-12 h-12 rounded-full bg-white/95 dark:surface-control/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[#24476F] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[#24476F] active:scale-95 pointer-events-auto transition-all"
       >
         <Eye className="w-5 h-5" />
       </button>
@@ -728,7 +728,7 @@ export default function AccessibilityOverlay({
       }}
       dragElastic={0.2}
       dragMomentum={false}
-      className="fixed bottom-32 start-4 md:bottom-28 md:start-24 z-50 flex flex-col gap-6 pointer-events-none max-w-[calc(100vw-1.5rem)]"
+      className="relative z-50 flex flex-col gap-6 pointer-events-none max-w-[calc(100vw-1.5rem)] mx-3 my-3"
     >
       {/* Hide all accessibility controls */}
       <button

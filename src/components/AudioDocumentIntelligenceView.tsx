@@ -1747,7 +1747,7 @@ export default function AudioDocumentIntelligenceView({
       <div
         role="region"
         aria-label="Audio and documents workspace"
-        className="flex-1 p-3 sm:p-4 pb-24 max-w-6xl mx-auto w-full space-y-4"
+        className="flex-1 p-3 sm:p-4 pb-8 max-w-6xl mx-auto w-full space-y-4"
       >
 
         {/* ═══════════════════════════════════════════════════════════════

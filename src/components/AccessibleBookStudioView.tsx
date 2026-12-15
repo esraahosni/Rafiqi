@@ -562,7 +562,7 @@ export default function AccessibleBookStudioView({
 
       {/* ── MAIN WORKSPACE CONTENT ── */}
       <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-4 lg:p-5">
-        <div className="max-w-5xl mx-auto space-y-4 pb-24">
+        <div className="max-w-5xl mx-auto space-y-4 pb-8">
 
           {/* ═════════════════════════════════════════════════════════════════
               STEP 1: INPUT, IMPORT & EDUCATIONAL METADATA

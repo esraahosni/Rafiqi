@@ -246,8 +246,7 @@ const GlobalVoiceControls: React.FC<GlobalVoiceControlsProps> = ({ profile, isAr
         role="region"
         aria-label={isArabic ? 'التحكم الصوتي' : L('Voice control')}
         data-voice-dock
-        className="fixed end-3 z-[60] pointer-events-none"
-        style={{ bottom: 'var(--rafiqi-voice-bottom, calc(12px + env(safe-area-inset-bottom, 0px)))' }}
+        className="relative z-[60] mx-auto my-3 pointer-events-none"
       >
       <button
         type="button"
