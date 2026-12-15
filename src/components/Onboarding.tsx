@@ -48,7 +48,28 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Preference states
-  const [language, setLanguage] = useState<LanguagePreference>('Arabic');
+  // The language step is gone: the device decides the first language unless a
+  // preference is already saved. The header switch still changes it by hand.
+  const [language, setLanguage] = useState<LanguagePreference>(() => {
+    try {
+      const saved = typeof window !== 'undefined' ? window.localStorage.getItem('rafiqi_language') : null;
+      if (saved) return saved as LanguagePreference;
+    } catch {}
+    if (typeof navigator !== 'undefined') {
+      const tag = (navigator.language || '').toLowerCase();
+      if (tag.startsWith('ar')) return 'Arabic';
+      if (tag.startsWith('fr')) return 'French';
+      if (tag.startsWith('es')) return 'Spanish';
+      if (tag.startsWith('de')) return 'German';
+      if (tag.startsWith('it')) return 'Italian';
+      if (tag.startsWith('pt')) return 'Portuguese';
+      if (tag.startsWith('ru')) return 'Russian';
+      if (tag.startsWith('zh')) return 'Chinese';
+      if (tag.startsWith('ja')) return 'Japanese';
+      return 'English';
+    }
+    return 'Arabic';
+  });
   const [dialect, setDialect] = useState<'ar-EG' | 'ar-MSA' | 'en-US'>('ar-EG');
   const [themeMode, setThemeMode] = useState<ThemeMode>('system');
   const [highContrast, setHighContrast] = useState(false);
@@ -82,7 +103,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
   }, [fontSizeScale, highContrast, reduceMotion]);
 
   const handleNextStep = () => {
-    setStep((prev) => Math.min(5, prev + 1));
+    setStep((prev) => Math.min(4, prev + 1));
   };
 
   const handlePrevStep = () => {
@@ -155,129 +176,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
     }
   };
 
-  // ── Step 1: Language & Dialect Preferences ──────────────────────────────────
-  const renderLanguageStep = () => (
-    <motion.div
-      key="step-1"
-      initial={{ opacity: 0, y: 15 }} 
-      animate={{ opacity: 1, y: 0 }} 
-      exit={{ opacity: 0, y: -15 }}
-      className="flex flex-col gap-6 w-full max-w-lg"
-    >
-      <div className="space-y-2 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] flex items-center justify-center mx-auto mb-2">
-          <Globe className="w-6 h-6" />
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          {t('Language & Dialect', 'اللغة واللهجة المفضّلة')}
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-[#94A3B8]">
-          {t('Choose how Rafiqi reads, speaks, and interacts with you.', 'اختر لغة وتفضيل التفاعل الصوتي والقراءة في رفيقي.')}
-        </p>
-      </div>
-
-      {/* Language Selection */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {[
-          { id: 'Arabic', label: 'العربية', badge: 'موصى به' },
-          { id: 'English', label: 'English', badge: 'Full Support' },
-          { id: 'French', label: 'Français', badge: 'Support complet' },
-        ].map((langOpt) => (
-          <button
-            key={langOpt.id}
-            type="button"
-            onClick={() => setLanguage(langOpt.id as LanguagePreference)}
-            className={`min-h-[48px] p-4 rounded-xl border-2 transition-all flex items-center justify-between cursor-pointer ${
-              language === langOpt.id
-                ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] font-bold shadow-xs'
-                : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-700 dark:text-slate-300 hover:border-[var(--color-primary)]/40'
-            }`}
-          >
-            <span className="text-sm font-bold">{langOpt.label}</span>
-            {language === langOpt.id && <Check className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />}
-          </button>
-        ))}
-      </div>
-
-      {/* Dialect Selection (for Arabic) */}
-      {isRtl && (
-        <div className="space-y-2 text-start">
-          <label className="text-xs font-bold text-slate-700 dark:text-[#F8FAFC]">
-            {t('Arabic Dialect / Variety', 'التنوع اللغوي المفضل')}
-          </label>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => setDialect('ar-EG')}
-              className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex flex-col gap-1 ${
-                dialect === 'ar-EG'
-                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
-                  : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              <span>اللهجة المصرية</span>
-              <span className="text-xs font-normal text-slate-500 dark:text-[#94A3B8]">شروحات وأوصاف مبسطة ودارجة</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setDialect('ar-MSA')}
-              className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex flex-col gap-1 ${
-                dialect === 'ar-MSA'
-                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
-                  : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              <span>الفصحى المعاصرة</span>
-              <span className="text-xs font-normal text-slate-500 dark:text-[#94A3B8]">لغة رسمية وأكاديمية دقيقة</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Speech Voice & Audio Preview */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[var(--color-midnight-surface)] border border-slate-200 dark:border-[var(--color-midnight-border)] text-start space-y-3 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Volume2 className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
-            <span className="text-xs font-bold text-slate-900 dark:text-white">
-              {t('Speech & Voice Preview', 'الصوت والنطق الصوتي')}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              const testPhrase = isRtl
-                ? (dialect === 'ar-EG' ? 'أهلاً بك في رفيقي. كل ميزات الإتاحة جاهزة لمساعدتك.' : 'أهلاً بك في رفيقي. جميع ميزات الإتاحة والتيسير جاهزة لدعمك.')
-                : 'Welcome to Rafiqi. Your accessibility companion is ready.';
-              speak(testPhrase, language as any);
-            }}
-            className="px-3 py-1.5 rounded-xl bg-[var(--color-primary)] text-white text-xs font-bold hover:bg-[var(--color-primary-press)] transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
-          >
-            <Volume2 className="w-3.5 h-3.5" />
-            <span>{t('Test Voice', 'تجربة الصوت')}</span>
-          </button>
-        </div>
-        <p className="text-xs text-slate-500 dark:text-[#94A3B8] leading-relaxed">
-          {t(
-            'Rafiqi vocalizes visual scenes, reads books, and announces actions in your preferred dialect.',
-            'يقوم رفيقي بنطق أوصاف المشاهد وقراءة الكتب والمستندات وإعلان التنبيهات بلهجتك وصوتك المفضل.'
-          )}
-        </p>
-      </div>
-
-      {/* Navigation Buttons */}
-      <button
-        type="button"
-        onClick={handleNextStep}
-        className="w-full min-h-[48px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[var(--color-primary)]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-      >
-        <span>{t('Continue to Display Settings', 'المتابعة لإعدادات العرض')}</span>
-        <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-      </button>
-    </motion.div>
-  );
-
-  // ── Step 2: Display & Appearance Preferences ─────────────────────────────────
+  // ── Step 1: Display & Appearance Preferences ─────────────────────────────────
   const renderDisplayStep = () => (
     <motion.div
       key="step-2"
@@ -418,7 +317,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
     </motion.div>
   );
 
-  // ── Step 3: Audio & Communication Preferences ────────────────────────────────
+  // ── Step 2: Audio & Communication Preferences ────────────────────────────────
   const renderAudioStep = () => (
     <motion.div
       key="step-3"
@@ -542,7 +441,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
     </motion.div>
   );
 
-  // ── Step 4: Optional Assistive Mode (Non-mandatory!) ──────────────────────────
+  // ── Step 3: Optional Assistive Mode (Non-mandatory!) ──────────────────────────
   const renderAssistiveModeStep = () => (
     <motion.div
       key="step-4"
@@ -662,7 +561,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
     </motion.div>
   );
 
-  // ── Step 5: Review & Ready Step ──────────────────────────────────────────────
+  // ── Step 4: Review & Ready Step ──────────────────────────────────────────────
   const renderReadyStep = () => (
     <motion.div
       key="step-5"
@@ -807,15 +706,14 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
         </button>
       </div>
 
-      {/* Progressive Step Progress Indicator (5 Steps) */}
+      {/* Progressive Step Progress Indicator (4 steps: language is the device's, not a question) */}
       <div className="w-full max-w-lg mb-8">
         <div className="flex items-center justify-between">
           {[
-            { id: 1, label: t('Language', 'اللغة') },
-            { id: 2, label: t('Display', 'المظهر') },
-            { id: 3, label: t('Audio', 'الصوت') },
-            { id: 4, label: t('Mode', 'النمط') },
-            { id: 5, label: t('Done', 'البدء') },
+            { id: 1, label: t('Display', 'المظهر') },
+            { id: 2, label: t('Audio', 'الصوت') },
+            { id: 3, label: t('Mode', 'النمط') },
+            { id: 4, label: t('Done', 'البدء') },
           ].map((s, i, arr) => (
             <div key={s.id} className="flex items-center flex-1 last:flex-none">
               <div className="flex flex-col items-center relative">
@@ -851,11 +749,10 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       {/* Main Step Content Carousel / Animated Switch */}
       <div className="flex flex-col items-center justify-center w-full flex-1 max-w-lg mb-8">
         <AnimatePresence mode="wait">
-          {step === 1 && renderLanguageStep()}
-          {step === 2 && renderDisplayStep()}
-          {step === 3 && renderAudioStep()}
-          {step === 4 && renderAssistiveModeStep()}
-          {step === 5 && renderReadyStep()}
+          {step === 1 && renderDisplayStep()}
+          {step === 2 && renderAudioStep()}
+          {step === 3 && renderAssistiveModeStep()}
+          {step === 4 && renderReadyStep()}
         </AnimatePresence>
       </div>
 

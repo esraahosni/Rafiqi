@@ -237,16 +237,15 @@ export async function runPhase2AuthAndOnboardingVerification(): Promise<{
     'Onboarding.tsx must guarantee universal access without requiring medical proof or disability disclosure'
   );
 
-  // Step 1: Language & Dialect preferences
+  // Language is the device's now: the flow has no language step, and the Arabic
+  // dialect default is still carried so speech reads the right Arabic.
   assert(
-    onboardingCode.includes('ar-EG') && onboardingCode.includes('ar-MSA'),
-    'Onboarding.tsx must offer Egyptian Arabic (ar-EG) and Modern Standard Arabic (ar-MSA) dialect options'
+    onboardingCode.includes("'ar-EG'") && onboardingCode.includes("'ar-MSA'"),
+    'Onboarding.tsx keeps the Arabic dialect default the flow depends on'
   );
-
-  // Audio test voice feature
   assert(
-    onboardingCode.includes('Test Voice') || onboardingCode.includes('تجربة الصوت'),
-    'Onboarding.tsx must provide a voice testing feature during language selection'
+    !onboardingCode.includes('renderLanguageStep'),
+    'Onboarding.tsx no longer asks the language as a step; the header switch owns it'
   );
 
   // Step 2: Display & Appearance (Theme, High Contrast, Font Scaling, Reduce Motion)
