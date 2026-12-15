@@ -90,16 +90,17 @@ const Onboarding = lazyWithRetry(() => import("./components/Onboarding"));
  */
 function seedFirstRunPreferences(language?: UserProfile['language']) {
   try {
+    // The real keys the screens read, with the values they expect. The theme key
+    // is left alone on purpose: no key means "follow the system", which is what
+    // the theme control already treats as its default.
     const defaults: Array<[string, string]> = [
       ['rafiqi_language', language || detectDeviceLanguage()],
-      ['rafiqi_theme', 'dark'],
-      ['rafiqi_dialect', 'ar-EG'],
       ['rafiqi_high_contrast', 'false'],
       ['rafiqi_font_scale', 'medium'],
       ['rafiqi_reduce_motion', 'false'],
-      ['rafiqi_speech_rate', '1'],
-      ['rafiqi_auto_speak', 'true'],
-      ['rafiqi_description_detail', 'balanced'],
+      ['rafiqi_settings_voice', 'default'],
+      ['rafiqi_vision_speech_rate', '1'],
+      ['rafiqi_vision_detail_level', 'balanced'],
     ];
     for (const [key, value] of defaults) {
       if (window.localStorage.getItem(key) === null) window.localStorage.setItem(key, value);
