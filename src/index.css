@@ -24,12 +24,12 @@
   --color-rafiqi-primary: #1769AA;
   --color-rafiqi-primary-dark: #0D4778;
   --color-rafiqi-primary-light: #EAF4FC;
-  --color-rafiqi-primary-muted: #4B9FE1;
+  --color-rafiqi-primary-muted: #2789D8;
   --color-rafiqi-bg: #F5F9FD;
-  --color-rafiqi-bg-dark: #0A2342;
-  --color-rafiqi-surface-dark: #112C4F;
-  --color-rafiqi-surface-elevated: #17355C;
-  --color-rafiqi-border-dark: #24476F;
+  --color-rafiqi-bg-dark: #0B1220;
+  --color-rafiqi-surface-dark: #152238;
+  --color-rafiqi-surface-elevated: #1C2C43;
+  --color-rafiqi-border-dark: #29394F;
   --color-rafiqi-success: #16845B;
   --color-rafiqi-warning: #0C5A8F;
   --color-rafiqi-error: #C43D4D;
@@ -47,12 +47,12 @@
   --color-rafiqi-text-secondary: #4B5C74;
   --color-rafiqi-border-light: #DCE7F3;
   
-  --color-rafiqi-bg-dark: #0A2342;
-  --color-rafiqi-surface-dark: #112C4F;
-  --color-rafiqi-surface-elevated: #17355C;
+  --color-rafiqi-bg-dark: #0B1220;
+  --color-rafiqi-surface-dark: #152238;
+  --color-rafiqi-surface-elevated: #1C2C43;
   --color-rafiqi-text-dark-primary: #F8FAFC;
-  --color-rafiqi-text-dark-secondary: #94A3B8;
-  --color-rafiqi-border-dark: #24476F;
+  --color-rafiqi-text-dark-secondary: #B3C1D2;
+  --color-rafiqi-border-dark: #29394F;
 
   --color-rafiqi-focus: #0284C7;
 
@@ -2515,4 +2515,101 @@ html.dark .rf-field-page :is(div, section, article, aside, form, ul, li):is(
     [class*="text-slate-300"], [class*="text-slate-400"]
   ):not([class*=" bg-"] *, [class^="bg-"] *) {
   color: inherit !important;
+}
+
+
+/* ==========================================================================
+   RAFIQI VISUAL POLISH — PREMIUM MIDNIGHT / BALANCED BLUE
+   Scoped to the shared page field, cards and chrome. No layout or IA changes.
+   ========================================================================== */
+
+/* One quiet blue identity in both themes; remove the legacy indigo/violet wash. */
+.rf-field {
+  background-color: #F3F7FC !important;
+  background-image:
+    radial-gradient(90% 70% at 8% 0%, rgba(39, 137, 216, 0.10) 0%, transparent 72%),
+    radial-gradient(80% 65% at 100% 100%, rgba(23, 105, 170, 0.07) 0%, transparent 72%),
+    linear-gradient(155deg, #F3F7FC 0%, #EDF4FB 55%, #EAF2FA 100%) !important;
+}
+
+.dark .rf-field {
+  background-color: #0B1220 !important;
+  background-image:
+    radial-gradient(100% 75% at 8% 0%, rgba(39, 137, 216, 0.18) 0%, transparent 70%),
+    radial-gradient(85% 70% at 100% 100%, rgba(13, 71, 120, 0.16) 0%, transparent 72%),
+    linear-gradient(155deg, #0B1220 0%, #101C2D 54%, #0D1B2B 100%) !important;
+}
+
+/* The home and tool cards share one deliberate surface hierarchy. */
+.rf-card-glass.rf-card-glass.rf-card-glass,
+.rf-card-surface.rf-card-surface.rf-card-surface {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  background-image: none !important;
+  color: #0B1220 !important;
+  border: 1px solid rgba(207, 220, 235, 0.92) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 10px 24px -16px rgba(15, 23, 42, 0.18) !important;
+  backdrop-filter: none;
+}
+
+.dark .rf-card-glass.rf-card-glass.rf-card-glass,
+.dark .rf-card-surface.rf-card-surface.rf-card-surface {
+  background-color: rgba(21, 34, 56, 0.97) !important;
+  background-image: none !important;
+  color: #F4F7FC !important;
+  border: 1px solid #29394F !important;
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.62), 0 1px 2px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Rafiqi blue replaces the inherited violet gradient on primary actions and icon tiles. */
+.rf-accent-solid {
+  background-color: #1769AA !important;
+  background-image: linear-gradient(135deg, #2789D8 0%, #1769AA 58%, #0D4778 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.rf-accent-glyph {
+  background-color: #2789D8 !important;
+  background-image: linear-gradient(135deg, #2789D8 0%, #4B9FE1 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* Chrome controls: crisp in light mode, quiet navy glass in dark mode. */
+.rf-chrome-glass {
+  --rf-ctl-glass: rgba(255, 255, 255, 0.96);
+  --rf-ctl-ink: #0B1220;
+  --rf-ctl-edge: rgba(23, 52, 82, 0.16);
+  --rf-ctl-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 16px -12px rgba(15, 23, 42, 0.18);
+}
+
+.dark .rf-chrome-glass {
+  --rf-ctl-glass: rgba(16, 26, 42, 0.96);
+  --rf-ctl-ink: #F4F7FC;
+  --rf-ctl-edge: rgba(166, 212, 250, 0.18);
+  --rf-ctl-shadow: 0 4px 14px -10px rgba(0, 0, 0, 0.72);
+}
+
+/* Clear keyboard focus without the old amber halo. */
+.rf-field-page :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid #7CC4F2 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(39, 137, 216, 0.22) !important;
+}
+
+/* Motion remains restrained and respects the user's reduced-motion setting. */
+@media (prefers-reduced-motion: no-preference) {
+  .rf-card-glass,
+  .rf-card-surface,
+  .rf-chrome-glass :is(button, a) {
+    transition-property: background-color, border-color, box-shadow, color, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-card-glass,
+  .rf-card-surface,
+  .rf-chrome-glass :is(button, a) {
+    transition-duration: 0.01ms !important;
+  }
 }
