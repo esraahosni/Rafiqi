@@ -47,12 +47,31 @@
   --color-rafiqi-text-secondary: #4B5C74;
   --color-rafiqi-border-light: #DCE7F3;
   
-  --color-rafiqi-bg-dark: #0A2342;
-  --color-rafiqi-surface-dark: #112C4F;
-  --color-rafiqi-surface-elevated: #17355C;
-  --color-rafiqi-text-dark-primary: #F8FAFC;
-  --color-rafiqi-text-dark-secondary: #94A3B8;
-  --color-rafiqi-border-dark: #24476F;
+  /* ═════════════════════════════════════════════════════════════════════════
+     PREMIUM MIDNIGHT — the dark mode ramp, in one place.
+     Background #0B1220 | Navigation #101A2A | Surface #152238 | Elevated #1C2C43
+     Primary #2789D8 | Primary soft #A6D4FA | Text #F4F7FC | Text 2 #B3C1D2
+     Border #29394F
+     The existing dark token names point here, so every screen that already asks
+     for a dark surface gets the new ramp without a second palette.
+     ═════════════════════════════════════════════════════════════════════════ */
+  --color-midnight-bg: #0B1220;
+  --color-midnight-nav: #101A2A;
+  --color-midnight-surface: #152238;
+  --color-midnight-elevated: #1C2C43;
+  --color-midnight-primary: #2789D8;
+  --color-midnight-primary-soft: #A6D4FA;
+  --color-midnight-text: #F4F7FC;
+  --color-midnight-text-2: #B3C1D2;
+  --color-midnight-border: #29394F;
+  --color-midnight-hover: #223A57;
+
+  --color-rafiqi-bg-dark: #0B1220;
+  --color-rafiqi-surface-dark: #152238;
+  --color-rafiqi-surface-elevated: #1C2C43;
+  --color-rafiqi-text-dark-primary: #F4F7FC;
+  --color-rafiqi-text-dark-secondary: #B3C1D2;
+  --color-rafiqi-border-dark: #29394F;
 
   --color-rafiqi-focus: #0284C7;
 

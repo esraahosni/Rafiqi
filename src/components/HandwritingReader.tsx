@@ -75,7 +75,7 @@ export default function HandwritingReader({ isAr }: { isAr: boolean }) {
               </div>
               <ImagePickButtons id="handwriting-upload" isAr={isAr} onChange={handleHandwritingPicked} />
               {hwPreview && (
-                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[#112C4F] p-1" />
+                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />
               )}
               {hwStatus === 'working' && (
                 <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
@@ -90,7 +90,7 @@ export default function HandwritingReader({ isAr }: { isAr: boolean }) {
                 </p>
               )}
               {hwText && (
-                <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-3">
+                <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-3">
                   <p className="text-xs font-bold text-[#94A3B8]">
                     {loc('Reading (uncertain words are in brackets):', 'القراءة (الكلمات غير المؤكدة بين أقواس):')}
                   </p>

@@ -110,7 +110,7 @@ export default function AroundMe({ isAr, onResult }: { isAr: boolean; onResult?:
   };
 
   return (
-    <section aria-label={loc("What's around me", 'إيه اللي حواليا')} className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-4 shadow-lg space-y-3 text-start">
+    <section aria-label={loc("What's around me", 'إيه اللي حواليا')} className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-4 shadow-lg space-y-3 text-start">
       <h2 className="text-base font-bold text-[#F8FAFC]">{loc("What's around me", 'إيه اللي حواليا')}</h2>
       <p className="text-xs text-[#A9C4DD]">
         {loc(
@@ -138,7 +138,7 @@ export default function AroundMe({ isAr, onResult }: { isAr: boolean; onResult?:
       {items.length > 0 && (
         <ul className="space-y-2">
           {items.slice(0, 8).map((p, i) => (
-            <li key={i} className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] text-sm text-[#F8FAFC]">
+            <li key={i} className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC]">
               <span className="font-bold">{p.name}</span>
               <span className="block text-xs text-[#A9C4DD]">
                 {describeDistance(p.meters, isAr)}, {describeDirection(p.bearing, heading, isAr)}

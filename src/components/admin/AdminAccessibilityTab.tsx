@@ -20,7 +20,7 @@ const MODE_META: Record<AccessibilityMode, { label: string; cls: string }> = {
   'Speech': { label: 'Speech', cls: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' },
   'Vocal-Deaf': { label: 'Vocal-Deaf', cls: 'bg-rose-500/20 text-rose-300 border border-rose-500/30' },
   'Sign-Only': { label: 'Sign-Only', cls: 'bg-purple-500/20 text-purple-300 border border-purple-500/30' },
-  'None': { label: 'Standard', cls: 'bg-slate-800 text-slate-400 border border-[#16395E]/50' },
+  'None': { label: 'Standard', cls: 'bg-slate-800 text-slate-400 border border-[var(--color-midnight-border)]/50' },
 };
 
 function daysSinceActive(u?: UserProfile | null): number {
@@ -201,9 +201,9 @@ export default function AdminAccessibilityTab({
         {[
           { label: t('Accessibility Users', 'مستخدمو إمكانية الوصول'), value: a11yAll.length, Icon: Accessibility, cls: 'bg-rose-500/15 text-rose-400 border border-rose-500/30' },
           { label: t('Active in Last 7 Days', 'نشط خلال 7 أيام'), value: a11yActive7, Icon: Activity, cls: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' },
-          { label: t('Active in Last 30 Days', 'نشط خلال 30 يوم'), value: a11yNew30, Icon: CheckCircle2, cls: 'bg-[#16395E]/40 text-[#4B9FE1] border border-[#4B9FE1]/30' },
+          { label: t('Active in Last 30 Days', 'نشط خلال 30 يوم'), value: a11yNew30, Icon: CheckCircle2, cls: 'bg-[var(--color-midnight-border)]/40 text-[#4B9FE1] border border-[#4B9FE1]/30' },
         ].map(({ label, value, Icon, cls }) => (
-          <div key={label} className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
+          <div key={label} className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
             <div className={`p-3 rounded-2xl ${cls}`}>
               <Icon className="w-6 h-6" />
             </div>
@@ -233,7 +233,7 @@ export default function AdminAccessibilityTab({
               <a
                 key={u.uid}
                 href={`mailto:${u.email}?subject=Rafiqi Accessibility Check-in`}
-                className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#082344]/95 border border-sky-400/70 rounded-xl text-xs font-bold text-slate-200 hover:border-sky-400 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-midnight-bg)]/95 border border-sky-400/70 rounded-xl text-xs font-bold text-slate-200 hover:border-sky-400 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-sky-400" />
                 {u.name || u.email?.split('@')[0]}
@@ -251,7 +251,7 @@ export default function AdminAccessibilityTab({
 
       {/* Weekly Activity & Breakdowns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-6">
+        <section className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-6">
           <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4">{t('By Registered Disability', 'حسب نوع الإعاقة المسجل')}</h3>
           <div className="space-y-3.5">
             {disabilityCounts.map(({ key, count }) => {
@@ -270,13 +270,13 @@ export default function AdminAccessibilityTab({
           </div>
         </section>
 
-        <section className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-6">
+        <section className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-6">
           <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4">{t('By Active Operational Mode', 'حسب وضع التشغيل المفعّل')}</h3>
           <div className="flex flex-wrap gap-2.5">
             {modeCounts.map(({ mode, label, cls, count }) => (
               <span key={mode} className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black ${cls}`}>
                 {isArabic ? 'بصري' : label}
-                <span className="bg-[#0A2342]/60 px-2 py-0.5 rounded-xl font-mono text-white">{count}</span>
+                <span className="bg-[var(--color-midnight-bg)]/60 px-2 py-0.5 rounded-xl font-mono text-white">{count}</span>
               </span>
             ))}
           </div>
@@ -295,12 +295,12 @@ export default function AdminAccessibilityTab({
             placeholder={t('Search accessibility users...', 'ابحثي في مستخدمي إمكانية الوصول...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[#082344]/90 border border-[#16395E]/60 rounded-2xl text-sm font-medium text-white placeholder:text-slate-500 focus:ring-2 focus:ring-rose-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+            className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[var(--color-midnight-bg)]/90 border border-[var(--color-midnight-border)]/60 rounded-2xl text-sm font-medium text-white placeholder:text-slate-500 focus:ring-2 focus:ring-rose-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
           />
         </div>
         <button
           onClick={copyA11yEmails}
-          className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#0D2542] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-widest rounded-2xl border border-[#16395E]/50 transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[var(--color-midnight-bg)] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-widest rounded-2xl border border-[var(--color-midnight-border)]/50 transition-colors shrink-0"
         >
           <Copy className="w-4 h-4" /> {t('Copy All Emails', 'نسخ كل الإيميلات')}
         </button>

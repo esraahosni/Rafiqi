@@ -30,10 +30,10 @@ export default function AdminPasswordResetModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="password-reset-title"
-        className="bg-[#0D2542] border border-sky-400/70 rounded-[28px] shadow-2xl shadow-sky-500/10 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200"
+        className="bg-[var(--color-midnight-bg)] border border-sky-400/70 rounded-[28px] shadow-2xl shadow-sky-500/10 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200"
       >
         {/* Header */}
-        <div className="p-6 border-b border-[#16395E]/60 flex items-center justify-between bg-[#0A2342]/70">
+        <div className="p-6 border-b border-[var(--color-midnight-border)]/60 flex items-center justify-between bg-[var(--color-midnight-bg)]/70">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-sky-500/20 text-sky-400 border border-sky-400/70 rounded-2xl shadow-inner">
               <Key className="w-5 h-5" aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function AdminPasswordResetModal({
         {/* Content */}
         <div className="p-6 space-y-5">
           {/* Target user card */}
-          <div className="p-4 bg-[#0A2342]/80 border border-[#16395E]/60 rounded-2xl flex items-center gap-3.5">
+          <div className="p-4 bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-border)]/60 rounded-2xl flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-xl bg-[#1769AA]/20 text-sky-300 font-black text-lg flex items-center justify-center border border-sky-400/70 shrink-0 shadow-inner">
               {(user.name || user.email || '?').charAt(0).toUpperCase()}
             </div>
@@ -70,7 +70,7 @@ export default function AdminPasswordResetModal({
                     <Crown className="w-2.5 h-2.5" /> {t('Super Admin User', 'مشرف عام')}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-[#16395E]/50">
+                  <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-[var(--color-midnight-border)]/50">
                     <UserIcon className="w-2.5 h-2.5" /> {t('User', 'مستخدم')}
                   </span>
                 )}
@@ -80,7 +80,7 @@ export default function AdminPasswordResetModal({
           </div>
 
           {/* Informative notice */}
-          <div className="p-4 bg-[#0A2342]/50 border border-sky-400/70 rounded-2xl space-y-2">
+          <div className="p-4 bg-[var(--color-midnight-bg)]/50 border border-sky-400/70 rounded-2xl space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-sky-300">
               <Lock className="w-4 h-4 text-sky-400 shrink-0" />
               <span>{t('Official Firebase Password Reset Protocol', 'بروتوكول Firebase الرسمي لإعادة تعيين كلمة المرور')}</span>
@@ -91,7 +91,7 @@ export default function AdminPasswordResetModal({
               {t('The user can click the verified link to securely update their password.', 'ويقدر المستخدم يضغط الرابط الموثّق لتحديث كلمة المرور بأمان.')}
             </p>
             {user.passwordResetRequestedAt && (
-              <p className="text-xs text-slate-400 font-mono pt-1.5 border-t border-[#16395E]/60">
+              <p className="text-xs text-slate-400 font-mono pt-1.5 border-t border-[var(--color-midnight-border)]/60">
                 {t('Last reset requested:', 'آخر طلب إعادة تعيين:')} {formatDate(user.passwordResetRequestedAt)}
               </p>
             )}

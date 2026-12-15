@@ -14,9 +14,9 @@ export const DeveloperApiConsole: React.FC<DeveloperApiConsoleProps> = ({
   isArabic = false
 }) => {
   return (
-    <div className="w-full min-h-[50vh] bg-[#0A2342] text-slate-100 p-4 sm:p-8 font-sans" dir={isArabic ? 'rtl' : 'ltr'}>
-      <div className="max-w-xl mx-auto bg-[#082344]/70 border border-[#16395E]/60 rounded-3xl p-8 text-center shadow-2xl">
-        <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#16395E]/40 border border-[#16395E]/60 flex items-center justify-center text-[#4B9FE1]">
+    <div className="w-full min-h-[50vh] bg-[var(--color-midnight-bg)] text-slate-100 p-4 sm:p-8 font-sans" dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="max-w-xl mx-auto bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 rounded-3xl p-8 text-center shadow-2xl">
+        <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[var(--color-midnight-border)]/40 border border-[var(--color-midnight-border)]/60 flex items-center justify-center text-[#4B9FE1]">
           <Terminal className="w-7 h-7" />
         </div>
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">

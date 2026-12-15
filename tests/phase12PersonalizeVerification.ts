@@ -339,8 +339,9 @@ export async function runPhase12PersonalizeTests(): Promise<{ passed: number; fa
 
   // 8. Minimal dark palette tokens used (Esraa, Dec 2026: التخصيص re-themed from the old
   // Unified Blue navy to the app's minimal dark palette - the old colors rendered off-theme)
-  const usesMinimalPalette = settingsCode.includes('#0B0F14') && settingsCode.includes('#1A232E') && settingsCode.includes('#33404E');
-  assert(usesMinimalPalette, 'Design System & Regression', 'StudentSettingsView uses the minimal dark palette tokens (#0B0F14, #1A232E, #33404E)');
+  // Premium Midnight: the settings screen paints the dark tokens, not literal navies.
+  const usesMinimalPalette = settingsCode.includes('--color-midnight-bg') && settingsCode.includes('--color-midnight-surface') && settingsCode.includes('--color-midnight-border');
+  assert(usesMinimalPalette, 'Design System & Regression', 'StudentSettingsView uses the Premium Midnight surface tokens');
 
   const passed = results.filter(r => r.passed).length;
   const failed = results.filter(r => !r.passed).length;

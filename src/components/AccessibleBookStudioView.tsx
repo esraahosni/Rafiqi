@@ -418,7 +418,7 @@ export default function AccessibleBookStudioView({
     <div
       dir={metadata.language === 'ar' || metadata.language === 'mixed' ? 'rtl' : 'ltr'}
       className={`flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 ${
-        isDarkMode ? 'bg-[#0A2342] text-stone-100' : 'bg-rafiqi-bg-light text-stone-900'
+        isDarkMode ? 'bg-[var(--color-midnight-bg)] text-stone-100' : 'bg-rafiqi-bg-light text-stone-900'
       }`}
     >
       {/* ── TOP HEADER ── */}
@@ -871,7 +871,7 @@ export default function AccessibleBookStudioView({
                                   vActive
                                     ? 'bg-[#1769AA] border-[#1769AA] text-white'
                                     : isDarkMode
-                                    ? 'border-[#33404E] text-stone-200'
+                                    ? 'border-[var(--color-midnight-border)] text-stone-200'
                                     : 'border-[#B4C3D6] text-stone-700 bg-white'
                                 }`}
                               >
@@ -1013,7 +1013,7 @@ export default function AccessibleBookStudioView({
                     type="button"
                     onClick={() => setActiveStep(1)}
                     className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 ${
-                      isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
+                      isDarkMode ? 'border-[var(--color-midnight-border)] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
                     }`}
                   >
                     {isArLocale ? 'الرجوع للمحتوى' : L('Back to Content')}
@@ -1218,7 +1218,7 @@ export default function AccessibleBookStudioView({
                   type="button"
                   onClick={() => setActiveStep(2)}
                   className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 ${
-                    isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
+                    isDarkMode ? 'border-[var(--color-midnight-border)] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
                   }`}
                 >
                   {isArLocale ? 'الرجوع للقوالب' : L('Back to Templates')}
@@ -1405,7 +1405,7 @@ export default function AccessibleBookStudioView({
                     type="button"
                     onClick={() => setActiveStep(3)}
                     className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 ${
-                      isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
+                      isDarkMode ? 'border-[var(--color-midnight-border)] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
                     }`}
                   >
                     {isArLocale ? 'الرجوع للهيكل' : L('Back to Outline')}

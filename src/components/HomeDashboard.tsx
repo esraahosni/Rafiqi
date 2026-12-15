@@ -307,7 +307,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         aria-label={t('Personal Welcome', 'الترحيب الشخصي')}
         className={`rounded-2xl border p-4 sm:p-5 shadow-xs transition-colors ${
           isDarkMode 
-            ? 'bg-[#112C4F] border-[#24476F]' 
+            ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]' 
             : 'bg-white border-slate-300 shadow-sm'
         }`}
       >
@@ -341,7 +341,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
 
         {/* Global Compact Tool Search Bar */}
-        <div className="relative mt-3.5 pt-3 border-t border-slate-200 dark:border-[#24476F]/80">
+        <div className="relative mt-3.5 pt-3 border-t border-slate-200 dark:border-[var(--color-midnight-border)]/80">
           <div className="relative">
             <div className="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none text-slate-400">
               <Search className="w-4 h-4" aria-hidden="true" />
@@ -353,7 +353,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               placeholder={t('Search any tool', 'ابحث عن أي أداة')}
               className={`w-full min-h-[48px] text-sm font-medium ps-9 pe-10 py-2 rounded-xl border ${
                 isDarkMode 
-                  ? 'bg-[#0E2745] border-[#24476F] text-white placeholder-slate-400 focus:border-[#1769AA]' 
+                  ? 'bg-[#0E2745] border-[var(--color-midnight-border)] text-white placeholder-slate-400 focus:border-[#1769AA]' 
                   : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#1769AA]'
               } transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/30`}
               aria-label={t('Global Tool Search', 'البحث في الأدوات والخدمات')}
@@ -373,7 +373,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           {/* Interactive Search Results Dropdown */}
           {searchQuery.trim().length > 0 && (
             <div className={`mt-2 rounded-xl border ${
-              isDarkMode ? 'bg-[#0E2745] border-[#24476F]' : 'bg-white border-slate-200'
+              isDarkMode ? 'bg-[#0E2745] border-[var(--color-midnight-border)]' : 'bg-white border-slate-200'
             } shadow-lg p-2 space-y-1 z-20`}>
               {searchResults.length > 0 ? (
                 searchResults.map((item, idx) => (
@@ -393,7 +393,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       }
                     }}
                     className={`w-full min-h-[48px] px-3 py-1.5 rounded-xl text-start flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer ${
-                      isDarkMode ? 'hover:bg-[#17355C] text-slate-200' : 'hover:bg-slate-100 text-slate-800'
+                      isDarkMode ? 'hover:bg-[var(--color-midnight-elevated)] text-slate-200' : 'hover:bg-slate-100 text-slate-800'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
@@ -458,7 +458,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 }}
                 className={`group p-3.5 rounded-xl border text-start transition-all cursor-pointer flex flex-col gap-2.5 shadow-xs ${
                   isDarkMode 
-                    ? 'bg-[#112C4F] border-[#24476F] hover:border-[#1769AA]' 
+                    ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] hover:border-[#1769AA]' 
                     : 'bg-white border-slate-300 shadow-sm hover:border-[#1769AA]'
                 } hover:-translate-y-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
                 aria-label={`${isAr ? sec.titleAr : L(sec.titleEn)} — ${sec.features.length} ${isAr ? 'أدوات' : L('tools')}`}
@@ -500,7 +500,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                           onKeyDown={(e) => e.stopPropagation()}
                           className={`min-h-[48px] px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-colors ${
                             isDarkMode
-                              ? 'bg-[#0D2542] border-[#24476F] text-slate-200 hover:border-[#1769AA]'
+                              ? 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-border)] text-slate-200 hover:border-[#1769AA]'
                               : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-[#1769AA]'
                           }`}
                         >
@@ -539,7 +539,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               <div
                 key={item.id}
                 className={`p-3.5 rounded-2xl border text-start flex flex-col justify-between gap-2 ${
-                  isDarkMode ? 'bg-[#112C4F] border-[#24476F]' : 'bg-white border-slate-200'
+                  isDarkMode ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]' : 'bg-white border-slate-200'
                 } shadow-xs`}
               >
                 <div>
@@ -569,7 +569,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         ) : (
           /* Honest Empty State for new users without reading, tasks, or conversations */
           <div className={`p-4 sm:p-5 rounded-2xl border text-center space-y-2 ${
-            isDarkMode ? 'bg-[#112C4F]/60 border-[#24476F]' : 'bg-slate-50 border-slate-200'
+            isDarkMode ? 'bg-[var(--color-midnight-surface)]/60 border-[var(--color-midnight-border)]' : 'bg-slate-50 border-slate-200'
           }`}>
             <Clock className="w-5 h-5 text-slate-400 mx-auto" aria-hidden="true" />
             <div className="space-y-0.5">

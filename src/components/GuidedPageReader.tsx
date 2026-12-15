@@ -92,7 +92,7 @@ export default function GuidedPageReader({ lang, onClose }: Props) {
     <section
       aria-label={isAr ? 'تصوير صفحات كتاب بتوجيه صوتي' : L('Guided page scanner')}
       data-testid="guided-page-reader"
-      className="rounded-3xl bg-white dark:bg-[#092747] border-2 border-slate-300 dark:border-[#07558A] shadow-xl p-4 sm:p-5 space-y-3 text-start"
+      className="rounded-3xl bg-white dark:bg-[var(--color-midnight-nav)] border-2 border-slate-300 dark:border-[var(--color-midnight-primary)] shadow-xl p-4 sm:p-5 space-y-3 text-start"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sky-700 dark:text-[#1769AA]">
@@ -106,7 +106,7 @@ export default function GuidedPageReader({ lang, onClose }: Props) {
           onClick={onClose}
           aria-label={isAr ? 'قفل تصوير الصفحات' : L('Close the page scanner')}
           data-testid="guided-reader-close"
-          className="min-w-[48px] min-h-[48px] rounded-xl border-2 border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
+          className="min-w-[48px] min-h-[48px] rounded-xl border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
         >
           <X className="w-5 h-5" />
         </button>

@@ -101,7 +101,8 @@ export async function runUnifiedBlueThemeVerification(): Promise<{ passed: numbe
   const appPath = path.resolve(process.cwd(), 'src', 'App.tsx');
   const appContent = fs.readFileSync(appPath, 'utf8');
   assert(appContent.includes('bg-[#F5F9FD]'), 'App.tsx uses #F5F9FD as light background');
-  assert(appContent.includes('bg-[#0A2342]'), 'App.tsx uses #0A2342 (navy) as dark background');
+  // Premium Midnight: App.tsx asks for the dark background token.
+  assert(appContent.includes('--color-midnight-bg'), 'App.tsx uses the dark background token');
 
   const sidebarPath = path.resolve(process.cwd(), 'src', 'components', 'Sidebar.tsx');
   const sidebarContent = fs.readFileSync(sidebarPath, 'utf8');

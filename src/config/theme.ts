@@ -24,26 +24,28 @@ export const RAFIQI_COLORS = {
   primaryDark: '#0D4778',   // Deep Blue for hover, press, active, high-contrast text (Passes 9.12:1 on White)
   primaryLight: '#EAF4FC',  // Ice Blue for tints, subtle highlights, badge backgrounds
   primaryMuted: '#4B9FE1',  // Medium High-Contrast Blue for accents on Dark surfaces (Passes 6.82:1 on Dark)
+  primaryDarkMode: '#2789D8', // Premium Midnight accent for actions and active states on the dark ramp
+  primarySoft: '#A6D4FA',    // Secondary blue accent on the dark ramp
   
   // ── Application Canvas & Surface ──
   appBackgroundLight: '#F5F9FD', // Soft Sky Blue-Grey Page Background
-  appBackgroundDark: '#0B131E',  // Calm Deep Navy Dark Canvas
+  appBackgroundDark: '#0B1220',  // Premium Midnight canvas
   surfaceLight: '#FFFFFF',       // Card and Modal Surface in Light Mode
-  surfaceDark: '#131E2E',        // Card and Modal Surface in Dark Mode
-  surfaceDarkElevated: '#1A283D', // Elevated Card/Dropdown Surface in Dark Mode
+  surfaceDark: '#152238',        // Premium Midnight surface
+  surfaceDarkElevated: '#1C2C43', // Premium Midnight elevated surface
   
   // ── Borders & Dividers ──
   borderLight: '#DCE7F3',        // Harmonized Blue-tinted border for Light Mode
   borderLightFocus: '#1769AA',   // Focus Border for Light Mode
-  borderDark: '#22354E',         // Harmonized Navy border for Dark Mode
-  borderDarkHover: '#334E72',    // Hover Border for Dark Mode
+  borderDark: '#29394F',         // Premium Midnight border
+  borderDarkHover: '#223A57',    // Premium Midnight hover border
   
   // ── Typography ──
   textLightPrimary: '#0E1726',   // High-contrast primary text (14.2:1 on White)
   textLightSecondary: '#4B5C74', // Muted secondary text (5.3:1 on White)
   textLightMuted: '#6B7E98',     // Helper text (4.6:1 on White)
-  textDarkPrimary: '#F8FAFC',    // High-contrast primary text on Dark (16.8:1 on Dark)
-  textDarkSecondary: '#94A3B8',  // Muted secondary text on Dark (6.96:1 on Dark)
+  textDarkPrimary: '#F4F7FC',    // Premium Midnight primary text (15.4:1 on the canvas)
+  textDarkSecondary: '#B3C1D2',  // Premium Midnight secondary text (8.4:1 on the canvas)
   textDarkMuted: '#64748B',      // Helper text on Dark (4.52:1 on Dark)
   
   // ── Semantic Status Colors (User Specified & WCAG-Validated) ──

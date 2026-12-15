@@ -130,7 +130,7 @@ export default function LiveTextCamera({
           'مش فوري: كل قراءة بتاخد كام ثانية، فحرّك الكاميرا ببطء. ممكن يغلط. بيقف لوحده بعد دقيقتين.'
         )}
       </p>
-      <video ref={videoRef} playsInline muted className={running ? 'w-full max-h-64 rounded-xl border border-[#24476F] bg-black' : 'hidden'} aria-hidden="true" />
+      <video ref={videoRef} playsInline muted className={running ? 'w-full max-h-64 rounded-xl border border-[var(--color-midnight-border)] bg-black' : 'hidden'} aria-hidden="true" />
       {!running ? (
         <button
           type="button"
@@ -154,7 +154,7 @@ export default function LiveTextCamera({
       {!running && !text && !note && <p className="text-xs text-[#94A3B8]">{loc('Nothing read yet.', 'لسه ماقريناش حاجة.')}</p>}
       {note && <p role="status" aria-live="polite" className="text-xs text-[#A9C4DD]">{note}</p>}
       {text && (
-        <div className="p-4 rounded-xl bg-[#17355C] border border-[#24476F] space-y-2">
+        <div className="p-4 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-2">
           <p aria-live="polite" className="text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">{text}</p>
           <button
             type="button"

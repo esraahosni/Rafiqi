@@ -53,7 +53,7 @@ export default function FollowUpAsk({
 
   const inputId = `followup-${React.useId()}`;
   return (
-    <div className="space-y-2 pt-3 border-t border-[#24476F] text-start">
+    <div className="space-y-2 pt-3 border-t border-[var(--color-midnight-border)] text-start">
       <label htmlFor={inputId} className="text-xs font-bold text-[#94A3B8]">
         {loc('Ask a follow-up question about this', 'اسأل سؤال عن النتيجة دي')}
       </label>
@@ -65,7 +65,7 @@ export default function FollowUpAsk({
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') ask(); }}
-          className="w-full min-h-[48px] min-w-0 p-2.5 rounded-xl bg-[#17355C] border border-[#24476F] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+          className="w-full min-h-[48px] min-w-0 p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
         />
         <button
           type="button"
@@ -79,7 +79,7 @@ export default function FollowUpAsk({
       {error && <p role="alert" className="text-xs text-rose-300">{error}</p>}
       <div aria-live="polite" className="space-y-2">
         {turns.map((t, i) => (
-          <div key={i} className="p-3 rounded-xl bg-[#112C4F] border border-[#24476F] space-y-1">
+          <div key={i} className="p-3 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-1">
             <p className="text-xs text-[#94A3B8]">{t.q}</p>
             <p className="text-sm text-[#F8FAFC] whitespace-pre-wrap">{t.a}</p>
             <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(t.a, isAr ? 'ar-SA' : 'en-US'); }} className="text-xs font-bold text-[#4B9FE1] hover:text-white flex items-center gap-1 cursor-pointer" iconClassName="w-3.5 h-3.5" label={loc('Listen', 'استمع')} />

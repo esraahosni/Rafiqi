@@ -66,7 +66,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
     return () => unsub();
   }, [uid, isArabic]);
 
-  const cardCls = isDarkMode ? 'bg-[#112C4F] border-[#24476F]' : 'bg-white border-stone-200';
+  const cardCls = isDarkMode ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]' : 'bg-white border-stone-200';
   const textCls = isDarkMode ? 'text-[#F8FAFC]' : 'text-stone-900';
   const subCls = isDarkMode ? 'text-[#94A3B8]' : 'text-stone-500';
 
@@ -134,7 +134,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
             aria-label={isArabic ? 'اسم المادة' : L('Subject name')}
             placeholder={isArabic ? 'اسم المادة (مثال: فيزياء)' : L('Subject name (e.g., Physics)')}
             className={`p-3 rounded-2xl border text-xs ${
-              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
+              isDarkMode ? 'bg-[#09101A] border-[var(--color-midnight-border)] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
             }`}
           />
           <input
@@ -146,7 +146,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
             aria-label={isArabic ? 'نسبة الحضور المطلوبة' : L('Required attendance percent')}
             placeholder={isArabic ? 'النسبة المطلوبة % (افتراضي 75)' : L('Required % (default 75)')}
             className={`p-3 rounded-2xl border text-xs ${
-              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
+              isDarkMode ? 'bg-[#09101A] border-[var(--color-midnight-border)] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
             }`}
           />
           <input
@@ -157,7 +157,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
             aria-label={isArabic ? 'إجمالي المحاضرات المخططة' : L('Total planned sessions')}
             placeholder={isArabic ? 'إجمالي المحاضرات (اختياري)' : L('Total sessions (optional)')}
             className={`p-3 rounded-2xl border text-xs ${
-              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
+              isDarkMode ? 'bg-[#09101A] border-[var(--color-midnight-border)] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
             }`}
           />
         </div>

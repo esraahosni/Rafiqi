@@ -136,13 +136,13 @@ export default function BarcodeReader({ isAr }: { isAr: boolean }) {
           value={manual}
           onChange={(e) => setManual(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') onManual(); }}
-          className="min-h-[48px] flex-1 min-w-0 p-2.5 rounded-xl bg-[#17355C] border border-[#24476F] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+          className="min-h-[48px] flex-1 min-w-0 p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
         />
         <button type="button" onClick={onManual} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold cursor-pointer">
           {loc('Look up', 'دوّر')}
         </button>
       </div>
-      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[#112C4F] p-1" />}
+      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />}
       {status === 'working' && (
         <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -152,7 +152,7 @@ export default function BarcodeReader({ isAr }: { isAr: boolean }) {
       {error && <p role="alert" className="text-xs text-rose-300">{error}</p>}
       {status === 'idle' && !code && <p className="text-xs text-[#94A3B8]">{loc('Nothing scanned yet.', 'لسه ماعملناش مسح.')}</p>}
       {code && (
-        <div className="p-4 rounded-xl bg-[#17355C] border border-[#24476F] space-y-2" aria-live="polite">
+        <div className="p-4 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-2" aria-live="polite">
           <p className="text-xs text-[#A9C4DD]">{loc('Barcode number', 'رقم الباركود')}: <span className="font-mono text-[#F8FAFC]">{code}</span></p>
           {product && !product.found && (
             <p className="text-sm text-[#F8FAFC]">{loc('Not found in Open Food Facts. This is common for Egyptian products.', 'مش موجود في Open Food Facts. ده عادي مع المنتجات المصرية.')}</p>

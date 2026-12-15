@@ -364,7 +364,7 @@ ${incomingMessageText}`;
   return (
     <div
       className={`w-full min-w-0 max-w-full overflow-x-hidden min-h-screen flex flex-col ${
-        isDarkMode ? 'bg-[#0A2342] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[#0A2342]'
+        isDarkMode ? 'bg-[var(--color-midnight-bg)] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[var(--color-midnight-bg)]'
       } font-sans selection:bg-[#1769AA]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
@@ -377,14 +377,14 @@ ${incomingMessageText}`;
       {/* ── HEADER ── */}
       <header
         role="banner"
-        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-[#112C4F]/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
+        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-[var(--color-midnight-surface)]/95 backdrop-blur-md border-b border-[var(--color-midnight-border)] shadow-md"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={onNavigateBack}
             aria-label={localize(profile.language, 'Back to Move & Explore', 'الرجوع للقسم السابق')}
-            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#17355C] border border-[#24476F] text-[#94A3B8] hover:text-white hover:border-[#1769AA] transition-all cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-[#94A3B8] hover:text-white hover:border-[#1769AA] transition-all cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
           >
             <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
           </button>
@@ -393,7 +393,7 @@ ${incomingMessageText}`;
             type="button"
             onClick={onMenuClick}
             aria-label={localize(profile.language, 'Open navigation menu', 'فتح القائمة الرئيسية')}
-            className="hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#17355C] border border-[#24476F] text-[#94A3B8] hover:text-white cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            className="hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-[#94A3B8] hover:text-white cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -451,7 +451,7 @@ ${incomingMessageText}`;
       <section
         role="region"
         aria-label={localize(profile.language, 'Privacy and Assistance Boundary Notice', 'تنبيه الخصوصية وحدود المساعدة')}
-        className="px-4 sm:px-6 py-2.5 bg-[#0D2542] border-b border-[#24476F] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs"
+        className="px-4 sm:px-6 py-2.5 bg-[var(--color-midnight-bg)] border-b border-[var(--color-midnight-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs"
       >
         <div className="flex items-center gap-2.5 text-[#94A3B8]">
           <ShieldCheck className="w-4 h-4 text-[#4B9FE1] shrink-0" />
@@ -482,7 +482,7 @@ ${incomingMessageText}`;
       <nav
         role="tablist"
         aria-label={localize(profile.language, 'Communication Tools', 'أدوات التواصل')}
-        className="z-20 shrink-0 grid grid-cols-1 gap-2 px-3 sm:px-6 py-3 sm:py-2 bg-[#0D2542] border-b border-[#24476F] items-stretch"
+        className="z-20 shrink-0 grid grid-cols-1 gap-2 px-3 sm:px-6 py-3 sm:py-2 bg-[var(--color-midnight-bg)] border-b border-[var(--color-midnight-border)] items-stretch"
       >
         {tools.map((t, idx) => {
           const IconComponent = t.icon;
@@ -499,7 +499,7 @@ ${incomingMessageText}`;
               className={`relative min-w-0 w-full h-full flex flex-col items-center justify-center gap-1 px-2.5 py-2.5 min-h-[96px] text-center rounded-2xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
                 isSelected
                   ? 'bg-[#1769AA] text-white shadow-md border-[#1769AA]'
-                  : 'bg-[#112C4F] text-[#F8FAFC] border-[#24476F] hover:border-[#1769AA]'
+                  : 'bg-[var(--color-midnight-surface)] text-[#F8FAFC] border-[var(--color-midnight-border)] hover:border-[#1769AA]'
               }`}
             >
               <span className="relative shrink-0">
@@ -540,7 +540,7 @@ ${incomingMessageText}`;
               </p>
               </ClampedNotice>
             </div>
-            <div className="p-6 rounded-3xl bg-[#112C4F] border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
@@ -568,7 +568,7 @@ ${incomingMessageText}`;
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                         : session.state === 'connecting'
                         ? 'bg-sky-500/20 text-sky-300 border-sky-400/70 animate-pulse'
-                        : 'bg-[#17355C] text-[#94A3B8] border-[#24476F]'
+                        : 'bg-[var(--color-midnight-elevated)] text-[#94A3B8] border-[var(--color-midnight-border)]'
                     }`}
                   >
                     {session.state === 'connected'
@@ -619,7 +619,7 @@ ${incomingMessageText}`;
                         className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all cursor-pointer ${
                           selectedProvider === 'trusted_contact'
                             ? 'bg-[#1769AA]/20 border-[#1769AA] text-white shadow-md'
-                            : 'bg-[#17355C] border-[#24476F] text-[#94A3B8]'
+                            : 'bg-[var(--color-midnight-elevated)] border-[var(--color-midnight-border)] text-[#94A3B8]'
                         }`}
                       >
                         <Users className="w-5 h-5 text-[#4B9FE1]" />
@@ -667,7 +667,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'handwriting' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-[#112C4F] border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
                   <FileText className="w-6 h-6" />
@@ -696,7 +696,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'form_reader' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-[#112C4F] border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
                   <CheckCircle2 className="w-6 h-6" />
@@ -716,7 +716,7 @@ ${incomingMessageText}`;
               </div>
 
               {/* Anti-Fabrication Notice */}
-              <div className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] flex items-center gap-3 text-xs text-[#94A3B8]">
+              <div className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] flex items-center gap-3 text-xs text-[#94A3B8]">
                 <ShieldCheck className="w-5 h-5 text-[#4B9FE1] shrink-0" />
                 <p>{formResult?.safetyAntiFabricationRuleAr}</p>
               </div>
@@ -732,7 +732,7 @@ ${incomingMessageText}`;
                     {formResult.fields.map((field) => (
                       <div
                         key={field.id}
-                        className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-start"
+                        className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-start"
                       >
                         <div>
                           <div className="flex items-center gap-2 mb-1">
@@ -787,7 +787,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'voice_notes' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-[#112C4F] border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
                   <Volume2 className="w-6 h-6" />
@@ -807,7 +807,7 @@ ${incomingMessageText}`;
               </div>
 
               {/* What actually happens to the recording */}
-              <div className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] text-xs text-[#94A3B8] flex items-start gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-xs text-[#94A3B8] flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#4B9FE1] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   {localize(
@@ -853,7 +853,7 @@ ${incomingMessageText}`;
 
               {/* The picked recording, played for real */}
               {voiceFile && (
-                <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-3">
+                <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-3">
                   <div>
                     <h4 className="text-sm font-bold text-[#F8FAFC] break-all">{voiceFile.name}</h4>
                     <p className="text-xs text-[#94A3B8]">
@@ -887,8 +887,8 @@ ${incomingMessageText}`;
 
               {/* Real transcript and summary */}
               {voiceTranscript && (
-                <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#24476F]">
+                <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-midnight-border)]">
                     <div>
                       <h4 className="text-sm font-bold text-[#F8FAFC]">
                         {localize(profile.language, 'What the recording says', 'اللي مكتوب في التسجيل')}
@@ -927,7 +927,7 @@ ${incomingMessageText}`;
                             toast.error(localize(profile.language, 'Copy did not work on this device.', 'النسخ مش شغال على الجهاز ده.'));
                           }
                         }}
-                        className="px-3 py-2 rounded-xl bg-[#112C4F] hover:bg-[#0D2542] border border-[#24476F] text-[#A9C4DD] text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
+                        className="px-3 py-2 rounded-xl bg-[var(--color-midnight-surface)] hover:bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#A9C4DD] text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
                       >
                         {isVoiceCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>
@@ -940,7 +940,7 @@ ${incomingMessageText}`;
                   </div>
 
                   {voiceSummary && (
-                    <div className="p-4 rounded-xl bg-[#112C4F] border border-[#24476F] space-y-1.5">
+                    <div className="p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-1.5">
                       <h5 className="text-xs font-bold text-[#4B9FE1] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>{localize(profile.language, 'Summary of the note', 'ملخص الرسالة')}</span>
@@ -958,7 +958,7 @@ ${incomingMessageText}`;
                     <h5 className="text-xs font-bold text-[#94A3B8]">
                       {localize(profile.language, 'Full text', 'النص الكامل')}
                     </h5>
-                    <p className="p-4 rounded-xl bg-[#112C4F] border border-[#24476F] text-xs text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">
+                    <p className="p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-xs text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">
                       {voiceTranscript}
                     </p>
                   </div>
@@ -973,7 +973,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'social_assistant' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-[#112C4F] border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
                   <ImageIcon className="w-6 h-6" />
@@ -993,7 +993,7 @@ ${incomingMessageText}`;
               </div>
 
               {/* What leaves the device */}
-              <div className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] text-xs text-[#94A3B8] flex items-start gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-xs text-[#94A3B8] flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#4B9FE1] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   {localize(
@@ -1005,14 +1005,14 @@ ${incomingMessageText}`;
               </div>
 
               {/* Image picker + real description */}
-              <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-3">
+              <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-3">
                 <h4 className="text-xs font-bold text-[#4B9FE1] flex items-center gap-1.5">
                   <Eye className="w-4 h-4" />
                   <span>{localize(profile.language, 'Describe a photo from a chat', 'وصف صورة من محادثة')}</span>
                 </h4>
                 <ImagePickButtons id="social-image-upload" isAr={isAr} onChange={handleSocialImagePicked} />
                 {socialPreview && (
-                  <img src={socialPreview} alt={localize(profile.language, 'The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[#112C4F] p-1" />
+                  <img src={socialPreview} alt={localize(profile.language, 'The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />
                 )}
                 {socialStatus === 'working' && (
                   <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
@@ -1029,14 +1029,14 @@ ${incomingMessageText}`;
                     <p className="text-xs text-[#94A3B8]">
                       {localize(profile.language, 'AI descriptions can be wrong. Do not rely on this for anything important.', 'وصف الذكاء الاصطناعي ممكن يغلط. ماتعتمدش عليه في حاجة مهمة.')}
                     </p>
-                    <ListenButton isAr={isAr} onSpeak={() => speakText(socialDescription)} className="px-3.5 py-1.5 rounded-xl bg-[#112C4F] border border-[#24476F] text-[#4B9FE1] hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen to Description', 'استمع للوصف')} />
+                    <ListenButton isAr={isAr} onSpeak={() => speakText(socialDescription)} className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-[#4B9FE1] hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen to Description', 'استمع للوصف')} />
                   <FollowUpAsk key={socialPreview || 'x'} isAr={isAr} imageDataUrl={socialPreview} contextText={socialDescription} />
                   </>
                 )}
               </div>
 
               {/* Reply Drafter */}
-              <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-4">
+              <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-4">
                 <h4 className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
                   <Send className="w-4 h-4 text-[#4B9FE1]" />
                   <span>{localize(profile.language, 'Draft a reply', 'صياغة رد')}</span>
@@ -1047,7 +1047,7 @@ ${incomingMessageText}`;
                   rows={3}
                   placeholder={localize(profile.language, 'Paste the message you received', 'الصق الرسالة اللي وصلتك')}
                   aria-label={localize(profile.language, 'Message you received', 'الرسالة اللي وصلتك')}
-                  className="w-full p-4 rounded-xl bg-[#112C4F] border border-[#24476F] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="w-full p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
                 />
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs text-[#94A3B8]">{localize(profile.language, 'Tone:', 'نبرة الرد:')}</span>
@@ -1060,7 +1060,7 @@ ${incomingMessageText}`;
                       className={`flex-1 min-h-[48px] px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer disabled:opacity-70 ${
                         replyTone === t && replyText
                           ? 'bg-[#1769AA] text-white shadow-sm'
-                          : 'bg-[#112C4F] text-[#94A3B8] border border-[#24476F]'
+                          : 'bg-[var(--color-midnight-surface)] text-[#94A3B8] border border-[var(--color-midnight-border)]'
                       }`}
                     >
                       {t === 'polite'
@@ -1089,7 +1089,7 @@ ${incomingMessageText}`;
                       onChange={(e) => setReplyText(e.target.value)}
                       rows={4}
                       aria-label={localize(profile.language, 'Draft reply, you can edit it', 'مسودة الرد، تقدر تعدلها')}
-                      className="w-full p-4 rounded-xl bg-[#112C4F] border border-[#24476F] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                      className="w-full p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
                     />
                     <div className="p-3.5 rounded-xl bg-sky-950/20 border border-sky-400/70 text-sky-300 text-xs flex items-center gap-2.5">
                       <ShieldCheck className="w-4 h-4 shrink-0 text-sky-400" />
@@ -1112,7 +1112,7 @@ ${incomingMessageText}`;
                         {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                         <span>{isCopied ? localize(profile.language, 'Copied!', 'تم النسخ!') : localize(profile.language, 'Copy the reply', 'انسخ الرد')}</span>
                       </button>
-                      <ListenButton isAr={isAr} onSpeak={() => speakText(replyText)} className="px-4 py-2.5 rounded-xl bg-[#112C4F] border border-[#24476F] text-[#4B9FE1] hover:text-white text-xs font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Draft', 'استمع للمسودة')} />
+                      <ListenButton isAr={isAr} onSpeak={() => speakText(replyText)} className="px-4 py-2.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-[#4B9FE1] hover:text-white text-xs font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Draft', 'استمع للمسودة')} />
                     </div>
                   </div>
                 )}
@@ -1126,7 +1126,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'payment_guidance' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-[#112C4F] border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
                   <Banknote className="w-6 h-6" />
@@ -1167,7 +1167,7 @@ ${incomingMessageText}`;
                   value={paymentOcrText}
                   onChange={(e) => setPaymentOcrText(e.target.value)}
                   rows={2}
-                  className="min-h-[48px] w-full p-4 rounded-2xl bg-[#17355C] border border-[#24476F] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+                  className="min-h-[48px] w-full p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
                 />
                 <button
                   type="button"
@@ -1185,23 +1185,23 @@ ${incomingMessageText}`;
 
               {/* Payment Guidance Breakdown */}
               {paymentResult && (
-                <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-3.5">
+                <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3.5 rounded-xl bg-[#112C4F] border border-[#24476F]">
+                    <div className="p-3.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)]">
                       <span className="text-xs font-bold text-[#94A3B8] uppercase">{localize(profile.language, 'Service Provider', 'جهة الخدمة')}</span>
                       <p className="text-sm font-bold text-[#4B9FE1] mt-0.5">
                         {paymentResult.paymentProviderDetected?.toUpperCase() || 'إشعار عام'}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#112C4F] border border-[#24476F]">
+                    <div className="p-3.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)]">
                       <span className="text-xs font-bold text-[#94A3B8] uppercase">{localize(profile.language, 'Reference Code', 'رقم الكود / المرجع')}</span>
                       <p className="text-sm font-bold text-[#F8FAFC] mt-0.5">
                         {paymentResult.referenceNumber || 'غير مذكور'}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#112C4F] border border-[#24476F]">
+                    <div className="p-3.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)]">
                       <span className="text-xs font-bold text-[#94A3B8] uppercase">{localize(profile.language, 'Amount Due', 'المبلغ المطلوب')}</span>
                       <p className="text-sm font-bold text-emerald-400 mt-0.5">
                         {paymentResult.dueAmount || 'غير محدد'}
@@ -1209,7 +1209,7 @@ ${incomingMessageText}`;
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#112C4F] border border-[#24476F] space-y-1.5">
+                  <div className="p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-1.5">
                     <h5 className="text-xs font-bold text-[#F8FAFC]">{localize(profile.language, 'Guidance Summary:', 'ملخص الإرشادات:')}</h5>
                     <p className="text-xs text-[#94A3B8] leading-relaxed">{paymentResult.guidanceTextAr}</p>
                   </div>
@@ -1230,7 +1230,7 @@ ${incomingMessageText}`;
           aria-label={localize(profile.language, 'Communication Privacy & Safety Principles', 'مبادئ أمان وخصوصية التواصل')}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
         >
-          <div className="max-w-lg w-full rounded-3xl bg-[#112C4F] border border-[#24476F] p-6 space-y-5 text-start shadow-2xl">
+          <div className="max-w-lg w-full rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] p-6 space-y-5 text-start shadow-2xl">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
                 <ShieldCheck className="w-6 h-6" />
@@ -1246,17 +1246,17 @@ ${incomingMessageText}`;
             </div>
 
             <div className="space-y-3 text-xs text-[#94A3B8] leading-relaxed">
-              <div className="p-3.5 rounded-xl bg-[#17355C] border border-[#24476F] space-y-1">
+              <div className="p-3.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-1">
                 <strong className="text-[#F8FAFC] block">1. لا محاكاة لمساعدين بشريين وهميين:</strong>
                 <p>نلتزم بالشفافية الكاملة وتوضيح ما إذا كانت المساعدة آلية أو بشرية حقيقية، مع اشتراط الموافقة الصريحة قبل فتح الكاميرا.</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#17355C] border border-[#24476F] space-y-1">
+              <div className="p-3.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-1">
                 <strong className="text-[#F8FAFC] block">2. حظر تنفيذ المعاملات المالية المباشرة:</strong>
                 <p>التطبيق إرشادي فقط ولا ينفذ أي مدفوعات أو تحويلات، ولا يدعي قدرة الكاميرا على كشف الأوراق النقدية المزيفة.</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#17355C] border border-[#24476F] space-y-1">
+              <div className="p-3.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-1">
                 <strong className="text-[#F8FAFC] block">3. منع الإرسال التلقائي دون مراجعة:</strong>
                 <p>لن يتم إرسال أو نشر أي رسالة نصية أو بريد إلكتروني دون مراجعتك ونقرك الصريح على زر الإرسال أو النسخ.</p>
               </div>

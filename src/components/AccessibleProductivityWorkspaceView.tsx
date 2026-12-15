@@ -693,21 +693,21 @@ export default function AccessibleProductivityWorkspaceView({
   return (
     <div
       className={`w-full min-w-0 max-w-full overflow-x-hidden min-h-screen flex flex-col ${
-        isDarkMode ? 'bg-[#0A2342] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[#0A2342]'
+        isDarkMode ? 'bg-[var(--color-midnight-bg)] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[var(--color-midnight-bg)]'
       } font-sans selection:bg-[#1769AA]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* ── HEADER & NAVIGATION ── */}
       <header
         role="banner"
-        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-[#112C4F]/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
+        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-[var(--color-midnight-surface)]/95 backdrop-blur-md border-b border-[var(--color-midnight-border)] shadow-md"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={onNavigateBack}
             aria-label={localize(profile.language, 'Back to Work & Create Section', 'الرجوع لقسم العمل والإبداع')}
-            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
           >
             <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
           </button>
@@ -716,7 +716,7 @@ export default function AccessibleProductivityWorkspaceView({
               type="button"
               onClick={onMenuClick}
               aria-label={localize(profile.language, 'Open Main Menu', 'فتح القائمة الرئيسية')}
-              className="hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+              className="hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -727,7 +727,7 @@ export default function AccessibleProductivityWorkspaceView({
               <span className="text-xs font-bold text-[#4B9FE1] uppercase tracking-wider">
                 {localize(profile.language, 'Section 3: Work & Create', 'القسم 3: العمل والإبداع')}
               </span>
-              <span className="text-[#24476F]">•</span>
+              <span className="text-[var(--color-midnight-border)]">•</span>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                 <ShieldCheck className="w-3 h-3" />
                 {localize(profile.language, 'WCAG 2.2 AA Verified', 'معتمد لإمكانية الوصول')}
@@ -793,7 +793,7 @@ export default function AccessibleProductivityWorkspaceView({
       <nav
         role="tablist"
         aria-label={localize(profile.language, 'Productivity Workspace Tools', 'أدوات مساحة الإنتاجية')}
-        className="bg-[#0D2542] border-b border-[#24476F] px-3 sm:px-6 py-2"
+        className="bg-[var(--color-midnight-bg)] border-b border-[var(--color-midnight-border)] px-3 sm:px-6 py-2"
       >
         {/* Tool cards: uniform size, numbered, with a short description (same organization as the home hub) */}
         <div role="presentation" className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-1 items-stretch">
@@ -813,7 +813,7 @@ export default function AccessibleProductivityWorkspaceView({
                 className={`relative min-w-0 w-full h-full min-h-[96px] px-2.5 py-2.5 rounded-2xl text-center transition-all flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] border ${
                   isActive
                     ? 'bg-[#1769AA] border-[#1769AA] text-white shadow-md'
-                    : 'bg-[#112C4F] border-[#24476F] text-[#F8FAFC] hover:border-[#1769AA]'
+                    : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-[#F8FAFC] hover:border-[#1769AA]'
                 }`}
               >
                 <span className="relative shrink-0">
@@ -842,7 +842,7 @@ export default function AccessibleProductivityWorkspaceView({
             className="space-y-4"
           >
             {/* Action Bar & Dictation Controls */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-5 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-5 shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-bold text-[#F8FAFC] flex items-center gap-2">
@@ -892,7 +892,7 @@ export default function AccessibleProductivityWorkspaceView({
                     }}
                     className={`flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer border transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
                       isDarkMode
-                        ? 'bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border-[#24476F]'
+                        ? 'bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border-[var(--color-midnight-border)]'
                         : 'bg-white hover:bg-slate-50 text-[#1769AA] border-slate-300 shadow-sm'
                     }`}
                   >
@@ -903,7 +903,7 @@ export default function AccessibleProductivityWorkspaceView({
               </div>
 
               {/* Typed / Voice Command Quick Box */}
-              <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#24476F]">
+              <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[var(--color-midnight-border)]">
                 <input
                   type="text"
                   value={dictationInput}
@@ -919,7 +919,7 @@ export default function AccessibleProductivityWorkspaceView({
                       ? 'اكتب أو أملِ جملتك (مثال: "عنوان رئيسي ملخص الاجتماع" أو "نقطة جديدة مناقشة الميزانية")'
                       : L('Type or dictate (e.g. "Heading 1 Project Roadmap" or "New bullet Review budget")')
                   }
-                  className="flex-1 min-h-[48px] px-4 py-2.5 bg-[#0A2342] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC] placeholder-[#64748B] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                  className="flex-1 min-h-[48px] px-4 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC] placeholder-[#64748B] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                 />
                 <button
                   type="button"
@@ -933,8 +933,8 @@ export default function AccessibleProductivityWorkspaceView({
             </div>
 
             {/* Document Blocks Transcript */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#24476F]">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-midnight-border)]">
                 <span className="text-sm font-bold text-[#94A3B8] uppercase">
                   {localize(
                     profile.language,
@@ -953,7 +953,7 @@ export default function AccessibleProductivityWorkspaceView({
                         'Document as Markdown'
                       )
                     }
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] text-sm font-semibold border border-[#24476F] flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                    className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] text-sm font-semibold border border-[var(--color-midnight-border)] flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
                   >
                     {copiedKey === 'doc_md' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{localize(profile.language, 'Copy Markdown', 'نسخ Markdown')}</span>
@@ -982,7 +982,7 @@ export default function AccessibleProductivityWorkspaceView({
 
               {voiceDoc.blocks.length === 0 ? (
                 <div className="text-center py-12 text-[#94A3B8] space-y-2">
-                  <FileText className="w-10 h-10 mx-auto text-[#24476F]" />
+                  <FileText className="w-10 h-10 mx-auto text-[var(--color-midnight-border)]" />
                   <p className="font-semibold text-sm">
                     {localize(profile.language, 'Document is empty. Dictate or type above.', 'المستند فارغ حالياً. أملِ أو اكتب أعلاه لبدء العمل.')}
                   </p>
@@ -992,11 +992,11 @@ export default function AccessibleProductivityWorkspaceView({
                   {voiceDoc.blocks.map((block, idx) => (
                     <article
                       key={block.id}
-                      className="p-4 rounded-xl bg-[#0A2342] border border-[#24476F] flex items-start justify-between gap-4 group hover:border-[#1769AA]/50 transition-all"
+                      className="p-4 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] flex items-start justify-between gap-4 group hover:border-[#1769AA]/50 transition-all"
                     >
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#17355C] text-[#4B9FE1] border border-[#24476F]">
+                          <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[var(--color-midnight-elevated)] text-[#4B9FE1] border border-[var(--color-midnight-border)]">
                             {block.type}
                           </span>
                           <span className="text-xs text-[#64748B]">#{idx + 1}</span>
@@ -1031,7 +1031,7 @@ export default function AccessibleProductivityWorkspaceView({
                           label=""
                           onSpeak={() => speakText(block.text)}
                           ariaLabel={localize(profile.language, `Read block ${idx + 1}`, `استمع للفقرة ${idx + 1}`)}
-                          className="min-w-[44px] p-2 rounded-xl bg-[#17355C] text-[#4B9FE1] hover:bg-[#1769AA]/20 transition-all cursor-pointer"
+                          className="min-w-[44px] p-2 rounded-xl bg-[var(--color-midnight-elevated)] text-[#4B9FE1] hover:bg-[#1769AA]/20 transition-all cursor-pointer"
                         />
                         <button
                           type="button"
@@ -1043,7 +1043,7 @@ export default function AccessibleProductivityWorkspaceView({
                             speakText(isAr ? 'تم حذف العنصر' : L('Block removed'));
                           }}
                           aria-label={localize(profile.language, `Delete block ${idx + 1}`, `حذف الفقرة ${idx + 1}`)}
-                          className="min-h-[44px] min-w-[44px] p-2 rounded-xl bg-[#17355C] text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] p-2 rounded-xl bg-[var(--color-midnight-elevated)] text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1065,7 +1065,7 @@ export default function AccessibleProductivityWorkspaceView({
             className="grid grid-cols-1 lg:grid-cols-12 gap-6"
           >
             {/* Form Inputs (Left / Top) */}
-            <div className="lg:col-span-5 bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="lg:col-span-5 bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
                 <Mail className="w-5 h-5 text-[#1769AA]" />
                 <span>{localize(profile.language, 'Draft Parameters & Controls', 'إعدادات الصياغة وضبط النبرة')}</span>
@@ -1082,7 +1082,7 @@ export default function AccessibleProductivityWorkspaceView({
                     onChange={(e) => setEmailInput({ ...emailInput, recipient: e.target.value })}
                     placeholder={localize(profile.language, 'e.g. Prof. Ahmed / HR manager', 'مثال: أ.د. أحمد / مدير الموارد البشرية')}
                     aria-label={localize(profile.language, 'Recipient Name / Title', 'اسم أو صفة المستلم')}
-                    className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC]"
+                    className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC]"
                   />
                 </div>
 
@@ -1096,7 +1096,7 @@ export default function AccessibleProductivityWorkspaceView({
                     onChange={(e) => setEmailInput({ ...emailInput, purpose: e.target.value })}
                     placeholder={localize(profile.language, 'e.g. Ask for an extension on the assignment', 'مثال: طلب تمديد موعد تسليم الواجب')}
                     aria-label={localize(profile.language, 'Core Purpose / Subject', 'الغرض الرئيسي من الرسالة')}
-                    className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC]"
+                    className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC]"
                   />
                 </div>
 
@@ -1108,7 +1108,7 @@ export default function AccessibleProductivityWorkspaceView({
                     <select
                       value={emailInput.dialect}
                       onChange={(e) => setEmailInput({ ...emailInput, dialect: e.target.value as WritingDialect })}
-                      className="w-full min-h-[48px] px-2 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC]"
+                      className="w-full min-h-[48px] px-2 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC]"
                     >
                       <option value="msa">{isAr ? 'فصحى معتمدة' : 'Formal MSA'}</option>
                       <option value="egyptian">{isAr ? 'عامية مصرية' : L('Egyptian Ammiya')}</option>
@@ -1123,7 +1123,7 @@ export default function AccessibleProductivityWorkspaceView({
                     <select
                       value={emailInput.tone}
                       onChange={(e) => setEmailInput({ ...emailInput, tone: e.target.value as WritingTone })}
-                      className="w-full min-h-[48px] px-2 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC]"
+                      className="w-full min-h-[48px] px-2 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC]"
                     >
                       <option value="formal">{isAr ? 'رسمي' : 'Formal'}</option>
                       <option value="academic">{isAr ? 'أكاديمي' : L('Academic')}</option>
@@ -1140,7 +1140,7 @@ export default function AccessibleProductivityWorkspaceView({
                     <select
                       value={emailInput.length}
                       onChange={(e) => setEmailInput({ ...emailInput, length: e.target.value as WritingLength })}
-                      className="w-full min-h-[48px] px-2 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC]"
+                      className="w-full min-h-[48px] px-2 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC]"
                     >
                       <option value="short">{isAr ? 'قصير' : L('Short')}</option>
                       <option value="medium">{isAr ? 'متوسط' : L('Medium')}</option>
@@ -1162,7 +1162,7 @@ export default function AccessibleProductivityWorkspaceView({
                         keyPoints: e.target.value.split('\n').filter(Boolean),
                       })
                     }
-                    className="w-full p-3 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC] leading-relaxed"
+                    className="w-full p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC] leading-relaxed"
                   />
                 </div>
 
@@ -1176,7 +1176,7 @@ export default function AccessibleProductivityWorkspaceView({
                     onChange={(e) => setEmailInput({ ...emailInput, deadlineOrNextStep: e.target.value })}
                     placeholder={localize(profile.language, 'e.g. Next Thursday at 4 PM', 'مثال: الخميس القادم الساعة 4 عصراً')}
                     aria-label={localize(profile.language, 'Deadline or Desired Action', 'الموعد النهائي أو الإجراء المطلوب')}
-                    className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC]"
+                    className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC]"
                   />
                 </div>
 
@@ -1197,9 +1197,9 @@ export default function AccessibleProductivityWorkspaceView({
             </div>
 
             {/* Generated Review Area (Right / Bottom) */}
-            <div className="lg:col-span-7 bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-7 bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-4">
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#24476F]">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--color-midnight-border)]">
                   <div>
                     <h3 className="text-base font-bold text-[#F8FAFC]">
                       {localize(profile.language, 'Generated Draft Review', 'مراجعة المسودة الكاملة')}
@@ -1213,7 +1213,7 @@ export default function AccessibleProductivityWorkspaceView({
 
                   {generatedDraft && (
                   <div className="flex items-center gap-2">
-                    <ListenButton isAr={isAr} onSpeak={() => speakText(generatedDraft.fullDraftText)} className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[#17355C] text-[#4B9FE1] hover:bg-[#1769AA]/20 text-sm font-bold border border-[#24476F] flex items-center justify-center gap-2 cursor-pointer" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen', 'استماع')} />
+                    <ListenButton isAr={isAr} onSpeak={() => speakText(generatedDraft.fullDraftText)} className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-midnight-elevated)] text-[#4B9FE1] hover:bg-[#1769AA]/20 text-sm font-bold border border-[var(--color-midnight-border)] flex items-center justify-center gap-2 cursor-pointer" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen', 'استماع')} />
                     <button
                       type="button"
                       onClick={() =>
@@ -1239,11 +1239,11 @@ export default function AccessibleProductivityWorkspaceView({
 
                 {/* Draft Content Card (empty until the user generates one) */}
                 {generatedDraft ? (
-                  <div className="p-4 rounded-xl bg-[#0A2342] border border-[#24476F] space-y-3 font-mono text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap select-all">
+                  <div className="p-4 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] space-y-3 font-mono text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap select-all">
                     {generatedDraft.fullDraftText}
                   </div>
                 ) : (
-                  <div className="p-8 rounded-xl bg-[#0A2342] border border-dashed border-[#24476F] text-center space-y-2">
+                  <div className="p-8 rounded-xl bg-[var(--color-midnight-bg)] border border-dashed border-[var(--color-midnight-border)] text-center space-y-2">
                     <Mail className="w-8 h-8 mx-auto text-[#4B9FE1]" aria-hidden="true" />
                     <p className="text-sm font-bold text-[#F8FAFC]">
                       {localize(profile.language, 'No draft yet', 'لا توجد مسودة بعد')}
@@ -1259,7 +1259,7 @@ export default function AccessibleProductivityWorkspaceView({
               <div
                 role="note"
                 aria-label={localize(profile.language, 'Privacy notice', 'إشعار الخصوصية والأمان')}
-                className="p-3.5 rounded-xl bg-[#17355C] border border-[#24476F] text-xs text-[#94A3B8] flex items-start gap-2.5"
+                className="p-3.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-xs text-[#94A3B8] flex items-start gap-2.5"
               >
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <p className="leading-relaxed">{generatedDraft ? generatedDraft.disclaimer : (isAr ? EMAIL_SECURITY_DISCLAIMER_AR : EMAIL_SECURITY_DISCLAIMER_EN)}</p>
@@ -1277,7 +1277,7 @@ export default function AccessibleProductivityWorkspaceView({
             className="space-y-4"
           >
             {/* Topic Input & Generation Bar */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
@@ -1323,7 +1323,7 @@ export default function AccessibleProductivityWorkspaceView({
                       URL.revokeObjectURL(url);
                       toast.success(localize(profile.language, 'Exported HTML Deck', 'تم تحميل العرض كصفحة ويب ميسرة'));
                     }}
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 disabled:opacity-50 text-[#4B9FE1] border border-[#24476F] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 disabled:opacity-50 text-[#4B9FE1] border border-[var(--color-midnight-border)] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                   >
                     <FileDown className="w-4 h-4" />
                     <span>{localize(profile.language, 'HTML Deck', 'صفحة HTML ميسرة')}</span>
@@ -1332,18 +1332,18 @@ export default function AccessibleProductivityWorkspaceView({
               </div>
 
               {/* Topic Formulation */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-[#24476F]">
+              <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-[var(--color-midnight-border)]">
                 <input
                   type="text"
                   value={presentationTopic}
                   onChange={(e) => setPresentationTopic(e.target.value)}
                   placeholder={localize(profile.language, 'Presentation Topic...', 'عنوان أو موضوع العرض التقديمي...')}
-                  className="flex-1 min-h-[48px] px-4 py-2 bg-[#0A2342] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC]"
+                  className="flex-1 min-h-[48px] px-4 py-2 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC]"
                 />
                 <select
                   value={slideCount}
                   onChange={(e) => setSlideCount(Number(e.target.value))}
-                  className="min-h-[48px] px-4 py-2 bg-[#0A2342] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC]"
+                  className="min-h-[48px] px-4 py-2 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC]"
                 >
                   <option value={3}>{isAr ? '3 شرائح' : L('3 Slides')}</option>
                   <option value={4}>{isAr ? '4 شرائح' : L('4 Slides')}</option>
@@ -1366,7 +1366,7 @@ export default function AccessibleProductivityWorkspaceView({
                 rows={3}
                 aria-label={localize(profile.language, 'Optional notes to base the slides on', 'ملاحظات اختيارية تبني عليها الشرايح')}
                 placeholder={localize(profile.language, 'Optional: paste your notes here and the slides will use only them.', 'اختياري: الصق ملاحظاتك هنا والشرايح هتعتمد عليها بس.')}
-                className="w-full px-4 py-2 bg-[#0A2342] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC]"
+                className="w-full px-4 py-2 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC]"
               />
               <p className="text-xs text-[#A9C4DD]">
                 {localize(profile.language, 'The topic and notes are sent to an AI service to write the slides. They are not saved by Rafiqi. AI slides can contain mistakes. Check and edit them before you present.', 'الموضوع والملاحظات بيتبعتوا لخدمة ذكاء اصطناعي عشان تكتب الشرايح. رفيقي مابيحفظهاش. شرايح الذكاء الاصطناعي ممكن فيها أخطاء. راجعها وعدّلها قبل ما تعرضها.')}
@@ -1378,8 +1378,8 @@ export default function AccessibleProductivityWorkspaceView({
             </div>
 
             {/* Screen Reader Sequential Slide Navigator */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#24476F]">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--color-midnight-border)]">
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-bold text-[#4B9FE1]">
                     {localize(
@@ -1405,7 +1405,7 @@ export default function AccessibleProductivityWorkspaceView({
                       );
                     }}
                     aria-label={localize(profile.language, 'Previous Slide', 'الشريحة السابقة')}
-                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 disabled:opacity-40 text-[#4B9FE1] border border-[#24476F] flex items-center justify-center cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 disabled:opacity-40 text-[#4B9FE1] border border-[var(--color-midnight-border)] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
                   </button>
@@ -1421,7 +1421,7 @@ export default function AccessibleProductivityWorkspaceView({
                       );
                     }}
                     aria-label={localize(profile.language, 'Next Slide', 'الشريحة التالية')}
-                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 disabled:opacity-40 text-[#4B9FE1] border border-[#24476F] flex items-center justify-center cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 disabled:opacity-40 text-[#4B9FE1] border border-[var(--color-midnight-border)] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronRight className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
                   </button>
@@ -1437,12 +1437,12 @@ export default function AccessibleProductivityWorkspaceView({
                     `Slide Content: ${presentationModel.slides[currentSlideIndex].title}`,
                     `محتوى الشريحة: ${presentationModel.slides[currentSlideIndex].title}`
                   )}
-                  className="p-6 rounded-2xl bg-[#0A2342] border-2 border-[#1769AA]/60 space-y-4 shadow-xl"
+                  className="p-6 rounded-2xl bg-[var(--color-midnight-bg)] border-2 border-[#1769AA]/60 space-y-4 shadow-xl"
                 >
                   <button
                     type="button"
                     onClick={() => setEditingSlide((v) => !v)}
-                    className="px-3.5 py-2 rounded-xl bg-[#17355C] border border-[#24476F] text-[#4B9FE1] text-xs font-bold cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-[#4B9FE1] text-xs font-bold cursor-pointer"
                   >
                     {editingSlide ? localize(profile.language, 'Done editing', 'تم التعديل') : localize(profile.language, 'Edit this slide', 'عدّل الشريحة دي')}
                   </button>
@@ -1454,7 +1454,7 @@ export default function AccessibleProductivityWorkspaceView({
                           aria-label={localize(profile.language, 'Slide title', 'عنوان الشريحة')}
                           value={presentationModel.slides[currentSlideIndex].title}
                           onChange={(e) => updateSlide(currentSlideIndex, { title: e.target.value })}
-                          className="mt-1 w-full px-3 py-2 bg-[#17355C] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC]"
+                          className="mt-1 w-full px-3 py-2 bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC]"
                         />
                       </label>
                       <label className="block text-xs font-bold text-[#94A3B8]">
@@ -1464,7 +1464,7 @@ export default function AccessibleProductivityWorkspaceView({
                           rows={5}
                           value={presentationModel.slides[currentSlideIndex].bulletPoints.join('\n')}
                           onChange={(e) => updateSlide(currentSlideIndex, { bulletPoints: e.target.value.split('\n') })}
-                          className="mt-1 w-full px-3 py-2 bg-[#17355C] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC]"
+                          className="mt-1 w-full px-3 py-2 bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC]"
                         />
                       </label>
                       <label className="block text-xs font-bold text-[#94A3B8]">
@@ -1474,13 +1474,13 @@ export default function AccessibleProductivityWorkspaceView({
                           rows={4}
                           value={presentationModel.slides[currentSlideIndex].speakerNotes}
                           onChange={(e) => updateSlide(currentSlideIndex, { speakerNotes: e.target.value })}
-                          className="mt-1 w-full px-3 py-2 bg-[#17355C] border border-[#24476F] rounded-xl text-sm text-[#F8FAFC]"
+                          className="mt-1 w-full px-3 py-2 bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] rounded-xl text-sm text-[#F8FAFC]"
                         />
                       </label>
                     </div>
                   ) : (
                     <>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#F8FAFC] pb-2 border-b border-[#24476F]">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#F8FAFC] pb-2 border-b border-[var(--color-midnight-border)]">
                     {presentationModel.slides[currentSlideIndex].title}
                   </h3>
 
@@ -1497,7 +1497,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <div
                     role="note"
                     aria-label={localize(profile.language, 'Speaker Notes', 'ملاحظات المتحدث')}
-                    className="p-4 rounded-xl bg-[#17355C] border-s-4 border-[#38BDF8] text-xs text-[#CBD5E1] space-y-1"
+                    className="p-4 rounded-xl bg-[var(--color-midnight-elevated)] border-s-4 border-[#38BDF8] text-xs text-[#CBD5E1] space-y-1"
                   >
                     <strong className="block text-[#F8FAFC]">
                       {localize(profile.language, 'Speaker Notes & Screen Reader Guide:', 'ملاحظات المتحدث ودليل قارئ الشاشة:')}
@@ -1521,7 +1521,7 @@ export default function AccessibleProductivityWorkspaceView({
             className="space-y-4"
           >
             {/* Summary Cards */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
@@ -1566,7 +1566,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <button
                     type="button"
                     onClick={handleAddRow}
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{localize(profile.language, 'Add Row', 'إضافة صف')}</span>
@@ -1574,7 +1574,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <ListenButton isAr={isAr} onSpeak={() => {
                       const sum = generateSpreadsheetSummary(spreadsheetModel);
                       speakText(isAr ? sum.summaryTextAr : L(sum.summaryTextEn));
-                    }} className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]" iconClassName="w-4 h-4" label={localize(profile.language, 'Verbalize Summary', 'استماع للتحليل الإحصائي')} />
+                    }} className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]" iconClassName="w-4 h-4" label={localize(profile.language, 'Verbalize Summary', 'استماع للتحليل الإحصائي')} />
 
                   <button
                     type="button"
@@ -1591,7 +1591,7 @@ export default function AccessibleProductivityWorkspaceView({
                       URL.revokeObjectURL(url);
                       toast.success(localize(profile.language, 'Downloaded .CSV file', 'تم تحميل ملف CSV المعتمد'));
                     }}
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                   >
                     <Download className="w-4 h-4" />
                     <span>{localize(profile.language, 'Download .CSV', 'تحميل CSV')}</span>
@@ -1611,7 +1611,7 @@ export default function AccessibleProductivityWorkspaceView({
                       URL.revokeObjectURL(url);
                       toast.success(localize(profile.language, 'Downloaded Excel XML file', 'تم تحميل ملف Excel XML'));
                     }}
-                    className="col-span-2 min-h-[48px] px-4.5 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                    className="col-span-2 min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                   >
                     <FileDown className="w-4 h-4" />
                     <span>{localize(profile.language, 'Excel XML', 'ملف Excel')}</span>
@@ -1620,14 +1620,14 @@ export default function AccessibleProductivityWorkspaceView({
               </div>
 
               {/* Formula Evaluator Bar */}
-              <div className="p-4 rounded-xl bg-[#0A2342] border border-[#24476F] space-y-3">
+              <div className="p-4 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] space-y-3">
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     value={formulaInput}
                     onChange={(e) => setFormulaInput(e.target.value)}
                     placeholder={isAr ? '=SUM(B1:B4) أو =AVERAGE(B1:B4)' : '=SUM(B1:B4) or =AVERAGE(B1:B4)'}
-                    className="flex-1 min-h-[48px] px-4 py-2 font-mono text-sm bg-[#112C4F] border border-[#24476F] rounded-xl text-[#F8FAFC]"
+                    className="flex-1 min-h-[48px] px-4 py-2 font-mono text-sm bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-xl text-[#F8FAFC]"
                   />
                   <button
                     type="button"
@@ -1647,7 +1647,7 @@ export default function AccessibleProductivityWorkspaceView({
                 {evaluatedFormulaResult && (
                   <div
                     role="status"
-                    className="p-3 rounded-xl bg-[#17355C] border border-[#24476F] text-xs text-[#CBD5E1] space-y-1"
+                    className="p-3 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-xs text-[#CBD5E1] space-y-1"
                   >
                     <div className="flex items-center gap-2 font-bold text-[#F8FAFC]">
                       <span>{localize(profile.language, 'Formula Result:', 'ناتج المعادلة:')}</span>
@@ -1684,7 +1684,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <button
                     type="button"
                     onClick={() => setCellOverwriteWarning(null)}
-                    className="px-3 py-1.5 rounded-xl bg-[#112C4F] text-[#94A3B8] hover:text-white text-xs cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[var(--color-midnight-surface)] text-[#94A3B8] hover:text-white text-xs cursor-pointer"
                   >
                     {localize(profile.language, 'Cancel', 'إلغاء')}
                   </button>
@@ -1693,13 +1693,13 @@ export default function AccessibleProductivityWorkspaceView({
             )}
 
             {/* Accessible Interactive Table */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg overflow-x-auto custom-scrollbar">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg overflow-x-auto custom-scrollbar">
               <table
                 className="w-full text-start border-collapse text-xs"
                 aria-label={spreadsheetModel.name}
               >
                 <thead>
-                  <tr className="border-b border-[#24476F] text-[#94A3B8]">
+                  <tr className="border-b border-[var(--color-midnight-border)] text-[#94A3B8]">
                     <th scope="col" className="p-3 text-center w-12 font-bold">#</th>
                     {spreadsheetModel.headers.map((h, cIdx) => (
                       <th scope="col" key={cIdx} className="p-3 font-bold text-start text-[#F8FAFC]">
@@ -1712,7 +1712,7 @@ export default function AccessibleProductivityWorkspaceView({
                   {spreadsheetModel.rows.map((row, rIdx) => (
                     <tr
                       key={rIdx}
-                      className="border-b border-[#24476F]/50 hover:bg-[#17355C]/60 transition-colors"
+                      className="border-b border-[var(--color-midnight-border)]/50 hover:bg-[var(--color-midnight-elevated)]/60 transition-colors"
                     >
                       <th scope="row" className="p-3 text-center font-bold text-[#64748B]">
                         {rIdx + 1}
@@ -1755,7 +1755,7 @@ export default function AccessibleProductivityWorkspaceView({
               </table>
 
               {/* Cell Editor: one clear group (which cell, its value, the action) */}
-              <div className="mt-4 pt-4 border-t border-[#24476F] flex flex-col gap-3 text-start">
+              <div className="mt-4 pt-4 border-t border-[var(--color-midnight-border)] flex flex-col gap-3 text-start">
                 <p className="text-sm font-bold text-[#F8FAFC]">
                   {localize(profile.language, 'Edit the selected cell', 'تعديل الخلية المحددة')}
                 </p>
@@ -1769,7 +1769,7 @@ export default function AccessibleProductivityWorkspaceView({
                   onChange={(e) => setCellEditValue(e.target.value)}
                   aria-label={localize(profile.language, 'Edit selected cell value', 'تعديل قيمة الخلية المحددة')}
                   placeholder={localize(profile.language, 'New value', 'القيمة الجديدة')}
-                  className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-sm text-[#F8FAFC] font-mono"
+                  className="w-full min-h-[48px] px-3.5 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] font-mono"
                 />
                 <button
                   type="button"
@@ -1792,7 +1792,7 @@ export default function AccessibleProductivityWorkspaceView({
             className="space-y-4"
           >
             {/* What the tool needs from the user first */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <p className="text-xs text-[#94A3B8] leading-relaxed">
                 {localize(
                   profile.language,
@@ -1852,12 +1852,12 @@ export default function AccessibleProductivityWorkspaceView({
                     onChange={(e) => setChartNumbersInput(e.target.value)}
                     placeholder={'Fall 2024, 74\nSpring 2025, 82'}
                     aria-label={localize(profile.language, 'Chart numbers, one point per line', 'أرقام الرسم البياني، نقطة في كل سطر')}
-                    className="w-full p-3 rounded-xl bg-[#0A2342] border border-[#24476F] text-xs text-[#F8FAFC] font-mono"
+                    className="w-full p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-xs text-[#F8FAFC] font-mono"
                   />
                   <button
                     type="button"
                     onClick={handleUseChartNumbers}
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                    className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                   >
                     <Table className="w-4 h-4" />
                     <span>{localize(profile.language, 'Use these numbers', 'استخدم الأرقام دي')}</span>
@@ -1878,15 +1878,15 @@ export default function AccessibleProductivityWorkspaceView({
             </div>
 
             {chartModel.dataPoints.length === 0 ? (
-              <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg text-center space-y-2">
-                <BarChart3 className="w-10 h-10 mx-auto text-[#24476F]" />
+              <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg text-center space-y-2">
+                <BarChart3 className="w-10 h-10 mx-auto text-[var(--color-midnight-border)]" />
                 <p className="text-sm font-semibold text-[#94A3B8]">
                   {localize(profile.language, 'No chart yet. Add a picture or its numbers above.', 'مفيش رسم بياني لسه. ارفع صورة أو اكتب الأرقام فوق.')}
                 </p>
               </div>
             ) : (
             <>
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
@@ -1916,7 +1916,7 @@ export default function AccessibleProductivityWorkspaceView({
                         'Chart Description'
                       )
                     }
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {copiedKey === 'chart_desc' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                     <span>{localize(profile.language, 'Copy Text', 'نسخ الوصف')}</span>
@@ -1925,8 +1925,8 @@ export default function AccessibleProductivityWorkspaceView({
               </div>
 
               {/* Grounded Metrics Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#24476F]">
-                <div className="p-3.5 rounded-xl bg-[#0A2342] border border-[#24476F]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[var(--color-midnight-border)]">
+                <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]">
                   <span className="block text-xs font-bold text-[#94A3B8]">
                     {localize(profile.language, 'Total Sum', 'المجموع الكلي')}
                   </span>
@@ -1934,7 +1934,7 @@ export default function AccessibleProductivityWorkspaceView({
                     {chartAnalysis.comparisons.total} {chartModel.units || ''}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#0A2342] border border-[#24476F]">
+                <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]">
                   <span className="block text-xs font-bold text-[#94A3B8]">
                     {localize(profile.language, 'Arithmetic Average', 'المتوسط الحسابي')}
                   </span>
@@ -1942,7 +1942,7 @@ export default function AccessibleProductivityWorkspaceView({
                     {chartAnalysis.comparisons.average} {chartModel.units || ''}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#0A2342] border border-[#24476F]">
+                <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]">
                   <span className="block text-xs font-bold text-[#94A3B8]">
                     {localize(profile.language, 'Peak Observation', 'أعلى قيمة مسجلة')}
                   </span>
@@ -1950,7 +1950,7 @@ export default function AccessibleProductivityWorkspaceView({
                     {chartAnalysis.comparisons.highest.value} ({chartAnalysis.comparisons.highest.label})
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#0A2342] border border-[#24476F]">
+                <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]">
                   <span className="block text-xs font-bold text-[#94A3B8]">
                     {localize(profile.language, 'Lowest Observation', 'أدنى قيمة مسجلة')}
                   </span>
@@ -1962,14 +1962,14 @@ export default function AccessibleProductivityWorkspaceView({
             </div>
 
             {/* Structured Text Equivalent Table */}
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
-              <h3 className="text-sm font-bold text-[#F8FAFC] pb-2 border-b border-[#24476F]">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
+              <h3 className="text-sm font-bold text-[#F8FAFC] pb-2 border-b border-[var(--color-midnight-border)]">
                 {localize(profile.language, 'Structured Tabular Equivalent', 'الجدول البديل الكامل للمخطط البياني')}
               </h3>
 
               <table className="w-full text-start border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#24476F] text-[#94A3B8]">
+                  <tr className="border-b border-[var(--color-midnight-border)] text-[#94A3B8]">
                     <th scope="col" className="p-3 text-start font-bold">
                       {chartModel.xAxisTitle || localize(profile.language, 'Category', 'الفئة')}
                     </th>
@@ -1983,7 +1983,7 @@ export default function AccessibleProductivityWorkspaceView({
                 </thead>
                 <tbody>
                   {chartAnalysis.tabularEquivalent.map((row, idx) => (
-                    <tr key={idx} className="border-b border-[#24476F]/40 hover:bg-[#17355C]/50">
+                    <tr key={idx} className="border-b border-[var(--color-midnight-border)]/40 hover:bg-[var(--color-midnight-elevated)]/50">
                       <td className="p-3 font-semibold text-[#F8FAFC]">{row.label}</td>
                       <td className="p-3 font-mono font-bold text-[#4B9FE1]">
                         {row.value} {chartModel.units || ''}
@@ -1995,7 +1995,7 @@ export default function AccessibleProductivityWorkspaceView({
               </table>
 
               {/* Disclosures & Limitations */}
-              <div className="p-3.5 rounded-xl bg-[#0A2342] border border-[#24476F] text-xs text-[#94A3B8] space-y-1">
+              <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-xs text-[#94A3B8] space-y-1">
                 <span className="font-bold text-[#F8FAFC]">
                   {localize(profile.language, 'Grounding & Integrity Disclosure:', 'إقرار الشفافية ومنع الهلوسة:')}
                 </span>
@@ -2017,7 +2017,7 @@ export default function AccessibleProductivityWorkspaceView({
             aria-label={localize(profile.language, 'Smart Form Assistant', 'مساعد النماذج والاستمارات الذكي')}
             className="space-y-4"
           >
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
@@ -2039,7 +2039,7 @@ export default function AccessibleProductivityWorkspaceView({
                         setFormIsSubmittedConfirmed(false);
                       }
                     }}
-                    className="min-h-[48px] w-full min-w-0 max-w-full truncate px-4 py-2 rounded-xl bg-[#0A2342] border border-[#24476F] text-sm text-[#F8FAFC]"
+                    className="min-h-[48px] w-full min-w-0 max-w-full truncate px-4 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC]"
                   >
                     {ACCESSIBLE_FORM_TEMPLATES.map((tpl) => (
                       <option key={tpl.id} value={tpl.id}>
@@ -2051,13 +2051,13 @@ export default function AccessibleProductivityWorkspaceView({
               </div>
 
               {/* Form Fields Guided Walkthrough */}
-              <div className="space-y-4 pt-4 border-t border-[#24476F]">
+              <div className="space-y-4 pt-4 border-t border-[var(--color-midnight-border)]">
                 {selectedFormTemplate.fields.map((field) => {
                   const error = formValidationErrors[field.id];
                   return (
                     <div
                       key={field.id}
-                      className="p-4 rounded-xl bg-[#0A2342] border border-[#24476F] space-y-2"
+                      className="p-4 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <label
@@ -2095,7 +2095,7 @@ export default function AccessibleProductivityWorkspaceView({
                           onChange={(e) =>
                             setFormFieldValues({ ...formFieldValues, [field.id]: e.target.value })
                           }
-                          className="w-full min-h-[48px] px-4.5 py-2 rounded-xl bg-[#112C4F] border border-[#24476F] text-sm text-[#F8FAFC]"
+                          className="w-full min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC]"
                         >
                           <option value="">{localize(profile.language, 'Select option...', 'اختر اختياراً...')}</option>
                           {field.options?.map((opt, oIdx) => (
@@ -2112,7 +2112,7 @@ export default function AccessibleProductivityWorkspaceView({
                           onChange={(e) =>
                             setFormFieldValues({ ...formFieldValues, [field.id]: e.target.value })
                           }
-                          className="w-full p-3 rounded-xl bg-[#112C4F] border border-[#24476F] text-xs text-[#F8FAFC]"
+                          className="w-full p-3 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-xs text-[#F8FAFC]"
                         />
                       ) : (
                         <input
@@ -2123,7 +2123,7 @@ export default function AccessibleProductivityWorkspaceView({
                           onChange={(e) =>
                             setFormFieldValues({ ...formFieldValues, [field.id]: e.target.value })
                           }
-                          className="w-full min-h-[48px] px-4.5 py-2 rounded-xl bg-[#112C4F] border border-[#24476F] text-sm text-[#F8FAFC]"
+                          className="w-full min-h-[48px] px-4.5 py-2 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC]"
                         />
                       )}
 
@@ -2134,7 +2134,7 @@ export default function AccessibleProductivityWorkspaceView({
               </div>
 
               {/* Form Submission Confirmation Action */}
-              <div className="pt-4 border-t border-[#24476F] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[var(--color-midnight-border)] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>{isAr ? FORM_SECURITY_DISCLAIMER_AR : L(FORM_SECURITY_DISCLAIMER_EN)}</span>
@@ -2192,7 +2192,7 @@ export default function AccessibleProductivityWorkspaceView({
                     <Check className="w-4 h-4" />
                     <span>{localize(profile.language, 'Form Ready For Export', 'النموذج جاهز للاستخدام والتصدير')}</span>
                   </div>
-                  <pre className="p-3 rounded-xl bg-[#0A2342] border border-[#24476F] text-[#F8FAFC] whitespace-pre-wrap font-mono">
+                  <pre className="p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#F8FAFC] whitespace-pre-wrap font-mono">
                     {JSON.stringify(formFieldValues, null, 2)}
                   </pre>
                 </div>
@@ -2205,7 +2205,7 @@ export default function AccessibleProductivityWorkspaceView({
             aria-label={localize(profile.language, 'Attendance Tracker', 'متتبع الحضور والغياب')}
             className="space-y-4"
           >
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-6 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-6 shadow-lg space-y-4">
               <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
                 <CalendarCheck className="w-5 h-5 text-[#1769AA]" />
                 <span>{localize(profile.language, 'Attendance & Absence Tracker', 'متتبع الحضور والغياب')}</span>
@@ -2236,7 +2236,7 @@ export default function AccessibleProductivityWorkspaceView({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#112C4F] border-2 border-sky-500 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5 text-start"
+              className="bg-[var(--color-midnight-surface)] border-2 border-sky-500 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5 text-start"
             >
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-2xl bg-sky-500/20 text-sky-400">
@@ -2260,14 +2260,14 @@ export default function AccessibleProductivityWorkspaceView({
                 )}
               </p>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#24476F]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--color-midnight-border)]">
                 <button
                   type="button"
                   onClick={() => {
                     setShowReplacementWarning(false);
                     setPendingVoiceAction(null);
                   }}
-                  className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[#17355C] text-[#94A3B8] hover:text-white text-sm font-bold cursor-pointer"
+                  className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-midnight-elevated)] text-[#94A3B8] hover:text-white text-sm font-bold cursor-pointer"
                 >
                   {localize(profile.language, 'Cancel (Keep Data)', 'إلغاء (الحفاظ على المحتوى)')}
                 </button>

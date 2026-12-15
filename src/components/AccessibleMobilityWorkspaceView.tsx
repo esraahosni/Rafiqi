@@ -404,7 +404,7 @@ export default function AccessibleMobilityWorkspaceView({
   return (
     <div
       className={`w-full min-w-0 max-w-full overflow-x-hidden min-h-screen flex flex-col ${
-        isDarkMode ? 'bg-[#0A2342] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[#0A2342]'
+        isDarkMode ? 'bg-[var(--color-midnight-bg)] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[var(--color-midnight-bg)]'
       } font-sans selection:bg-[#1769AA]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
@@ -421,14 +421,14 @@ export default function AccessibleMobilityWorkspaceView({
       {/* ── HEADER ── */}
       <header
         role="banner"
-        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-[#112C4F]/95 backdrop-blur-md border-b border-[#24476F] shadow-md"
+        className="sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-[var(--color-midnight-surface)]/95 backdrop-blur-md border-b border-[var(--color-midnight-border)] shadow-md"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={onNavigateBack}
             aria-label={localize(profile.language, 'Back to Move & Explore Section', 'الرجوع لقسم الحركة والاستكشاف')}
-            className="min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+            className="min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
           >
             <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
           </button>
@@ -437,7 +437,7 @@ export default function AccessibleMobilityWorkspaceView({
               type="button"
               onClick={onMenuClick}
               aria-label={localize(profile.language, 'Open Main Menu', 'فتح القائمة الرئيسية')}
-              className="hidden min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[#17355C] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+              className="hidden min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -448,7 +448,7 @@ export default function AccessibleMobilityWorkspaceView({
               <span className="text-xs font-bold text-[#4B9FE1] uppercase tracking-wider">
                 {localize(profile.language, 'Section 4: Move & Explore', 'القسم 4: الحركة والاستكشاف')}
               </span>
-              <span className="text-[#24476F]">•</span>
+              <span className="text-[var(--color-midnight-border)]">•</span>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-400/70">
                 <ShieldAlert className="w-3 h-3" />
                 {localize(profile.language, 'Safety Critical Zone', 'منطقة حساسة للأمان')}
@@ -526,7 +526,7 @@ export default function AccessibleMobilityWorkspaceView({
       {/* ── SUB-NAV: 7 ACCESSIBLE MOBILITY TABS ── */}
       <nav
         aria-label={localize(profile.language, 'Mobility Assistant Tools', 'أدوات مساعد الحركة والاستكشاف')}
-        className="bg-[#0D2542] border-b border-[#24476F] px-3 sm:px-6 py-2"
+        className="bg-[var(--color-midnight-bg)] border-b border-[var(--color-midnight-border)] px-3 sm:px-6 py-2"
       >
         {/* Tool cards: uniform size, numbered, with a short description (Esraa: كل الكروت تبقى زي بعضها، مفيش صغير وكبير) */}
         <div role="tablist" className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-1 items-stretch">
@@ -546,7 +546,7 @@ export default function AccessibleMobilityWorkspaceView({
                 className={`relative min-w-0 w-full h-full min-h-[96px] px-2.5 py-2.5 rounded-2xl text-center transition-all flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] border ${
                   isActive
                     ? 'bg-[#1769AA] border-[#1769AA] text-white shadow-md'
-                    : 'bg-[#112C4F] border-[#24476F] text-[#F8FAFC] hover:border-[#1769AA]'
+                    : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-[#F8FAFC] hover:border-[#1769AA]'
                 }`}
               >
                 <span className="relative shrink-0">
@@ -588,7 +588,7 @@ export default function AccessibleMobilityWorkspaceView({
             aria-label={localize(profile.language, 'Navigation and GPS Integration', 'الملاحة وتكامل الخرائط')}
             className="space-y-4"
           >
-            <div className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-4 shadow-lg space-y-4">
+            <div className="bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] rounded-2xl p-4 shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
@@ -621,7 +621,7 @@ export default function AccessibleMobilityWorkspaceView({
 
               {/* Current position: one clear line */}
               {userCoords && gpsAccuracyMeters !== null && (
-                <div className="p-4 rounded-2xl bg-[#0A2342] border border-[#24476F] space-y-2" role="status" aria-live="polite">
+                <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] space-y-2" role="status" aria-live="polite">
                   <p className="text-base font-bold text-[#F8FAFC]" data-testid="gps-place-name">
                     {gpsPlaceName
                       ? `${localize(profile.language, 'You are in:', 'أنت في:')} ${gpsPlaceName}`
@@ -651,7 +651,7 @@ export default function AccessibleMobilityWorkspaceView({
               )}
 
               {/* Provider Selection & Launch */}
-              <div className="p-4 rounded-2xl bg-[#0A2342] border border-[#24476F] space-y-3">
+              <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] space-y-3">
                 <h3 className="text-xs font-bold text-[#F8FAFC]">
                   {localize(profile.language, 'Choose your maps app:', 'اختار تطبيق الخرائط:')}
                 </h3>
@@ -670,7 +670,7 @@ export default function AccessibleMobilityWorkspaceView({
                       className={`min-h-[48px] px-4 py-2 rounded-xl text-sm font-bold border transition-all cursor-pointer ${
                         selectedNavigationApp === p.id
                           ? 'bg-[#1769AA] text-white border-[#1769AA]'
-                          : 'bg-[#112C4F] text-[#CBD5E1] border-[#24476F] hover:text-white'
+                          : 'bg-[var(--color-midnight-surface)] text-[#CBD5E1] border-[var(--color-midnight-border)] hover:text-white'
                       }`}
                     >
                       {p.label}
@@ -720,7 +720,7 @@ export default function AccessibleMobilityWorkspaceView({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#112C4F] border-2 border-sky-500 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 text-start"
+              className="bg-[var(--color-midnight-surface)] border-2 border-sky-500 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 text-start"
             >
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-2xl bg-sky-500/20 text-sky-400">
@@ -745,11 +745,11 @@ export default function AccessibleMobilityWorkspaceView({
                 ))}
               </ul>
 
-              <div className="p-3.5 rounded-xl bg-[#0A2342] border border-sky-400/70 text-xs font-semibold text-sky-200 leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-sky-400/70 text-xs font-semibold text-sky-200 leading-relaxed">
                 {isAr ? safetyAdvisory.fullAdvisoryAr : L(safetyAdvisory.fullAdvisoryEn)}
               </div>
 
-              <div className="flex justify-end pt-2 border-t border-[#24476F]">
+              <div className="flex justify-end pt-2 border-t border-[var(--color-midnight-border)]">
                 <button
                   type="button"
                   onClick={() => setShowSafetyModal(false)}

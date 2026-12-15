@@ -369,8 +369,9 @@ export async function runPhase10MobilityTests() {
   assert(!viewContent.includes('#00AEB8'), 'src/components/AccessibleMobilityWorkspaceView.tsx contains ZERO legacy cyan #00AEB8');
   assert(viewContent.includes('#1769AA'), 'AccessibleMobilityWorkspaceView uses Unified Blue #1769AA primary brand');
   assert(viewContent.includes('#0D4778'), 'AccessibleMobilityWorkspaceView uses Unified Blue #0D4778 navy dark');
-  assert(viewContent.includes('#112C4F'), 'AccessibleMobilityWorkspaceView uses Unified Blue #112C4F surface');
-  assert(viewContent.includes('#0A2342'), 'AccessibleMobilityWorkspaceView uses Unified Blue #0A2342 deep background');
+  // Premium Midnight: the surface is a token now, not a literal navy.
+  assert(viewContent.includes('--color-midnight-surface'), 'AccessibleMobilityWorkspaceView uses the dark surface token');
+  assert(viewContent.includes('--color-midnight-bg'), 'AccessibleMobilityWorkspaceView uses the dark background token');
   assert(viewContent.includes('role="region"'), 'AccessibleMobilityWorkspaceView provides semantic ARIA regions');
   assert(viewContent.includes('aria-live'), 'AccessibleMobilityWorkspaceView provides aria-live announcements');
 

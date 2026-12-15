@@ -155,7 +155,7 @@ export default function AdminSecurityTab({
 
   if (!isInspectOwner) {
     return (
-      <div className="backdrop-blur-xl bg-[#082344]/70 border border-rose-500/30 rounded-3xl p-12 text-center max-w-xl mx-auto space-y-4">
+      <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-rose-500/30 rounded-3xl p-12 text-center max-w-xl mx-auto space-y-4">
         <div className="w-16 h-16 rounded-3xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
           <Lock className="w-8 h-8" />
         </div>
@@ -171,7 +171,7 @@ export default function AdminSecurityTab({
     <div className="space-y-8 animate-in fade-in duration-200">
       {/* Security Metrics Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="backdrop-blur-xl bg-[#082344]/70 border border-rose-500/30 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
+        <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-rose-500/30 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
           <div className="p-3 rounded-2xl bg-rose-500/15 text-rose-400 border border-rose-500/30">
             <ShieldAlert className="w-6 h-6" />
           </div>
@@ -185,8 +185,8 @@ export default function AdminSecurityTab({
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
-          <div className="p-3 rounded-2xl bg-[#16395E]/40 text-[#4B9FE1] border border-[#4B9FE1]/30">
+        <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
+          <div className="p-3 rounded-2xl bg-[var(--color-midnight-border)]/40 text-[#4B9FE1] border border-[#4B9FE1]/30">
             <Globe className="w-6 h-6" />
           </div>
           <div>
@@ -197,7 +197,7 @@ export default function AdminSecurityTab({
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
+        <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
           <div className="p-3 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-400/70">
             <Terminal className="w-6 h-6" />
           </div>
@@ -209,7 +209,7 @@ export default function AdminSecurityTab({
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
+        <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
           <div className="p-3 rounded-2xl bg-purple-500/15 text-purple-400 border border-purple-500/30">
             <Sliders className="w-6 h-6" />
           </div>
@@ -223,7 +223,7 @@ export default function AdminSecurityTab({
       </section>
 
       {/* Recent security events: read-only summary of the loaded audit records */}
-      <section className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-5 space-y-4">
+      <section className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 space-y-4">
         <div className="flex items-center gap-2">
           <ShieldAlert className="w-4 h-4 text-rose-400" />
           <h3 className="text-sm font-black text-white uppercase tracking-tight">{t('Recent security events', 'أحدث الأحداث الأمنية')}</h3>
@@ -275,12 +275,12 @@ export default function AdminSecurityTab({
             </span>
           </div>
 
-          <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-[#16395E]/50">
+          <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-[var(--color-midnight-border)]/50">
             {filteredAudits.length} {filteredAudits.length === securityAudits.length ? t('activities', 'نشاط') : (isArabic ? `من ${securityAudits.length} نشاط` : `of ${securityAudits.length} activities`)}
           </span>
 
           {auditLimit > 50 && (
-            <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-[#16395E]/60 text-[#4B9FE1] border border-[#4B9FE1]/40">
+            <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] border border-[#4B9FE1]/40">
               {t('All Records Loaded (500 max)', 'كل السجلات محمّلة (500 كحد أقصى)')}
             </span>
           )}
@@ -312,7 +312,7 @@ export default function AdminSecurityTab({
       </div>
 
       {/* Filter and Search Bar for Users and Activities */}
-      <div className="backdrop-blur-xl bg-[#0D2542]/70 border border-[#16395E]/70 shadow-xl rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/70 shadow-xl rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center gap-3">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[240px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
@@ -321,7 +321,7 @@ export default function AdminSecurityTab({
             placeholder={t('Search users, emails, UIDs, IPs, routes, or details...', 'ابحثي في المستخدمين أو الإيميلات أو UID أو IP أو المسارات...')}
             value={securitySearchTerm}
             onChange={(e) => setSecuritySearchTerm(e.target.value)}
-            className="min-h-[48px] w-full pl-10 pr-9 py-2.5 bg-[#0A2342] border border-[#16395E]/60 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all font-mono px-4 py-2.5"
+            className="min-h-[48px] w-full pl-10 pr-9 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all font-mono px-4 py-2.5"
           />
           {securitySearchTerm && (
             <button
@@ -340,7 +340,7 @@ export default function AdminSecurityTab({
           <select
             value={securityUserFilter}
             onChange={(e) => setSecurityUserFilter(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[#0A2342] border border-[#16395E]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all cursor-pointer font-bold"
+            className="w-full px-3 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all cursor-pointer font-bold"
           >
             <option value="all">{t('All Users', 'كل المستخدمين')} ({uniqueAuditUsers.length})</option>
             {uniqueAuditUsers.map((u) => (
@@ -357,7 +357,7 @@ export default function AdminSecurityTab({
           <select
             value={securityTriggerFilter}
             onChange={(e) => setSecurityTriggerFilter(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[#0A2342] border border-[#16395E]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all cursor-pointer font-bold"
+            className="w-full px-3 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all cursor-pointer font-bold"
           >
             <option value="all">{t('All Triggers', 'كل المشغّلات')} ({securityAudits.length})</option>
             <option value="devtools_inspect_shortcut">
@@ -389,11 +389,11 @@ export default function AdminSecurityTab({
       </div>
 
       {/* Inspect Audit Incidents Table */}
-      <div className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl overflow-hidden">
+      <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#082344]/95 text-xs uppercase font-black tracking-widest text-slate-400 border-b border-[#16395E]/60">
+              <tr className="bg-[var(--color-midnight-bg)]/95 text-xs uppercase font-black tracking-widest text-slate-400 border-b border-[var(--color-midnight-border)]/60">
                 <th className="p-4">{t('User / Perpetrator', 'المستخدم')}</th>
                 <th className="p-4">{t('Client Public IP', 'عنوان IP العام')}</th>
                 <th className="p-4">{t('Inspect Trigger', 'نوع الفحص')}</th>
@@ -410,7 +410,7 @@ export default function AdminSecurityTab({
                     : record.eventType === 'contextmenu_inspect'
                     ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
                     : record.eventType === 'devtools_opened'
-                    ? 'bg-[#16395E]/60 text-[#4B9FE1] border-[#4B9FE1]/40'
+                    ? 'bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] border-[#4B9FE1]/40'
                     : 'bg-sky-500/20 text-sky-300 border-sky-400/70';
 
                 return (
@@ -437,7 +437,7 @@ export default function AdminSecurityTab({
                       </div>
                     </td>
                     <td className="p-4">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-black bg-[#0A2342] border border-[#16395E]/60 px-2.5 py-1 rounded-xl text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-black bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 px-2.5 py-1 rounded-xl text-emerald-400">
                         {record.ip}
                         <button
                           onClick={() => copyToClipboard(record.ip, isArabic ? `تم نسخ IP ${record.ip}` : `IP ${record.ip} copied`)}

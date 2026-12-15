@@ -43,10 +43,10 @@ function MarkdownImage({ src, alt, ...props }: { src?: string; alt?: string; [ke
   };
 
   return (
-    <div className="my-5 max-w-2xl rounded-3xl overflow-hidden border border-[rgba(72,139,190,0.22)] bg-[#0A203A] shadow-xl group transition-all hover:border-[#1685B5]">
+    <div className="my-5 max-w-2xl rounded-3xl overflow-hidden border border-[rgba(72,139,190,0.22)] bg-[var(--color-midnight-bg)] shadow-xl group transition-all hover:border-[#1685B5]">
       <div className="relative min-h-[220px] flex items-center justify-center bg-[#071B33] overflow-hidden">
         {!loaded && !error && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#4B9FE1] bg-[#0A203A]/90 backdrop-blur-md">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#4B9FE1] bg-[var(--color-midnight-bg)]/90 backdrop-blur-md">
             <Sparkles className="w-6 h-6 animate-spin text-[#4B9FE1]" />
             <span className="text-xs font-black uppercase tracking-wider text-slate-300">
               Generating & Rendering Visual…
@@ -90,7 +90,7 @@ function MarkdownImage({ src, alt, ...props }: { src?: string; alt?: string; [ke
         )}
       </div>
       {alt && (
-        <div className="px-4 py-2.5 bg-[#0D2542] border-t border-[rgba(72,139,190,0.22)] flex items-center justify-between text-xs">
+        <div className="px-4 py-2.5 bg-[var(--color-midnight-bg)] border-t border-[rgba(72,139,190,0.22)] flex items-center justify-between text-xs">
           <span className="font-semibold text-slate-200 truncate pr-2">{alt}</span>
           <a
             href={src}
@@ -207,7 +207,7 @@ export default function MarkdownMessage({
               strong: ({ node, ...p }: any) => <strong className="font-black text-white" {...p} />,
               em: ({ node, ...p }: any) => <em className="italic text-slate-300" {...p} />,
               hr: ({ node, ...p }: any) => <hr className="my-4 border-[rgba(72,139,190,0.22)]" {...p} />,
-              blockquote: ({ node, ...p }: any) => <blockquote className="border-s-4 border-[#1769AA] bg-[#0A203A]/80 px-4 py-3 rounded-e-2xl italic text-[#F4F7FB] my-4 border border-[rgba(72,139,190,0.22)]" {...p} />,
+              blockquote: ({ node, ...p }: any) => <blockquote className="border-s-4 border-[#1769AA] bg-[var(--color-midnight-bg)]/80 px-4 py-3 rounded-e-2xl italic text-[#F4F7FB] my-4 border border-[rgba(72,139,190,0.22)]" {...p} />,
               pre: ({ node, ...p }: any) => <pre className="bg-[#071B33] text-[#F4F7FB] border border-[rgba(72,139,190,0.22)] rounded-2xl p-4 overflow-x-auto text-xs my-4 custom-scrollbar" {...p} />,
               code: ({ node, className, children, ...p }: any) => {
                 const isBlock = (className && className.includes('language-')) || String(children).includes('\n');
@@ -218,7 +218,7 @@ export default function MarkdownMessage({
                 );
               },
               table: ({ node, ...p }: any) => <div className="overflow-x-auto my-4 rounded-xl border border-[rgba(72,139,190,0.22)] bg-[#071B33]/80"><table className="w-full text-xs text-[#F4F7FB] border-collapse" {...p} /></div>,
-              th: ({ node, ...p }: any) => <th className="border-b border-[rgba(72,139,190,0.22)] bg-[#0A203A] px-4 py-3 text-start font-bold text-[#F4F7FB] tracking-wide" {...p} />,
+              th: ({ node, ...p }: any) => <th className="border-b border-[rgba(72,139,190,0.22)] bg-[var(--color-midnight-bg)] px-4 py-3 text-start font-bold text-[#F4F7FB] tracking-wide" {...p} />,
               td: ({ node, ...p }: any) => <td className="border-b border-[rgba(72,139,190,0.15)] px-4 py-2.5 text-[#B7C8DA]" {...p} />,
               img: ({ node, ...p }: any) => <MarkdownImage {...p} />,
             }}

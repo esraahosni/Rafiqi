@@ -94,10 +94,10 @@ export default function AdminUserDetailModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="user-detail-modal-title"
-        className="bg-[#0D2542] border border-[#16395E]/60 rounded-[32px] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200"
+        className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-[32px] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200"
       >
         {/* Modal Header */}
-        <div className="p-6 border-b border-[#16395E]/60 flex items-center justify-between bg-[#0A2342]/60">
+        <div className="p-6 border-b border-[var(--color-midnight-border)]/60 flex items-center justify-between bg-[var(--color-midnight-bg)]/60">
           <div className="flex items-center gap-3.5 min-w-0">
             {/* User Avatar with Zoom Lightbox Trigger */}
             <div
@@ -116,7 +116,7 @@ export default function AdminUserDetailModal({
                   className="w-14 h-14 rounded-2xl object-cover border-2 border-[#4B9FE1]/40 shadow-lg group-hover:scale-105 transition-transform bg-slate-800"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-2xl bg-[#16395E]/60 text-[#4B9FE1] font-black text-xl flex items-center justify-center border border-[#4B9FE1]/40">
+                <div className="w-14 h-14 rounded-2xl bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] font-black text-xl flex items-center justify-center border border-[#4B9FE1]/40">
                   {(user.name || user.email || '?').charAt(0).toUpperCase()}
                 </div>
               )}
@@ -159,7 +159,7 @@ export default function AdminUserDetailModal({
         </div>
 
         {/* Modal Tabs */}
-        <div className="flex border-b border-[#16395E]/60 bg-[#082344]/95 px-6 gap-2">
+        <div className="flex border-b border-[var(--color-midnight-border)]/60 bg-[var(--color-midnight-bg)]/95 px-6 gap-2">
           {[
             { id: 'profile', label: t('Overview & Details', 'نظرة عامة والتفاصيل'), icon: UserIcon },
             { id: 'logins', label: userLoginHistory.length > 0 ? (isArabic ? `تسجيلات الدخول (${userLoginHistory.length})` : `Logins (${userLoginHistory.length})`) : t('Login History', 'سجل الدخول'), icon: Globe },
@@ -208,7 +208,7 @@ export default function AdminUserDetailModal({
                 {user.photoURL && (
                   <button
                     onClick={() => onOpenPhotoLightbox(user.photoURL!, user)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#082344]/90 hover:bg-slate-800 text-[#4B9FE1] border border-[#4B9FE1]/30 rounded-xl text-xs font-bold transition-all shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-midnight-bg)]/90 hover:bg-slate-800 text-[#4B9FE1] border border-[#4B9FE1]/30 rounded-xl text-xs font-bold transition-all shrink-0"
                   >
                     <Eye className="w-3.5 h-3.5" /> {t('View Photo', 'عرض الصورة')}
                   </button>
@@ -217,26 +217,26 @@ export default function AdminUserDetailModal({
 
               {/* Key Stats Bar */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-[#0A2342] p-4 rounded-2xl border border-[#16395E]/60">
+                <div className="bg-[var(--color-midnight-bg)] p-4 rounded-2xl border border-[var(--color-midnight-border)]/60">
                   <div className="text-xs font-bold text-slate-400 uppercase">{t('Points', 'النقاط')}</div>
                   <div className="text-xl font-black text-[#4B9FE1] mt-1 font-mono">{user.points || 0}</div>
                 </div>
-                <div className="bg-[#0A2342] p-4 rounded-2xl border border-[#16395E]/60">
+                <div className="bg-[var(--color-midnight-bg)] p-4 rounded-2xl border border-[var(--color-midnight-border)]/60">
                   <div className="text-xs font-bold text-slate-400 uppercase">{t('Cognitive Score', 'الدرجة المعرفية')}</div>
                   <div className="text-xl font-black text-white mt-1 font-mono">{user.iqScore || '--'}</div>
                 </div>
-                <div className="bg-[#0A2342] p-4 rounded-2xl border border-[#16395E]/60">
+                <div className="bg-[var(--color-midnight-bg)] p-4 rounded-2xl border border-[var(--color-midnight-border)]/60">
                   <div className="text-xs font-bold text-slate-400 uppercase">{t('Cognitive Level', 'المستوى المعرفي')}</div>
                   <div className="text-sm font-black text-white mt-1.5 uppercase">{isArabic ? ({ Basic: 'أساسي', Intermediate: 'متوسط', Advanced: 'متقدم' }[(user.level || 'Intermediate') as string] || user.level) : (user.level || 'Intermediate')}</div>
                 </div>
-                <div className="bg-[#0A2342] p-4 rounded-2xl border border-[#16395E]/60">
+                <div className="bg-[var(--color-midnight-bg)] p-4 rounded-2xl border border-[var(--color-midnight-border)]/60">
                   <div className="text-xs font-bold text-slate-400 uppercase">{t('Section', 'القسم')}</div>
                   <div className="text-sm font-black text-white mt-1.5">{sectionOf(user)}</div>
                 </div>
               </div>
 
               {/* Academic & Bio Info */}
-              <div className="bg-[#0A2342] p-5 rounded-2xl border border-[#16395E]/60 space-y-3.5 text-xs font-medium">
+              <div className="bg-[var(--color-midnight-bg)] p-5 rounded-2xl border border-[var(--color-midnight-border)]/60 space-y-3.5 text-xs font-medium">
                 <h4 className="font-black uppercase tracking-wider text-slate-400 text-xs">{t('Academic & System Info', 'المعلومات الأكاديمية والنظام')}</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div><span className="text-slate-400">{t('University:', 'الجامعة:')}</span> <span className="font-bold text-white">{user.university || 'N/A'}</span></div>
@@ -281,7 +281,7 @@ export default function AdminUserDetailModal({
                   {user.lastIp && (
                     <div>
                       <span className="text-slate-400">{t('Last IP:', 'آخر IP:')}</span>{' '}
-                      <span className="font-mono text-[#4B9FE1] font-bold text-xs bg-[#0D2542] px-2 py-0.5 rounded border border-[#16395E]/60">
+                      <span className="font-mono text-[#4B9FE1] font-bold text-xs bg-[var(--color-midnight-bg)] px-2 py-0.5 rounded border border-[var(--color-midnight-border)]/60">
                         {user.lastIp}
                       </span>
                     </div>
@@ -307,7 +307,7 @@ export default function AdminUserDetailModal({
               </div>
 
               {/* Admin Actions */}
-              <div className="bg-[#0A2342] p-5 rounded-2xl border border-[#16395E]/60 space-y-3">
+              <div className="bg-[var(--color-midnight-bg)] p-5 rounded-2xl border border-[var(--color-midnight-border)]/60 space-y-3">
                 <h4 className="font-black uppercase tracking-wider text-slate-400 text-xs">{t('Admin Adjustments', 'إجراءات المشرف')}</h4>
                 <div className="flex flex-wrap items-center gap-2.5">
                   {/* Role Promotion / Demotion */}
@@ -354,7 +354,7 @@ export default function AdminUserDetailModal({
                       <button
                         onClick={() => onUpdatePoints(user, -50)}
                         disabled={busyUid === user.uid}
-                        className="px-3.5 py-1.5 bg-[#0D2542] border border-[#16395E]/50 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition-colors disabled:opacity-50"
+                        className="px-3.5 py-1.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition-colors disabled:opacity-50"
                       >
                         {t('-50 Points', '-50 نقطة')}
                       </button>
@@ -362,7 +362,7 @@ export default function AdminUserDetailModal({
                         value={user.level || 'Intermediate'}
                         onChange={(e) => onUpdateCognitiveLevel(user, e.target.value as CognitiveLevel)}
                         disabled={busyUid === user.uid}
-                        className="bg-[#0D2542] border border-[#16395E]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] cursor-pointer"
+                        className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] cursor-pointer"
                       >
                         <option value="Basic">{t('Level: Basic', 'المستوى: أساسي')}</option>
                         <option value="Intermediate">{t('Level: Intermediate', 'المستوى: متوسط')}</option>
@@ -374,7 +374,7 @@ export default function AdminUserDetailModal({
                     value={user.country && user.country !== 'Unknown' && user.country !== 'N/A' ? user.country : ''}
                     onChange={(e) => onUpdateCountry(user, e.target.value)}
                     disabled={busyUid === user.uid}
-                    className="bg-[#0D2542] border border-[#16395E]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] cursor-pointer"
+                    className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] cursor-pointer"
                     title={t("Set or update user's country", 'تحديد أو تحديث بلد المستخدم')}
                   >
                     <option value="" disabled>{t('Set Country...', 'حددي البلد...')}</option>
@@ -386,7 +386,7 @@ export default function AdminUserDetailModal({
                   </select>
                   <a
                     href={`mailto:${user.email}?subject=${isArabic ? 'رسالة من إدارة رفيقي' : 'Message from Rafiqi Admin'}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-xl hover:bg-slate-700 transition-colors border border-[#16395E]/50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-xl hover:bg-slate-700 transition-colors border border-[var(--color-midnight-border)]/50"
                   >
                     <Mail className="w-3.5 h-3.5" /> {t('Send Email', 'إرسال إيميل')}
                   </a>
@@ -424,7 +424,7 @@ export default function AdminUserDetailModal({
                         className={`p-4 rounded-2xl border transition-all ${
                           isLatest
                             ? 'bg-emerald-950/20 border-emerald-500/30'
-                            : 'bg-[#0A2342] border-[#16395E]/60'
+                            : 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-border)]/60'
                         }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
@@ -464,9 +464,9 @@ export default function AdminUserDetailModal({
                   })}
                 </div>
               ) : (
-                <div className="p-6 bg-[#0A2342] border border-[#16395E]/60 rounded-2xl space-y-3">
+                <div className="p-6 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-2xl space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-[#16395E]/30 text-[#4B9FE1] border border-[#4B9FE1]/20">
+                    <div className="p-2.5 rounded-xl bg-[var(--color-midnight-border)]/30 text-[#4B9FE1] border border-[#4B9FE1]/20">
                       <Globe className="w-5 h-5" />
                     </div>
                     <div>
@@ -513,7 +513,7 @@ export default function AdminUserDetailModal({
               {user.chatThreads && user.chatThreads.length > 0 ? (
                 <div className="space-y-2">
                   {user.chatThreads.map((thread) => (
-                    <div key={thread.id} className="p-4 bg-[#0A2342] border border-[#16395E]/60 rounded-2xl space-y-1">
+                    <div key={thread.id} className="p-4 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-2xl space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-white">{thread.title || t('Untitled Chat', 'محادثة بلا عنوان')}</span>
                         <span className="text-xs text-slate-400">{formatDate(thread.updatedAt)}</span>
@@ -536,7 +536,7 @@ export default function AdminUserDetailModal({
               {user.tasks && user.tasks.length > 0 ? (
                 <div className="space-y-2">
                   {user.tasks.map((task) => (
-                    <div key={task.id} className="flex items-center gap-3 p-3.5 bg-[#0A2342] border border-[#16395E]/60 rounded-2xl text-xs">
+                    <div key={task.id} className="flex items-center gap-3 p-3.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-2xl text-xs">
                       <div className={`p-1.5 rounded-xl ${task.completed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}`}>
                         {task.completed ? <Check className="w-3.5 h-3.5" /> : <Clock className="w-3.5 h-3.5" />}
                       </div>
@@ -559,12 +559,12 @@ export default function AdminUserDetailModal({
                 <h4 className="font-black uppercase tracking-wider text-slate-400 text-xs">{t('Firestore Document JSON', 'مستند Firestore (JSON)')}</h4>
                 <button
                   onClick={() => copyToClipboard(JSON.stringify(user, null, 2), t('JSON copied to clipboard', 'تم نسخ JSON'))}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white rounded-xl transition-colors border border-[#16395E]/50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white rounded-xl transition-colors border border-[var(--color-midnight-border)]/50"
                 >
                   <Copy className="w-3 h-3" /> {t('Copy JSON', 'نسخ JSON')}
                 </button>
               </div>
-              <pre className="p-4 bg-[#0A2342] text-emerald-400 font-mono text-xs rounded-2xl overflow-x-auto border border-[#16395E]/60 max-h-96 custom-scrollbar">
+              <pre className="p-4 bg-[var(--color-midnight-bg)] text-emerald-400 font-mono text-xs rounded-2xl overflow-x-auto border border-[var(--color-midnight-border)]/60 max-h-96 custom-scrollbar">
                 {JSON.stringify(user, null, 2)}
               </pre>
             </div>

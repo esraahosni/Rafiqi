@@ -47,7 +47,7 @@ export default function SectionToolBar({ sectionId, isAr, isDarkMode, isActive, 
     <nav
       aria-label={isAr ? section.titleAr : L(section.titleEn)}
       data-testid="section-tool-bar"
-      className={`shrink-0 w-full border-b px-3 py-2 ${isDarkMode ? 'bg-transparent border-[#33404E]' : 'bg-[#F5F9FD] border-slate-200'}`}
+      className={`shrink-0 w-full border-b px-3 py-2 ${isDarkMode ? 'bg-transparent border-[var(--color-midnight-border)]' : 'bg-[#F5F9FD] border-slate-200'}`}
     >
       <div className="flex flex-wrap gap-2" role="tablist">
         {buttons.map((f) => {
@@ -67,7 +67,7 @@ export default function SectionToolBar({ sectionId, isAr, isDarkMode, isActive, 
                 active
                   ? 'bg-[#1769AA] border-[#1769AA] text-white'
                   : isDarkMode
-                    ? 'bg-[#1A232E] border-[#33404E] text-slate-200 hover:border-[#1769AA]'
+                    ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-slate-200 hover:border-[#1769AA]'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-[#1769AA]'
               }`}
             >

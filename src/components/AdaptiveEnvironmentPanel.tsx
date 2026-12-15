@@ -261,7 +261,7 @@ export const AdaptiveEnvironmentPanel: React.FC<AdaptiveEnvironmentPanelProps> =
       {recommendations && (
         <div
           className={`p-4 rounded-2xl border space-y-3 ${
-            isDarkMode ? 'bg-[#0D2542] border-[#1769AA]/40' : 'bg-sky-50 border-sky-200'
+            isDarkMode ? 'bg-[var(--color-midnight-bg)] border-[#1769AA]/40' : 'bg-sky-50 border-sky-200'
           }`}
           data-testid="adaptive-recommendations"
         >

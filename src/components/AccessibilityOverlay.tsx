@@ -709,7 +709,7 @@ export default function AccessibilityOverlay({
         onClick={() => toggleControlsHidden(false)}
         title="Show accessibility controls"
         aria-label="Show accessibility controls"
-        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:bg-[#112C4F]/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[#24476F] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[#24476F] active:scale-95 pointer-events-auto transition-all"
+        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:bg-[var(--color-midnight-surface)]/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[var(--color-midnight-border)] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[var(--color-midnight-border)] active:scale-95 pointer-events-auto transition-all"
       >
         <Eye className="w-5 h-5" />
       </button>
@@ -736,7 +736,7 @@ export default function AccessibilityOverlay({
         onClick={() => toggleControlsHidden(true)}
         title="Hide accessibility controls"
         aria-label="Hide accessibility controls"
-        className="self-start pointer-events-auto w-9 h-9 rounded-full bg-[#112C4F]/90 backdrop-blur border border-[#24476F] text-slate-300 shadow flex items-center justify-center hover:text-white active:scale-95"
+        className="self-start pointer-events-auto w-9 h-9 rounded-full bg-[var(--color-midnight-surface)]/90 backdrop-blur border border-[var(--color-midnight-border)] text-slate-300 shadow flex items-center justify-center hover:text-white active:scale-95"
       >
         <EyeOff className="w-4 h-4" />
       </button>
@@ -804,7 +804,7 @@ export default function AccessibilityOverlay({
                   className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl transition-all active:scale-95 border-2 ${
                     isListening
                       ? "bg-rose-500 border-rose-400 text-white animate-pulse"
-                      : "bg-[#112C4F] border-[#24476F] text-white hover:bg-[#17355C]"
+                      : "bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-white hover:bg-[var(--color-midnight-elevated)]"
                   }`}
                   aria-pressed={isListening}
                   title={isListening ? "Stop listening" : "Start listening"}
@@ -990,7 +990,7 @@ export default function AccessibilityOverlay({
               <button
                 onClick={isVisionActive ? stopVision : startVision}
                 className={`p-5 rounded-3xl shadow-2xl transition-all active:scale-95 flex items-center gap-3 ${
-                  isVisionActive ? "bg-emerald-500 scale-105" : "bg-[#112C4F]"
+                  isVisionActive ? "bg-emerald-500 scale-105" : "bg-[var(--color-midnight-surface)]"
                 }`}
               >
                 {isVisionActive ? (
