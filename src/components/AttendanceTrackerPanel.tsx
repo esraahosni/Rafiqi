@@ -66,9 +66,9 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
     return () => unsub();
   }, [uid, isArabic]);
 
-  const cardCls = isDarkMode ? 'bg-[#112C4F] border-[#24476F]' : 'bg-white border-stone-200';
-  const textCls = isDarkMode ? 'text-[#F8FAFC]' : 'text-stone-900';
-  const subCls = isDarkMode ? 'text-[#94A3B8]' : 'text-stone-500';
+  const cardCls = isDarkMode ? 'surface-control border-[#24476F]' : 'bg-white border-stone-200';
+  const textCls = isDarkMode ? 'text-main' : 'text-stone-900';
+  const subCls = isDarkMode ? 'text-sub' : 'text-stone-500';
 
   const addSubject = async () => {
     if (!uid || !newName.trim()) return;
@@ -101,7 +101,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
     return (
       <div className={`p-6 rounded-3xl border ${cardCls}`} data-testid="attendance-signin-note">
         <div className="flex items-center gap-2 mb-2">
-          <CalendarCheck className="w-5 h-5 text-[#4B9FE1]" aria-hidden="true" />
+          <CalendarCheck className="w-5 h-5 text-accent" aria-hidden="true" />
           <h3 className={`text-sm font-black ${textCls}`}>
             {isArabic ? 'متتبع الحضور والغياب' : L('Attendance tracker')}
           </h3>
@@ -120,7 +120,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
       {/* Add subject */}
       <div className={`p-5 rounded-3xl border space-y-3 ${cardCls}`}>
         <div className="flex items-center gap-2">
-          <Plus className="w-5 h-5 text-[#4B9FE1]" aria-hidden="true" />
+          <Plus className="w-5 h-5 text-accent" aria-hidden="true" />
           <h3 className={`text-sm font-black ${textCls}`}>
             {isArabic ? 'إضافة مادة' : L('Add a subject')}
           </h3>
@@ -134,7 +134,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
             aria-label={isArabic ? 'اسم المادة' : L('Subject name')}
             placeholder={isArabic ? 'اسم المادة (مثال: فيزياء)' : L('Subject name (e.g., Physics)')}
             className={`p-3 rounded-2xl border text-xs ${
-              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
+              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-main placeholder:text-sub' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
             }`}
           />
           <input
@@ -146,7 +146,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
             aria-label={isArabic ? 'نسبة الحضور المطلوبة' : L('Required attendance percent')}
             placeholder={isArabic ? 'النسبة المطلوبة % (افتراضي 75)' : L('Required % (default 75)')}
             className={`p-3 rounded-2xl border text-xs ${
-              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
+              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-main placeholder:text-sub' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
             }`}
           />
           <input
@@ -157,7 +157,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
             aria-label={isArabic ? 'إجمالي المحاضرات المخططة' : L('Total planned sessions')}
             placeholder={isArabic ? 'إجمالي المحاضرات (اختياري)' : L('Total sessions (optional)')}
             className={`p-3 rounded-2xl border text-xs ${
-              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-[#F8FAFC] placeholder:text-[#94A3B8]' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
+              isDarkMode ? 'bg-[#09101A] border-[#24476F] text-main placeholder:text-sub' : 'bg-stone-50 border-stone-300 text-stone-900 placeholder:text-stone-400'
             }`}
           />
         </div>
@@ -201,7 +201,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
                   type="button"
                   onClick={() => uid && deleteSubject(uid, s.id)}
                   aria-label={isArabic ? `حذف مادة ${s.name}` : `Delete subject ${s.name}`}
-                  className={`p-1.5 rounded-xl transition-colors cursor-pointer ${isDarkMode ? 'text-[#94A3B8] hover:text-rose-400' : 'text-stone-400 hover:text-rose-500'}`}
+                  className={`p-1.5 rounded-xl transition-colors cursor-pointer ${isDarkMode ? 'text-sub hover:text-rose-400' : 'text-stone-400 hover:text-rose-500'}`}
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>

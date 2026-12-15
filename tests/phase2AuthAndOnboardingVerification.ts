@@ -127,8 +127,11 @@ export async function runPhase2AuthAndOnboardingVerification(): Promise<{
   );
 
   // Adaptive background and text tokens for Light and Dark
+  // The dark surface moved from the literal #0A2342 to the surface-page token,
+  // whose dark value is that same colour. Either form satisfies the invariant.
   assert(
-    loginCode.includes('bg-slate-50 dark:bg-[#0A2342]') && loginCode.includes('text-slate-900 dark:text-[#F8FAFC]'),
+    (loginCode.includes('bg-slate-50 dark:bg-[#0A2342]') || loginCode.includes('bg-slate-50 dark:surface-page')) &&
+      (loginCode.includes('text-slate-900 dark:text-[#F8FAFC]') || loginCode.includes('text-slate-900 dark:text-main')),
     'Login.tsx must use adaptive background and text tokens supporting both Light and Dark themes'
   );
 

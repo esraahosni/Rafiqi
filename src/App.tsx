@@ -1293,7 +1293,7 @@ export default function App() {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center" role="status" aria-live="polite">
           <div className="flex flex-col items-center gap-4">
             <Loader2 className="w-10 h-10 text-primary animate-spin" aria-hidden="true" />
-            <p className="text-slate-400 font-mono text-xs uppercase tracking-[0.3em] animate-pulse">
+            <p className="text-sub font-mono text-xs uppercase tracking-[0.3em] animate-pulse">
               {loading ? "Authenticating..." : "Syncing Profile..."}
             </p>
           </div>
@@ -1326,9 +1326,9 @@ export default function App() {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-4 text-center max-w-sm">
           <AlertCircle className="w-10 h-10 text-sky-400" />
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-sub text-sm leading-relaxed">
             {L("Couldn't reach your profile. Check your connection and try again — your data is safe.")}
-            <span className="block mt-2 text-slate-500" dir="rtl">تعذّر الوصول لملفك. راجع الاتصال وحاول تاني — بياناتك في أمان.</span>
+            <span className="block mt-2 text-sub" dir="rtl">تعذّر الوصول لملفك. راجع الاتصال وحاول تاني — بياناتك في أمان.</span>
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -1336,7 +1336,7 @@ export default function App() {
           >
             <RefreshCw className="w-4 h-4" /> Retry · إعادة المحاولة
           </button>
-          <button onClick={() => logout()} className="text-xs text-slate-500 underline">
+          <button onClick={() => logout()} className="text-xs text-sub underline">
             Sign out · تسجيل الخروج
           </button>
         </div>
@@ -1567,14 +1567,14 @@ export default function App() {
         // .rf-field-page removes its page colour and whitens the text that lands on
         // the gradient. The security panel inside keeps its own surface and text.
         return (
-          <div className={`flex-1 flex flex-col ${isDarkMode ? 'rf-field-page text-white' : 'rf-field-page text-white'} overflow-y-auto custom-scrollbar p-4 md:p-8`}>
+          <div className={`flex-1 flex flex-col ${isDarkMode ? 'rf-field-page text-main' : 'rf-field-page text-main'} overflow-y-auto custom-scrollbar p-4 md:p-8`}>
             <header className="flex items-center gap-3 mb-6">
               <button
                 type="button"
                 onClick={handleBack}
                 aria-label={localize(activeProfile.language, 'Back to Dashboard Hub', 'الرجوع للوحة الميزات الرئيسية')}
                 title={localize(activeProfile.language, 'Back to Dashboard Hub', 'الرجوع للوحة الميزات الرئيسية')}
-                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-white hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
+                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-main hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
               >
                 <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
                 <span className="text-xs font-bold hidden sm:inline">{localize(activeProfile.language, 'Back', 'رجوع')}</span>
@@ -1582,7 +1582,7 @@ export default function App() {
               <button 
                 type="button"
                 onClick={handleOpenMobileMenu}
-                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-white hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
+                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-main hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
                 aria-label={localize(activeProfile.language, 'Toggle menu', 'فتح القائمة الرئيسية')}
               >
                 <Menu className="w-6 h-6" />

@@ -91,7 +91,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
   ];
 
   return (
-    <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-white" dir={isArabic ? 'rtl' : 'ltr'}>
+    <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="mx-auto w-full max-w-xl px-4 py-4 pb-24 flex flex-col gap-4">
         <header className="space-y-1">
           <h1 className="text-3xl font-black">{isArabic ? 'التذكيرات والمساعدات اليومية' : L('Daily reminders and aids')}</h1>
@@ -114,7 +114,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
               key={b.q}
               type="button"
               onClick={() => quick(b.q)}
-              className="min-h-[72px] rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 shadow-sm text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-600 dark:text-white text-lg font-bold flex items-center justify-center gap-2"
+              className="min-h-[72px] rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 shadow-sm text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-600 dark:text-main text-lg font-bold flex items-center justify-center gap-2"
             >
               {b.icon}
               {isArabic ? b.ar : b.en}
@@ -151,7 +151,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
               aria-label={isArabic ? 'اسم التذكير' : L('Reminder name')}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 w-full min-h-[64px] rounded-2xl bg-white border-2 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-white shadow-sm px-4 text-xl font-normal"
+              className="mt-1 w-full min-h-[64px] rounded-2xl bg-white border-2 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-main shadow-sm px-4 text-xl font-normal"
             />
           </label>
           <label className="block text-lg font-bold">
@@ -161,7 +161,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="mt-1 w-full min-h-[64px] rounded-2xl bg-white border-2 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-white shadow-sm px-4 text-xl font-normal"
+              className="mt-1 w-full min-h-[64px] rounded-2xl bg-white border-2 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-main shadow-sm px-4 text-xl font-normal"
             />
           </label>
           <button
@@ -225,7 +225,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
             ) : (
             <div key={c.id} className="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-600 p-4 text-center space-y-1">
               <p className="text-lg font-bold text-slate-800 dark:text-slate-200">{isArabic ? (c.nameAr || c.nameEn) : (c.nameEn || c.nameAr)}</p>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-sub dark:text-slate-400">
                 {isArabic ? 'الرقم مش متسجل — ضيفه من الإعدادات' : L('Number not set - add it from settings')}
               </p>
             </div>
@@ -236,7 +236,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
         <button
           type="button"
           onClick={onNavigateBack}
-          className="w-full min-h-[64px] rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xl font-bold"
+          className="w-full min-h-[64px] rounded-2xl bg-slate-700 hover:bg-slate-600 text-main text-xl font-bold"
         >
           {isArabic ? 'رجوع' : L('Back')}
         </button>

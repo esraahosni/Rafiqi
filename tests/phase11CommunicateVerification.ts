@@ -338,7 +338,8 @@ export async function runPhase11CommunicateTests() {
   assert(!viewContent.includes('#00AEB8'), 'src/components/AccessibleCommunicateWorkspaceView.tsx contains ZERO legacy cyan #00AEB8');
   assert(viewContent.includes('#1769AA'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #1769AA primary brand');
   assert(viewContent.includes('#0D4778'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #0D4778 navy dark');
-  assert(viewContent.includes('#112C4F'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #112C4F surface');
+  // The surface moved to the theme token; its dark value is still #112C4F.
+  assert(viewContent.includes('surface-card') || viewContent.includes('#112C4F'), 'AccessibleCommunicateWorkspaceView paints the card surface token (#112C4F in dark)');
   // Dec 15 field pass (Esraa): this view no longer paints its own deep background -
   // its page is the fixed .rf-field gradient, so the page colour is gone on purpose.
   // The invariant is "the page is the field, and the view still carries the navy

@@ -167,7 +167,7 @@ export const ReadingSupportPanel: React.FC<ReadingSupportPanelProps> = ({
                   <React.Fragment key={si}>
                     <span className={si % 2 === 0 ? 'font-black' : ''}>{syl}</span>
                     {si < chunk.syllables.length - 1 && (
-                      <span className="text-[#4B9FE1] font-black">·</span>
+                      <span className="text-accent font-black">·</span>
                     )}
                   </React.Fragment>
                 ))}

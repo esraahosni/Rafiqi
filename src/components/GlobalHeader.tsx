@@ -279,7 +279,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       aria-label={t('Global Application Header', 'شريط العنوان والتحكم الرئيسي')}
       className={`rf-chrome rf-chrome-glass relative ${mobileSearchOpen ? 'h-auto flex-wrap py-2 md:h-16 md:flex-nowrap md:py-0' : 'h-16'} w-full shrink-0 border-b ${
         isDarkMode 
-          ? 'bg-[#0E2745]/95 border-[#1E2E44] text-slate-100' 
+          ? 'bg-[#0E2745]/95 border-[#1E2E44] text-main' 
           : 'bg-white/95 border-[#D6E1EC] text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
       } backdrop-blur-md px-1 sm:px-6 flex items-center justify-between gap-0.5 sm:gap-3 z-30 transition-colors select-none`}
     >
@@ -293,7 +293,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             aria-label={t('Open navigation menu', 'فتح القائمة الرئيسية')}
             className={`lg:hidden shrink-0 p-2 min-h-[44px] min-w-[44px] rounded-xl border ${
               isDarkMode 
-                ? 'border-[#24476F] text-slate-300 hover:text-white hover:bg-slate-800' 
+                ? 'border-[#24476F] text-sub hover:text-main hover:bg-slate-800' 
                 : 'border-slate-200 text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             } flex items-center justify-center cursor-pointer transition-all active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
           >
@@ -316,7 +316,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             <span className="text-base font-black tracking-tight text-slate-900 dark:text-white leading-none">
               Rafiqi
             </span>
-            <span className="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1] border border-[#1769AA]/30 uppercase">
+            <span className="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[#1769AA]/15 text-accent dark:text-[#4B9FE1] border border-[#1769AA]/30 uppercase">
               A11y
             </span>
           </div>
@@ -332,7 +332,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           <button
             type="button"
             onClick={() => onNavigate?.('disability', 'hub')}
-            className={`flex items-center gap-1 px-1.5 py-1 rounded-xl text-sub hover:text-[#1769AA] dark:hover:text-[#4B9FE1] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
+            className={`flex items-center gap-1 px-1.5 py-1 rounded-xl text-sub hover:text-accent dark:hover:text-accent transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
             title={t('Return to Home Dashboard', 'الرجوع للرئيسية')}
           >
             <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -341,14 +341,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
 
           <ChevronRight className={`w-3.5 h-3.5 text-faint shrink-0 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />
 
-          <span className="text-slate-900 dark:text-white font-extrabold truncate min-w-0 max-w-[38vw] sm:max-w-none" title={breadcrumbs.sectionTitle}>
+          <span className="text-slate-900 dark:text-main font-extrabold truncate min-w-0 max-w-[38vw] sm:max-w-none" title={breadcrumbs.sectionTitle}>
             {breadcrumbs.sectionTitle}
           </span>
 
           {breadcrumbs.subTab && (
             <>
               <ChevronRight className={`w-3.5 h-3.5 text-faint shrink-0 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />
-              <span className="text-[#1769AA] dark:text-[#4B9FE1] font-bold truncate min-w-0 max-w-[26vw]" title={breadcrumbs.subTab}>
+              <span className="text-accent dark:text-[#4B9FE1] font-bold truncate min-w-0 max-w-[26vw]" title={breadcrumbs.subTab}>
                 {breadcrumbs.subTab}
               </span>
             </>
@@ -368,7 +368,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           aria-haspopup="true"
           data-testid="header-sections-menu"
           className={`min-h-[48px] px-3 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
-            isDarkMode ? 'border-[#24476F] text-slate-200 hover:bg-slate-800' : 'border-slate-200 text-slate-800 hover:bg-slate-100'
+            isDarkMode ? 'border-[#24476F] text-main hover:bg-slate-800' : 'border-slate-200 text-slate-800 hover:bg-slate-100'
           }`}
         >
           <span>{t('Sections', 'الأقسام')}</span>
@@ -379,7 +379,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             role="menu"
             aria-label={t('Sections', 'الأقسام')}
             className={`absolute top-full mt-2 start-0 w-64 p-1.5 rounded-2xl border shadow-xl z-50 ${
-              isDarkMode ? 'bg-[#112C4F] border-[#24476F] text-white' : 'bg-white border-slate-200 text-slate-900'
+              isDarkMode ? 'surface-control border-[#24476F] text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
             {PRODUCT_SECTIONS.map((sec) => (
@@ -393,7 +393,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                 }}
                 className={`w-full min-h-[48px] px-3 rounded-xl text-start text-sm font-semibold flex items-center justify-between gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   currentSection === sec.id
-                    ? 'bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1]'
+                    ? 'bg-[#1769AA]/15 text-accent dark:text-[#4B9FE1]'
                     : isDarkMode ? 'hover:bg-slate-800' : 'hover:bg-slate-100'
                 }`}
               >
@@ -437,7 +437,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             placeholder={t('Search tools, features, sign dictionary...', 'ابحث في الأدوات، الميزات، وقاموس الإشارة...')}
             className={`w-full min-h-[48px] md:min-h-[40px] text-sm md:text-xs font-medium ps-9 pe-12 py-2 rounded-xl border ${
               isDarkMode 
-                ? 'bg-[#112C4F] border-[#24476F] text-white placeholder-slate-400 focus:border-[#1769AA]' 
+                ? 'surface-control border-[#24476F] text-white placeholder-slate-400 focus:border-[#1769AA]' 
                 : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#1769AA]'
             } transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/30`}
             aria-label={t('Global search', 'البحث العام في رفيقي')}
@@ -455,7 +455,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               role="listbox"
               aria-label={t('Search results', 'نتائج البحث')}
               className={`max-md:static md:absolute md:top-full mt-2 start-0 end-0 rounded-2xl border shadow-xl z-50 overflow-hidden ${
-                isDarkMode ? 'bg-[#112C4F] border-[#24476F] text-white' : 'bg-white border-slate-200 text-slate-900'
+                isDarkMode ? 'surface-control border-[#24476F] text-white' : 'bg-white border-slate-200 text-slate-900'
               }`}
             >
               {searchResults.length === 0 ? (
@@ -471,7 +471,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                     aria-selected="false"
                     onClick={() => handlePickResult(r)}
                     className={`w-full text-start px-3.5 py-2.5 flex flex-col gap-0.5 cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1769AA] ${
-                      isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-slate-100'
+                      isDarkMode ? 'hover:surface-raised' : 'hover:bg-slate-100'
                     }`}
                   >
                     <span className="text-xs font-bold leading-tight">{r.title}</span>
@@ -500,7 +500,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           aria-expanded={mobileSearchOpen}
           aria-label={t('Search tools', 'ابحث عن أداة')}
           className={`md:hidden min-h-[44px] min-w-[44px] rounded-full border flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
-            isDarkMode ? 'border-[#24476F] text-slate-200 hover:bg-slate-800' : 'border-slate-200 text-slate-800 hover:bg-slate-100'
+            isDarkMode ? 'border-[#24476F] text-main hover:bg-slate-800' : 'border-slate-200 text-slate-800 hover:bg-slate-100'
           }`}
         >
           <Search className="w-5 h-5" aria-hidden="true" />
@@ -525,7 +525,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               isAr
                 ? 'bg-[#1769AA] text-white shadow-xs'
-                : 'text-[#4A5A70] hover:text-[#0B1220]'
+                : 'text-sub hover:text-main'
             }`}
           >
             عربي
@@ -538,7 +538,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               !isAr && !isFr
                 ? 'bg-[#1769AA] text-white shadow-xs'
-                : 'text-[#4A5A70] hover:text-[#0B1220]'
+                : 'text-sub hover:text-main'
             }`}
           >
             EN
@@ -551,7 +551,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               isFr
                 ? 'bg-[#1769AA] text-white shadow-xs'
-                : 'text-[#4A5A70] hover:text-[#0B1220]'
+                : 'text-sub hover:text-main'
             }`}
           >
             FR
@@ -576,9 +576,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             /* The control is box-less; its glass comes from the chrome, so the ink
                has to come from the theme too: dark on the light glass, light on
                the dark one. The ring follows the same rule, or it disappears. */
-            className="rf-account-control flex items-center gap-2 p-1.5 min-h-[48px] rounded-xl bg-transparent border-0 text-[#0B1220] dark:text-white cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] dark:focus-visible:ring-white/70 hover:bg-white/10 transition-all" 
+            className="rf-account-control flex items-center gap-2 p-1.5 min-h-[48px] rounded-xl bg-transparent border-0 text-main dark:text-main cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] dark:focus-visible:ring-white/70 hover:bg-white/10 transition-all" 
           >
-            <div className="w-7 h-7 rounded-xl bg-transparent text-[#0B1220] dark:text-white text-xs font-bold flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 rounded-xl bg-transparent text-main dark:text-main text-xs font-bold flex items-center justify-center shrink-0">
               {profile.photoURL ? (
                 <img src={profile.photoURL} alt="" className="w-full h-full object-cover rounded-xl" />
               ) : userInitial ? (
@@ -598,7 +598,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               role="menu"
               aria-label={t('User options', 'خيارات الحساب')}
               className={`absolute end-0 mt-2 w-64 rounded-2xl border ${
-                isDarkMode ? 'bg-[#112C4F] border-[#24476F] text-white' : 'bg-white border-slate-200 text-slate-900'
+                isDarkMode ? 'surface-control border-[#24476F] text-white' : 'bg-white border-slate-200 text-slate-900'
               } shadow-xl p-2 z-50 text-start space-y-1 animate-in fade-in duration-150`}
             >
               {/* User info chip: only what her account really has. The access-mode pill
@@ -637,10 +637,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                   onNavigate?.('profile');
                 }}
                 className={`w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 transition-colors cursor-pointer ${
-                  isDarkMode ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'
+                  isDarkMode ? 'hover:bg-slate-800 text-main' : 'hover:bg-slate-100 text-slate-800'
                 }`}
               >
-                <User className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+                <User className="w-4 h-4 text-accent dark:text-[#4B9FE1]" />
                 <span>{t('Profile & Passport', 'الملف الشخصي وجواز التيسير')}</span>
               </button>
 

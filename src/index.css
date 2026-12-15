@@ -608,6 +608,8 @@ html.high-contrast button:focus-visible {
   --surface-card: #FFFFFF;
   --surface-control: #E8F2FB;
   --surface-raised: #DCE9F7;
+  --color-accent-text: #1769AA;
+  --color-danger-text: #C43D4D;
 }
 
 /* Theme-aware text and surfaces. Deliberately NOT inside @layer utilities: a
@@ -618,6 +620,8 @@ html.high-contrast button:focus-visible {
 .text-main { color: var(--color-text-main, #0B1220); }
 .text-sub { color: var(--color-text-muted, #4A5A70); }
 .text-faint { color: var(--color-text-faint, #64748B); }
+.text-accent { color: var(--color-accent-text, #1769AA); }
+.text-danger { color: var(--color-danger-text, #C43D4D); }
 .surface-page { background-color: var(--surface-page); }
 .surface-card { background-color: var(--surface-card); }
 .surface-control { background-color: var(--surface-control); }
@@ -1762,6 +1766,8 @@ textarea:not(.vision-ref *):focus {
   --surface-card: #0D2542;
   --surface-control: #112C4F;
   --surface-raised: #17355C;
+  --color-accent-text: #A6D4FA;
+  --color-danger-text: #FFA4A4;
   --rf-tg-page: #17212B;
   --rf-tg-raised: #26323F;
   --rf-tg-inset: #0E1621;

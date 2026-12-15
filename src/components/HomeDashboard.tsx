@@ -244,7 +244,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   // strongest part of the page field (the violet bloom sits behind the greeting).
   const bodyColor = 'text-sub';
   const rowDivider = isDarkMode ? 'border-[#24476F]' : 'border-[#EDF2F8]';
-  const accentText = isDarkMode ? 'text-[#7DD3FC]' : 'text-[#0284C7]';
+  const accentText = isDarkMode ? 'text-accent' : 'text-accent';
   // Glyph ramp: white on #3B82F6..#8B5CF6 stays above the 3:1 icon floor.
   // Same accent as the Search button: one accent for every action on the page.
   const iconTile = 'rf-accent-solid';
@@ -313,7 +313,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 }}
                 aria-label={t('Clear search', 'مسح البحث')}
                 className={`min-h-[48px] min-w-[48px] grid place-items-center rounded-xl cursor-pointer ${focusRing} ${
-                  isDarkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-[#4B5C74] hover:bg-slate-100'
+                  isDarkMode ? 'text-sub hover:bg-slate-800' : 'text-sub hover:bg-slate-100'
                 }`}
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -321,7 +321,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             )}
             <kbd
               className={`hidden sm:inline-block px-2 py-1 rounded-md text-[11px] font-mono border ${
-                isDarkMode ? 'border-[#24476F] text-slate-300' : 'border-[#C9D8E6] text-[#4B5C74]'
+                isDarkMode ? 'border-[#24476F] text-sub' : 'border-[#C9D8E6] text-sub'
               }`}
               aria-hidden="true"
             >
@@ -358,7 +358,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       type="button"
                       onClick={() => openSearchHit(hit)}
                       className={`w-full min-h-[56px] px-4 py-2 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors ${focusRing} ${
-                        isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-[#F4F9FE]'
+                        isDarkMode ? 'hover:surface-raised' : 'hover:bg-[#F4F9FE]'
                       }`}
                     >
                       <span className="flex items-center gap-3 min-w-0">
@@ -369,7 +369,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         </span>
                       </span>
                       <span className={`shrink-0 text-xs font-bold px-2 py-1 rounded-full ${
-                        isDarkMode ? 'bg-[#38BDF8]/15 text-[#7DD3FC]' : 'bg-[#E0F2FE] text-[#0369A1]'
+                        isDarkMode ? 'bg-[#38BDF8]/15 text-accent' : 'bg-[#E0F2FE] text-[#0369A1]'
                       }`}>
                         {hit.sectionTitle}
                       </span>
@@ -468,7 +468,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                               )
                             }
                             className={`w-full min-h-[52px] px-4 py-2 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors ${focusRing} ${
-                              isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-[#F4F9FE]'
+                              isDarkMode ? 'hover:surface-raised' : 'hover:bg-[#F4F9FE]'
                             }`}
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
@@ -507,7 +507,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               type="button"
               onClick={openLastThread}
               className={`w-full min-h-[72px] px-4 py-3 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors ${focusRing} ${
-                isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-[#F4F9FE]'
+                isDarkMode ? 'hover:surface-raised' : 'hover:bg-[#F4F9FE]'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">

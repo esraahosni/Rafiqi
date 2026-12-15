@@ -708,7 +708,7 @@ export default function AccessibilityOverlay({
         onClick={() => toggleControlsHidden(false)}
         title={localize(profile.language, "Show accessibility controls", "إظهار أدوات الإتاحة")}
         aria-label={localize(profile.language, "Show accessibility controls", "إظهار أدوات الإتاحة")}
-        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:bg-[#112C4F]/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[#24476F] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[#24476F] active:scale-95 pointer-events-auto transition-all"
+        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:surface-control/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[#24476F] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[#24476F] active:scale-95 pointer-events-auto transition-all"
       >
         <Eye className="w-5 h-5" />
       </button>
@@ -735,7 +735,7 @@ export default function AccessibilityOverlay({
         onClick={() => toggleControlsHidden(true)}
         title={localize(profile.language, "Hide accessibility controls", "إخفاء أدوات الإتاحة")}
         aria-label={localize(profile.language, "Hide accessibility controls", "إخفاء أدوات الإتاحة")}
-        className="self-start pointer-events-auto w-9 h-9 rounded-full bg-[#112C4F]/90 backdrop-blur border border-[#24476F] text-slate-300 shadow flex items-center justify-center hover:text-white active:scale-95"
+        className="self-start pointer-events-auto w-9 h-9 rounded-full surface-control/90 backdrop-blur border border-[#24476F] text-sub shadow flex items-center justify-center hover:text-white active:scale-95"
       >
         <EyeOff className="w-4 h-4" />
       </button>
@@ -845,7 +845,7 @@ export default function AccessibilityOverlay({
                       onClick={interpretWithAI}
                       disabled={!isVisionActive || isVisionAnalyzing}
                       title={localize(profile.language, "Interpret a full word/gesture with AI", "ترجمة كلمة/إشارة كاملة بالذكاء الاصطناعي")}
-                      className="px-2 py-1 bg-primary text-white text-xs font-black uppercase rounded-xl hover:bg-primary disabled:opacity-40 flex items-center gap-1"
+                      className="px-2 py-1 bg-primary text-main text-xs font-black uppercase rounded-xl hover:bg-primary disabled:opacity-40 flex items-center gap-1"
                     >
                       {isVisionAnalyzing ? (
                         <RefreshCw className="w-3 h-3 animate-spin" />
@@ -955,7 +955,7 @@ export default function AccessibilityOverlay({
 
               {isVisionActive && (
                 <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-20">
-                  <div className="px-3 py-1 bg-primary/90 text-white text-xs font-black uppercase tracking-widest rounded-full flex items-center gap-2">
+                  <div className="px-3 py-1 bg-primary/90 text-main text-xs font-black uppercase tracking-widest rounded-full flex items-center gap-2">
                     <RefreshCw className="w-3 h-3 animate-spin" />{" "}
                     {visionStatus}
                   </div>
@@ -970,20 +970,20 @@ export default function AccessibilityOverlay({
               <button
                 onClick={isVisionActive ? stopVision : startVision}
                 className={`p-5 rounded-3xl shadow-2xl transition-all active:scale-95 flex items-center gap-3 ${
-                  isVisionActive ? "bg-emerald-500 scale-105" : "bg-[#112C4F]"
+                  isVisionActive ? "bg-emerald-500 scale-105" : "surface-control"
                 }`}
               >
                 {isVisionActive ? (
                   <>
-                    <VideoOff className="w-6 h-6 text-white" />
-                    <span className="text-white text-xs font-black uppercase tracking-widest">
+                    <VideoOff className="w-6 h-6 text-main" />
+                    <span className="text-main text-xs font-black uppercase tracking-widest">
                       {localize(profile.language, "Stop Vision", "إيقاف الرؤية")}
                     </span>
                   </>
                 ) : (
                   <>
-                    <Video className="w-6 h-6 text-white" />
-                    <span className="text-white text-xs font-black uppercase tracking-widest">
+                    <Video className="w-6 h-6 text-main" />
+                    <span className="text-main text-xs font-black uppercase tracking-widest">
                       {localize(profile.language, "Start Sign Translation", "بدء ترجمة الإشارة")}
                     </span>
                   </>

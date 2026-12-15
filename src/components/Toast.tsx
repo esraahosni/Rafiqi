@@ -145,7 +145,7 @@ export function ToastContainer({ rtl = false }: ToastContainerProps) {
         {toasts.map(item => {
           let Icon = Info;
           let borderAccent = "border-s-4 border-s-[#38BDF8] border-[#4A1224]/60 shadow-[#4A1224]/40";
-          let iconColor = "text-[#38BDF8]";
+          let iconColor = "text-accent";
 
           switch (item.type) {
             case "success":

@@ -110,9 +110,9 @@ export default function AroundMe({ isAr, onResult }: { isAr: boolean; onResult?:
   };
 
   return (
-    <section aria-label={loc("What's around me", 'إيه اللي حواليا')} className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-4 shadow-lg space-y-3 text-start">
-      <h2 className="text-base font-bold text-[#F8FAFC]">{loc("What's around me", 'إيه اللي حواليا')}</h2>
-      <p className="text-xs text-[#A9C4DD]">
+    <section aria-label={loc("What's around me", 'إيه اللي حواليا')} className="surface-control border border-[#24476F] rounded-2xl p-4 shadow-lg space-y-3 text-start">
+      <h2 className="text-base font-bold text-main">{loc("What's around me", 'إيه اللي حواليا')}</h2>
+      <p className="text-xs text-sub">
         {loc(
           'Your location is sent once to our server and then to OpenStreetMap to find named places within about 300 metres. It is not saved.',
           'موقعك بيتبعت مرة واحدة لسيرفرنا وبعدين لـ OpenStreetMap عشان نلاقي أماكن بأسماء في حدود ٣٠٠ متر. مابيتحفظش.'
@@ -133,14 +133,14 @@ export default function AroundMe({ isAr, onResult }: { isAr: boolean; onResult?:
         {status === 'working' ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Compass className="w-4 h-4" />}
         <span>{loc("Tell me what's around me", 'قولّي إيه اللي حواليا')}</span>
       </button>
-      {status === 'idle' && <p className="text-xs text-[#94A3B8]">{loc('Nothing yet. Press the button to start.', 'لسه مفيش حاجة. دوس الزرار عشان نبدأ.')}</p>}
-      {note && <p role={status === 'error' ? 'alert' : 'status'} aria-live="polite" className={`text-xs ${status === 'error' ? 'text-rose-300' : 'text-[#A9C4DD]'}`}>{note}</p>}
+      {status === 'idle' && <p className="text-xs text-sub">{loc('Nothing yet. Press the button to start.', 'لسه مفيش حاجة. دوس الزرار عشان نبدأ.')}</p>}
+      {note && <p role={status === 'error' ? 'alert' : 'status'} aria-live="polite" className={`text-xs ${status === 'error' ? 'text-rose-300' : 'text-sub'}`}>{note}</p>}
       {items.length > 0 && (
         <ul className="space-y-2">
           {items.slice(0, 8).map((p, i) => (
-            <li key={i} className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] text-sm text-[#F8FAFC]">
+            <li key={i} className="p-4 rounded-2xl surface-raised border border-[#24476F] text-sm text-main">
               <span className="font-bold">{p.name}</span>
-              <span className="block text-xs text-[#A9C4DD]">
+              <span className="block text-xs text-sub">
                 {describeDistance(p.meters, isAr)}, {describeDirection(p.bearing, heading, isAr)}
                 {p.wheelchair ? ` · ${loc('wheelchair on OSM', 'كرسي متحرك على OSM')}: ${p.wheelchair}` : ''}
               </span>

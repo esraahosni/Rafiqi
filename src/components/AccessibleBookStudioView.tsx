@@ -417,13 +417,13 @@ export default function AccessibleBookStudioView({
   return (
     <div
       dir={metadata.language === 'ar' || metadata.language === 'mixed' ? 'rtl' : 'ltr'}
-      className={`rf-field-page flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 text-white`}
+      className={`rf-field-page flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 text-main`}
     >
       {/* ── TOP HEADER ── */}
       <header
         className={`px-4 py-2.5 sm:px-6 sm:py-3 border-b backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 z-20 transition-colors duration-300 ${
           isDarkMode
-            ? 'border-stone-800 bg-rafiqi-bg-dark/95 text-white'
+            ? 'border-stone-800 bg-rafiqi-bg-dark/95 text-main'
             : 'border-stone-200/90 bg-white/95 text-stone-900 shadow-sm'
         }`}
       >
@@ -445,7 +445,7 @@ export default function AccessibleBookStudioView({
               onClick={onNavigateBack}
               aria-label={isArLocale ? 'الرجوع للوحة الميزات' : L('Back')}
               className={`min-h-[44px] min-w-[44px] p-2.5 rounded-xl border flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
-                isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-[#4B9FE1]' : 'bg-stone-100 border-stone-200 text-[#1769AA]'
+                isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-accent' : 'bg-stone-100 border-stone-200 text-accent'
               }`}
             >
               <ArrowLeft className={`w-5 h-5 ${isArLocale ? 'rotate-180' : ''}`} />
@@ -538,7 +538,7 @@ export default function AccessibleBookStudioView({
                      surface, heavier, with its number and label at full strength. */
                   isActive
                     ? isDarkMode
-                      ? 'bg-white/12 text-white font-black'
+                      ? 'bg-white/12 text-main font-black'
                       : 'bg-white text-stone-950 font-black shadow-sm'
                     : isDarkMode
                     ? 'text-stone-400 hover:text-stone-200 hover:bg-white/5 font-bold'
@@ -600,7 +600,7 @@ export default function AccessibleBookStudioView({
                       : 'bg-white border-stone-200 hover:border-[#1769AA]/50 text-stone-800 shadow-sm'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#1769AA]/10 text-accent dark:text-[#4B9FE1] flex items-center justify-center shrink-0">
                     <FileUp className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -643,7 +643,7 @@ export default function AccessibleBookStudioView({
                   isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800' : 'bg-white border-stone-200 shadow-sm'
                 }`}
               >
-                <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
+                <div className="flex items-center gap-2 text-accent dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
                   <Bookmark className="w-4 h-4" />
                   <span>{isArLocale ? 'بيانات وهوية الكتاب / الوثيقة التعليمية' : L('Document Identity & Metadata')}</span>
                 </div>
@@ -658,7 +658,7 @@ export default function AccessibleBookStudioView({
                       id="book-meta-title" aria-label={isArLocale ? 'عنوان الكتاب أو المستند' : L('Document Title')} value={metadata.title}
                       onChange={(e) => setMetadata({ ...metadata, title: e.target.value })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                       placeholder={isArLocale ? 'مثال: كتاب الفيزياء الحيوية' : L('e.g. Biophysics Lecture Notes')}
                     />
@@ -673,7 +673,7 @@ export default function AccessibleBookStudioView({
                       id="book-meta-subtitle" aria-label={isArLocale ? 'العنوان الفرعي أو الوحدة' : L('Subtitle or Unit')} value={metadata.subtitle || ''}
                       onChange={(e) => setMetadata({ ...metadata, subtitle: e.target.value })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                       placeholder={isArLocale ? 'مثال: الوحدة الأولى: الميكانيكا' : L('e.g. Unit 1: Mechanics')}
                     />
@@ -689,7 +689,7 @@ export default function AccessibleBookStudioView({
                       placeholder={isArLocale ? 'اسمك أو اسم المعلم' : L('Your name or your teacher name')}
                       onChange={(e) => setMetadata({ ...metadata, author: e.target.value })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     />
                   </div>
@@ -704,7 +704,7 @@ export default function AccessibleBookStudioView({
                       placeholder={isArLocale ? 'مثال: الفيزياء' : L('e.g. Physics')}
                       onChange={(e) => setMetadata({ ...metadata, subject: e.target.value })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     />
                   </div>
@@ -719,7 +719,7 @@ export default function AccessibleBookStudioView({
                       placeholder={isArLocale ? 'مثال: الصف الثالث الثانوي' : L('e.g. Grade 12')}
                       onChange={(e) => setMetadata({ ...metadata, gradeLevel: e.target.value })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     />
                   </div>
@@ -732,7 +732,7 @@ export default function AccessibleBookStudioView({
                       value={metadata.language}
                       onChange={(e) => setMetadata({ ...metadata, language: e.target.value as StudioLanguage })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors cursor-pointer ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     >
                       <option value="ar">{isArLocale ? 'العربية (RTL من اليمين لليسار)' : L('Arabic (RTL)')}</option>
@@ -763,7 +763,7 @@ export default function AccessibleBookStudioView({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
+                  <div className="flex items-center gap-2 text-accent dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
                     <FileText className="w-4 h-4" />
                     <span>{isArLocale ? 'محرر المحتوى والنصوص التعليمية' : L('Educational Content Source')}</span>
                   </div>
@@ -777,7 +777,7 @@ export default function AccessibleBookStudioView({
                   onChange={(e) => setRawContent(e.target.value)}
                   rows={14}
                   className={`w-full p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed font-sans outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors custom-scrollbar ${
-                    isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                    isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                   }`}
                   placeholder={
                     isArLocale
@@ -849,11 +849,11 @@ export default function AccessibleBookStudioView({
                       >
                         <div className="flex items-center justify-between">
                           <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                            isSelected ? 'bg-[#1769AA] text-white' : 'bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]'
+                            isSelected ? 'bg-[#1769AA] text-white' : 'bg-[#1769AA]/10 text-accent dark:text-[#4B9FE1]'
                           }`}>
                             <BookOpen className="w-4 h-4" />
                           </div>
-                          {isSelected && <Check className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />}
+                          {isSelected && <Check className="w-4 h-4 text-accent dark:text-[#4B9FE1]" />}
                         </div>
                         <h3 className={`font-bold text-sm ${isSelected ? 'text-[#0D4778] dark:text-[#4B9FE1]' : ''}`}>
                           {isArLocale ? group.titleAr : L(group.titleEn)}
@@ -876,7 +876,7 @@ export default function AccessibleBookStudioView({
                                 aria-pressed={vActive}
                                 className={`min-h-[48px] px-2 py-2 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
                                   vActive
-                                    ? 'bg-transparent text-white font-black'
+                                    ? 'bg-transparent text-main font-black'
                                     : isDarkMode
                                     ? 'bg-transparent text-stone-300 font-bold'
                                     : 'bg-transparent text-stone-600 font-bold'
@@ -906,7 +906,7 @@ export default function AccessibleBookStudioView({
                   isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800' : 'bg-white border-stone-200 shadow-sm'
                 }`}
               >
-                <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
+                <div className="flex items-center gap-2 text-accent dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
                   <Settings2 className="w-4 h-4" />
                   <span>{isArLocale ? 'تخصيص خيارات التنسيق والطباعة' : L('Layout & Formatting Settings')}</span>
                 </div>
@@ -921,7 +921,7 @@ export default function AccessibleBookStudioView({
                       value={metadata.answerSpaceStyle}
                       onChange={(e) => setMetadata({ ...metadata, answerSpaceStyle: e.target.value as AnswerSpaceStyle })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors cursor-pointer ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     >
                       <option value="dots">{isArLocale ? 'نقاط متباعدة (..................)' : L('Dot leaders (......)')}</option>
@@ -940,7 +940,7 @@ export default function AccessibleBookStudioView({
                       value={metadata.fontFamily}
                       onChange={(e) => setMetadata({ ...metadata, fontFamily: e.target.value })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors cursor-pointer ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     >
                       <option value="Segoe UI">Segoe UI (موصى به للواجهات العربية المودرن)</option>
@@ -960,7 +960,7 @@ export default function AccessibleBookStudioView({
                       value={metadata.fontSizeScale}
                       onChange={(e) => setMetadata({ ...metadata, fontSizeScale: e.target.value as any })}
                       className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] transition-colors cursor-pointer ${
-                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
+                        isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-300 text-stone-900 shadow-sm'
                       }`}
                     >
                       <option value="normal">{isArLocale ? 'حجم طبيعي (Standard 11pt/16pt)' : L('Normal (11pt/16pt)')}</option>
@@ -979,7 +979,7 @@ export default function AccessibleBookStudioView({
                       aria-label={isArLocale ? 'إدراج صفحة غلاف كاملة' : L('Include Title Cover Page')}
                       checked={metadata.includeCoverPage}
                       onChange={(e) => setMetadata({ ...metadata, includeCoverPage: e.target.checked })}
-                      className="w-4 h-4 rounded text-[#1769AA] focus:ring-[#1769AA] cursor-pointer"
+                      className="w-4 h-4 rounded text-accent focus:ring-[#1769AA] cursor-pointer"
                     />
                     <span className="text-xs font-bold">
                       {isArLocale ? 'إدراج صفحة غلاف كاملة' : L('Include Title Cover Page')}
@@ -993,7 +993,7 @@ export default function AccessibleBookStudioView({
                       aria-label={isArLocale ? 'إدراج فهرس محتويات' : L('Include Table of Contents')}
                       checked={metadata.includeTableOfContents}
                       onChange={(e) => setMetadata({ ...metadata, includeTableOfContents: e.target.checked })}
-                      className="w-4 h-4 rounded text-[#1769AA] focus:ring-[#1769AA] cursor-pointer"
+                      className="w-4 h-4 rounded text-accent focus:ring-[#1769AA] cursor-pointer"
                     />
                     <span className="text-xs font-bold">
                       {isArLocale ? 'إدراج فهرس محتويات' : L('Include Table of Contents')}
@@ -1007,7 +1007,7 @@ export default function AccessibleBookStudioView({
                       aria-label={isArLocale ? 'إدراج ملحق نموذج الإجابة' : L('Include Answer Key Appendix')}
                       checked={metadata.includeAnswerKey}
                       onChange={(e) => setMetadata({ ...metadata, includeAnswerKey: e.target.checked })}
-                      className="w-4 h-4 rounded text-[#1769AA] focus:ring-[#1769AA] cursor-pointer"
+                      className="w-4 h-4 rounded text-accent focus:ring-[#1769AA] cursor-pointer"
                     />
                     <span className="text-xs font-bold">
                       {isArLocale ? 'إدراج ملحق نموذج الإجابة' : L('Include Answer Key Appendix')}
@@ -1020,7 +1020,7 @@ export default function AccessibleBookStudioView({
                     type="button"
                     onClick={() => setActiveStep(1)}
                     className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 ${
-                      isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
+                      isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-accent bg-white'
                     }`}
                   >
                     {isArLocale ? 'الرجوع للمحتوى' : L('Back to Content')}
@@ -1060,7 +1060,7 @@ export default function AccessibleBookStudioView({
                   </p>
                 </div>
 
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1] border border-[#1769AA]/20">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#1769AA]/10 text-accent dark:text-[#4B9FE1] border border-[#1769AA]/20">
                   {stats.sectionsCount} {isArLocale ? 'أبواب وأقسام' : L('sections')} • {stats.questionsCount} {isArLocale ? 'سؤال' : L('questions')}
                 </span>
               </div>
@@ -1119,7 +1119,7 @@ export default function AccessibleBookStudioView({
                       {/* Questions List for this Section */}
                       {sec.questions && sec.questions.length > 0 && (
                         <div data-testid="exercise-formatting" className="space-y-2.5 pt-2">
-                          <h4 className="text-xs font-bold text-[#1769AA] dark:text-[#4B9FE1] flex items-center gap-1.5">
+                          <h4 className="text-xs font-bold text-accent dark:text-[#4B9FE1] flex items-center gap-1.5">
                             <HelpCircle className="w-3.5 h-3.5" />
                             <span>{isArLocale ? 'الأسئلة والتمارين المكتشفة بهذا القسم:' : L('Recognized Questions in this section:')}</span>
                           </h4>
@@ -1133,7 +1133,7 @@ export default function AccessibleBookStudioView({
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-black text-[#1769AA] dark:text-[#4B9FE1]">
+                                  <span className="font-black text-accent dark:text-[#4B9FE1]">
                                     {isArLocale ? `س ${qIdx + 1}:` : `Q ${qIdx + 1}:`}
                                   </span>
                                   {/* Question Type Selector */}
@@ -1183,7 +1183,7 @@ export default function AccessibleBookStudioView({
                                       );
                                     }}
                                     className={`w-12 px-1.5 py-0.5 rounded border text-center font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
-                                      isDarkMode ? 'bg-rafiqi-surface-dark border-stone-700 text-white' : 'bg-white border-stone-300 text-stone-900'
+                                      isDarkMode ? 'bg-rafiqi-surface-dark border-stone-700 text-main' : 'bg-white border-stone-300 text-stone-900'
                                     }`}
                                   />
                                 </div>
@@ -1225,7 +1225,7 @@ export default function AccessibleBookStudioView({
                   type="button"
                   onClick={() => setActiveStep(2)}
                   className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 ${
-                    isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
+                    isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-accent bg-white'
                   }`}
                 >
                   {isArLocale ? 'الرجوع للقوالب' : L('Back to Templates')}
@@ -1284,12 +1284,12 @@ export default function AccessibleBookStudioView({
               {/* Document Overview Summary Banner */}
               <div
                 className={`p-6 sm:p-8 rounded-3xl border shadow-sm ${
-                  isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-900'
+                  isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800 text-main' : 'bg-white border-stone-200 text-stone-900'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <span className="text-xs font-black text-[#1769AA] dark:text-[#4B9FE1] uppercase tracking-wider">
+                    <span className="text-xs font-black text-accent dark:text-[#4B9FE1] uppercase tracking-wider">
                       {isArLocale ? 'جاهز للتصدير الأكاديمي' : L('Ready for Academic Export')}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black tracking-tight">{metadata.title}</h2>
@@ -1318,7 +1318,7 @@ export default function AccessibleBookStudioView({
                       onClick={handlePrintPdf}
                       className={`px-4 py-3 rounded-xl border font-bold text-xs flex items-center gap-2 active:scale-95 transition-all cursor-pointer ${
                         isDarkMode
-                          ? 'bg-rafiqi-surface-dark border-stone-800 text-stone-200 hover:text-white'
+                          ? 'bg-rafiqi-surface-dark border-stone-800 text-stone-200 hover:text-main'
                           : 'bg-stone-100 border-stone-200 text-stone-800 hover:text-stone-950'
                       }`}
                     >
@@ -1365,7 +1365,7 @@ export default function AccessibleBookStudioView({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
+                  <div className="flex items-center gap-2 text-accent dark:text-[#4B9FE1] font-bold text-xs sm:text-sm">
                     <Eye className="w-4 h-4" />
                     <span>{isArLocale ? 'مراجعة هيكل المستند والمحتوى الفعلي' : L('Document Content Inspector')}</span>
                   </div>
@@ -1383,7 +1383,7 @@ export default function AccessibleBookStudioView({
                 >
                   {sections.map((sec, idx) => (
                     <article key={idx} className="space-y-1.5">
-                      <h3 className="font-black text-sm text-[#1769AA] dark:text-[#4B9FE1]">
+                      <h3 className="font-black text-sm text-accent dark:text-[#4B9FE1]">
                         {sec.title}
                       </h3>
                       {sec.content.map((p, pIdx) => (
@@ -1393,7 +1393,7 @@ export default function AccessibleBookStudioView({
                       ))}
                       {sec.questions && sec.questions.length > 0 && (
                         <div className="p-2.5 rounded-xl bg-[#1769AA]/5 border border-[#1769AA]/20 space-y-1 my-2">
-                          <span className="font-bold text-xs text-[#1769AA] dark:text-[#4B9FE1] uppercase">
+                          <span className="font-bold text-xs text-accent dark:text-[#4B9FE1] uppercase">
                             {isArLocale ? `[ ${sec.questions.length} أسئلة مصنفة في هذا الباب ]` : `[ ${sec.questions.length} Questions ]`}
                           </span>
                           {sec.questions.map((q, qIndex) => (
@@ -1412,7 +1412,7 @@ export default function AccessibleBookStudioView({
                     type="button"
                     onClick={() => setActiveStep(3)}
                     className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 ${
-                      isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-[#1769AA] bg-white'
+                      isDarkMode ? 'border-[#33404E] text-stone-200' : 'border-[#1769AA] text-accent bg-white'
                     }`}
                   >
                     {isArLocale ? 'الرجوع للهيكل' : L('Back to Outline')}
@@ -1450,7 +1450,7 @@ export default function AccessibleBookStudioView({
           >
             <div className="p-4 sm:p-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <History className="w-5 h-5 text-[#1769AA] dark:text-[#4B9FE1]" />
+                <History className="w-5 h-5 text-accent dark:text-[#4B9FE1]" />
                 <h3 className="font-black text-sm sm:text-base">
                   {isArLocale ? 'أرشيف المستندات والكتب السابقة' : L('Saved Book Studio Documents')}
                 </h3>
@@ -1458,7 +1458,7 @@ export default function AccessibleBookStudioView({
               <button
                 type="button"
                 onClick={() => setShowHistoryModal(false)}
-                className="p-1.5 rounded-xl text-stone-400 hover:text-white transition-colors"
+                className="p-1.5 rounded-xl text-stone-400 hover:text-main transition-colors"
               >
                 ✕
               </button>

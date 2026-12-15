@@ -472,7 +472,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
 
   return (
     <div
-      className="min-h-screen bg-slate-50 dark:bg-[#0A2342] text-slate-900 dark:text-[#F8FAFC] flex flex-col items-center justify-between p-3 sm:p-6 font-sans relative selection:bg-[#1769AA]/50 selection:text-white"
+      className="min-h-screen bg-slate-50 dark:surface-page text-slate-900 dark:text-[#F8FAFC] flex flex-col items-center justify-between p-3 sm:p-6 font-sans relative selection:bg-[#1769AA]/50 selection:text-white"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* WCAG 2.4.1 Skip to main content link. The app has one; this screen did not,
@@ -534,7 +534,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
-                  <span className="text-base sm:text-xl font-black text-white drop-shadow-md tracking-tight">
+                  <span className="text-base sm:text-xl font-black text-main drop-shadow-md tracking-tight">
                     {isRtl ? 'رفيقى' : L('Rafiqi')}
                   </span>
                   <span lang="en" className="px-1.5 py-0.5 rounded-md bg-[#1769AA]/15 text-[#0D4778] dark:text-[#4B9FE1] font-bold text-xs uppercase">
@@ -560,7 +560,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
           <div
             role="group"
             aria-label={t('Language Selector', 'اختيار اللغة')}
-            className="flex flex-1 items-center gap-0.5 p-0.5 bg-white dark:bg-[#112C4F] border border-slate-200 dark:border-[#24476F] rounded-full shadow-xs sm:flex-none"
+            className="flex flex-1 items-center gap-0.5 p-0.5 bg-white dark:surface-control border border-slate-200 dark:border-[#24476F] rounded-full shadow-xs sm:flex-none"
           >
             <button
               type="button"
@@ -624,14 +624,14 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
           </div>
         )}
         {/* Solid, readable authentication card over the full-page artwork. */}
-        <div className="w-full bg-white dark:bg-[#112C4F] border border-slate-200 dark:border-[#24476F] rounded-3xl p-3.5 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/40 text-start transition-colors">
+        <div className="w-full bg-white dark:surface-control border border-slate-200 dark:border-[#24476F] rounded-3xl p-3.5 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/40 text-start transition-colors">
           
           {/* Segmented Mode Selector: Sign In vs Create Account */}
           {mode !== 'reset-password' && (
             <div 
               role="tablist"
               aria-label={t('Authentication Options', 'خيارات تسجيل الدخول')}
-              className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-[#0A2342] border border-slate-200 dark:border-[#24476F] rounded-2xl mb-4 sm:mb-6"
+              className="grid grid-cols-2 p-1 bg-slate-100 dark:surface-page border border-slate-200 dark:border-[#24476F] rounded-2xl mb-4 sm:mb-6"
             >
               <button
                 type="button"
@@ -643,7 +643,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   mode === 'email-login'
                     ? 'bg-white dark:bg-[#1769AA] text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
+                    : 'text-sub dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('Sign In', 'تسجيل الدخول')}
@@ -658,7 +658,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   mode === 'email-register'
                     ? 'bg-white dark:bg-[#1769AA] text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
+                    : 'text-sub dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('Create Account', 'إنشاء حساب جديد')}
@@ -671,7 +671,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
             <h1
               id="auth-title"
               tabIndex={-1}
-              className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight outline-none"
+              className="text-xl sm:text-2xl font-black text-slate-900 dark:text-main tracking-tight outline-none"
             >
               {mode === 'email-login'
                 ? t('Welcome Back', 'أهلاً بك مجدداً')
@@ -679,7 +679,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 ? t('Create Your Account', 'إنشاء حسابك في رفيقى')
                 : t('Reset Password', 'استعادة كلمة المرور')}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-[#94A3B8] font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-sub dark:text-[#94A3B8] font-medium leading-relaxed">
               {mode === 'email-login'
                 ? t('Sign in to access your assistive features and preferences.', 'سجّل دخولك للوصول إلى أدواتك الميسرة وتفضيلاتك المحفوظة.')
                 : mode === 'email-register'
@@ -704,7 +704,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="button"
                 onClick={() => { setMode('email-login'); setResetSuccess(false); setError(null); }}
-                className="block min-h-[44px] text-[#1769AA] dark:text-[#4B9FE1] hover:underline pt-2 font-black cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="block min-h-[44px] text-accent dark:text-[#4B9FE1] hover:underline pt-2 font-black cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
               >
                 {t('Return to Sign In', 'العودة لتسجيل الدخول')}
               </button>
@@ -717,7 +717,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                   {t('Email Address', 'البريد الإلكتروني')}
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-sub dark:text-slate-500">
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
@@ -734,7 +734,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     aria-invalid={fieldErrors.email ? true : undefined}
                     aria-errormessage={fieldErrors.email ? 'reset-email-error' : undefined}
                     aria-describedby={fieldErrors.email ? 'reset-email-error' : undefined}
-                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[#0A2342] border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
                   />
                 </div>
                 {fieldErrors.email && (
@@ -766,7 +766,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="button"
                 onClick={() => { setMode('email-login'); setError(null); }}
-                className="w-full min-h-[44px] text-center text-xs text-slate-600 dark:text-slate-300 hover:text-[#1769AA] dark:hover:text-[#4B9FE1] font-bold py-1 cursor-pointer outline-none focus-visible:underline"
+                className="w-full min-h-[44px] text-center text-xs text-slate-600 dark:text-slate-300 hover:text-accent dark:hover:text-accent font-bold py-1 cursor-pointer outline-none focus-visible:underline"
               >
                 {t('Back to Sign In', 'العودة لتسجيل الدخول')}
               </button>
@@ -786,7 +786,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                   {t('Email Address', 'البريد الإلكتروني')}
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-sub dark:text-slate-500">
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
@@ -803,7 +803,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     aria-invalid={fieldErrors.email ? true : undefined}
                     aria-errormessage={fieldErrors.email ? 'auth-email-error' : undefined}
                     aria-describedby={fieldErrors.email ? 'auth-email-error' : undefined}
-                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[#0A2342] border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
                   />
                 </div>
                 {fieldErrors.email && (
@@ -819,7 +819,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                   {t('Password', 'كلمة المرور')}
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-sub dark:text-slate-500">
                     <LockKeyhole className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
@@ -843,14 +843,14 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                         ? 'auth-password-hint'
                         : undefined
                     }
-                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[#0A2342] border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA]"
+                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? t('Hide password', 'إخفاء كلمة المرور') : t('Show password', 'إظهار كلمة المرور')}
                     aria-pressed={showPassword}
-                    className="absolute inset-y-0 end-0 pe-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer outline-none focus-visible:text-[#1769AA]"
+                    className="absolute inset-y-0 end-0 pe-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-sub hover:text-slate-700 dark:hover:text-main transition-colors cursor-pointer outline-none focus-visible:text-accent"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -874,7 +874,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     {t('Confirm Password', 'تأكيد كلمة المرور')}
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                    <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-sub dark:text-slate-500">
                       <LockKeyhole className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <input
@@ -892,7 +892,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                       aria-invalid={fieldErrors.confirmPassword ? true : undefined}
                       aria-errormessage={fieldErrors.confirmPassword ? 'auth-confirm-error' : undefined}
                       aria-describedby={fieldErrors.confirmPassword ? 'auth-confirm-error' : undefined}
-                      className="min-h-[48px] w-full bg-slate-50 dark:bg-[#0A2342] border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA]"
+                      className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA]"
                     />
                   </div>
                   {fieldErrors.confirmPassword && (
@@ -906,13 +906,13 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               {/* Remember me & Forgot Password Options (Login Mode) */}
               {mode === 'email-login' && (
                 <div className="flex items-center justify-between text-xs pt-0.5">
-                  <label className="flex items-center gap-2 min-h-[44px] cursor-pointer select-none text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors font-bold">
+                  <label className="flex items-center gap-2 min-h-[44px] cursor-pointer select-none text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-main transition-colors font-bold">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       aria-label={t('Remember me on this device', 'تذكر تسجيل دخولي على هذا الجهاز')}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-5 h-5 rounded text-[#1769AA] focus:ring-[#1769AA] accent-[#1769AA] cursor-pointer"
+                      className="w-5 h-5 rounded text-accent focus:ring-[#1769AA] accent-[#1769AA] cursor-pointer"
                     />
                     <span>{t('Remember me', 'تذكرني')}</span>
                   </label>
@@ -920,7 +920,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                   <button
                     type="button"
                     onClick={() => { setMode('reset-password'); setError(null); }}
-                    className="min-h-[44px] px-1 text-[#1769AA] dark:text-[#4B9FE1] hover:underline font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
+                    className="min-h-[44px] px-1 text-accent dark:text-[#4B9FE1] hover:underline font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
                   >
                     {t('Forgot password?', 'نسيت كلمة المرور؟')}
                   </button>
@@ -959,7 +959,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               {/* "or" Divider */}
               <div className="relative flex items-center justify-center my-3">
                 <div className="border-t border-slate-200 dark:border-[#24476F] w-full" />
-                <span className="bg-white dark:bg-[#112C4F] px-3 text-xs sm:text-xs font-bold text-slate-400 dark:text-[#94A3B8] uppercase tracking-wider">
+                <span className="bg-white dark:surface-control px-3 text-xs sm:text-xs font-bold text-sub dark:text-[#94A3B8] uppercase tracking-wider">
                   {t('or', 'أو')}
                 </span>
               </div>
@@ -969,7 +969,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 type="button"
                 onClick={handleGoogleAuth}
                 disabled={loading}
-                className="w-full min-h-[48px] py-2.5 px-4 rounded-xl border border-slate-200 dark:border-[#24476F] bg-slate-50 dark:bg-[#0A2342] hover:bg-slate-100 dark:hover:bg-[#17355C]/60 text-slate-800 dark:text-[#F8FAFC] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="w-full min-h-[48px] py-2.5 px-4 rounded-xl border border-slate-200 dark:border-[#24476F] bg-slate-50 dark:surface-page hover:bg-slate-100 dark:hover:surface-raised/60 text-slate-800 dark:text-[#F8FAFC] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
               >
                 <Chrome className="w-4 h-4 text-emerald-500 shrink-0" aria-hidden="true" />
                 <span>{t('Continue with Google', 'المتابعة باستخدام جوجل')}</span>
@@ -995,7 +995,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="button"
                 onClick={onBackToWelcome}
-                className="inline-flex items-center gap-1.5 min-h-[44px] text-xs text-slate-600 dark:text-slate-300 hover:text-[#1769AA] dark:hover:text-[#4B9FE1] font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
+                className="inline-flex items-center gap-1.5 min-h-[44px] text-xs text-slate-600 dark:text-slate-300 hover:text-accent dark:hover:text-accent font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
               >
                 <ArrowLeft className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
                 <span>{t('Return to Welcome Screen', 'العودة لشاشة الترحيب')}</span>
@@ -1008,8 +1008,8 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
 
       {/* ── FOOTER: Universal Accessibility Assurance ── */}
       <footer className="max-w-5xl mx-auto w-full z-10 py-2 text-center px-2">
-        <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#112C4F]/80 border border-slate-200 dark:border-[#24476F] text-xs sm:text-xs text-slate-500 dark:text-[#94A3B8] shadow-xs max-w-full">
-          <Accessibility className="w-3.5 h-3.5 text-[#1769AA] shrink-0" aria-hidden="true" />
+        <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:surface-control/80 border border-slate-200 dark:border-[#24476F] text-xs sm:text-xs text-sub dark:text-[#94A3B8] shadow-xs max-w-full">
+          <Accessibility className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
           <span className="whitespace-normal break-words">
             {t(
               'Rafiqi Universal Access: built toward WCAG 2.2 AA conformance and screen-reader ready.',

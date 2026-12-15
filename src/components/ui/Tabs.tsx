@@ -113,13 +113,13 @@ export const Tabs: React.FC<TabsProps> = ({
               variant === 'contained' && [
                 isSelected
                   ? 'bg-rafiqi-primary text-white shadow-sm font-bold'
-                  : 'text-rafiqi-text-secondary dark:text-rafiqi-text-dark-secondary hover:text-rafiqi-text-primary dark:hover:text-white hover:bg-white/60 dark:hover:bg-rafiqi-surface-elevated',
+                  : 'text-rafiqi-text-secondary dark:text-rafiqi-text-dark-secondary hover:text-rafiqi-text-primary dark:hover:text-main hover:bg-white/60 dark:hover:bg-rafiqi-surface-elevated',
               ],
               variant === 'underline' && [
                 'rounded-none border-b-2 -mb-[1px]',
                 isSelected
                   ? 'border-rafiqi-primary text-rafiqi-primary dark:text-rafiqi-primary-muted font-bold'
-                  : 'border-transparent text-rafiqi-text-secondary dark:text-rafiqi-text-dark-secondary hover:border-slate-300 dark:hover:border-slate-700 hover:text-rafiqi-text-primary dark:hover:text-white',
+                  : 'border-transparent text-rafiqi-text-secondary dark:text-rafiqi-text-dark-secondary hover:border-slate-300 dark:hover:border-slate-700 hover:text-rafiqi-text-primary dark:hover:text-main',
               ]
             )}
           >

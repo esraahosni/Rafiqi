@@ -145,9 +145,9 @@ export default function MobilityCameraTool({
   return (
     <section
       aria-label={loc(c.en, c.ar)}
-      className="bg-[#112C4F] border border-[#24476F] rounded-2xl p-5 shadow-lg space-y-3 text-start"
+      className="surface-control border border-[#24476F] rounded-2xl p-5 shadow-lg space-y-3 text-start"
     >
-      <h2 className="text-base font-bold text-[#F8FAFC]">{loc(c.en, c.ar)}</h2>
+      <h2 className="text-base font-bold text-main">{loc(c.en, c.ar)}</h2>
       <p className="text-xs text-[#A9C4DD]">
         {loc(
           'The photo is sent to an AI service to be read. It is not saved by Rafiqi.',
@@ -179,7 +179,7 @@ export default function MobilityCameraTool({
         </label>
       </div>
       {preview && (
-        <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[#112C4F] p-1" />
+        <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />
       )}
       {status === 'working' && (
         <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
@@ -189,11 +189,11 @@ export default function MobilityCameraTool({
       )}
       {error && <p role="alert" className="text-xs text-rose-300">{error}</p>}
       {status === 'idle' && !text && (
-        <p className="text-xs text-[#94A3B8]">{loc('Nothing read yet. Choose a photo to start.', 'لسه ماقريناش حاجة. اختار صورة عشان نبدأ.')}</p>
+        <p className="text-xs text-sub">{loc('Nothing read yet. Choose a photo to start.', 'لسه ماقريناش حاجة. اختار صورة عشان نبدأ.')}</p>
       )}
       {text && (
-        <div className="p-4 rounded-xl bg-[#17355C] border border-[#24476F] space-y-3">
-          <p className="text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">{text}</p>
+        <div className="p-4 rounded-xl surface-raised border border-[#24476F] space-y-3">
+          <p className="text-sm text-main leading-relaxed whitespace-pre-wrap">{text}</p>
           <ListenButton isAr={isAr} onSpeak={() => speakText(text)} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع')} />
           <FollowUpAsk key={preview || 'x'} isAr={isAr} imageDataUrl={preview} contextText={text} />
         </div>

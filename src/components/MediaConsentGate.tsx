@@ -58,7 +58,7 @@ const MediaConsentGate: React.FC<MediaConsentGateProps> = ({ language, onConsent
       aria-modal="true"
       aria-labelledby="media-consent-title"
     >
-      <div className="w-full max-w-lg rounded-3xl bg-[#0E1416] border-2 border-sky-500/60 p-6 sm:p-8 text-white shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div className="w-full max-w-lg rounded-3xl bg-[#0E1416] border-2 border-sky-500/60 p-6 sm:p-8 text-main shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
         <div className="flex items-center gap-3 mb-4">
           <ShieldCheck className="w-10 h-10 text-sky-400 shrink-0" aria-hidden="true" />
           <h2 id="media-consent-title" className="text-2xl font-black">
@@ -113,7 +113,7 @@ const MediaConsentGate: React.FC<MediaConsentGateProps> = ({ language, onConsent
           <button
             type="button"
             onClick={onDecline}
-            className="w-full min-h-[64px] rounded-xl bg-stone-800 border-2 border-stone-600 text-white text-2xl font-black active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-400"
+            className="w-full min-h-[64px] rounded-xl bg-stone-800 border-2 border-stone-600 text-main text-2xl font-black active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-400"
           >
             {isAr ? 'لا' : 'No'}
           </button>

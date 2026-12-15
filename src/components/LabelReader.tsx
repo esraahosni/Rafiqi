@@ -59,8 +59,8 @@ export default function LabelReader({ lang }: { lang: UiLang }) {
 
   return (
     <div className="space-y-3 text-start">
-      <h2 className="text-base font-bold text-[#F8FAFC]">{loc('Food & medicine label reader', 'قارئ ملصقات الأكل والدواء')}</h2>
-      <p className="text-xs text-[#A9C4DD]">
+      <h2 className="text-base font-bold text-main">{loc('Food & medicine label reader', 'قارئ ملصقات الأكل والدواء')}</h2>
+      <p className="text-xs text-sub">
         {loc('The photo is sent to an AI service to be read. It is not saved by Rafiqi.', 'الصورة بتتبعت لخدمة ذكاء اصطناعي عشان تتقرأ. رفيقي مابيحفظهاش.')}
       </p>
       <div className="p-3.5 rounded-xl bg-sky-950/30 border border-sky-400/70 flex items-start gap-2.5 text-sky-300 text-xs">
@@ -73,20 +73,20 @@ export default function LabelReader({ lang }: { lang: UiLang }) {
         </span>
       </div>
       <ImagePickButtons id="label-upload" isAr={isAr} onChange={onPick} />
-      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[#112C4F] p-1" />}
+      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />}
       {status === 'working' && (
-        <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
+        <p aria-live="polite" className="text-xs text-sub flex items-center gap-2">
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
           <span>{loc('Reading the label...', 'جاري قراءة الملصق...')}</span>
         </p>
       )}
       {error && <p role="alert" className="text-xs text-rose-300">{error}</p>}
       {status === 'idle' && !text && (
-        <p className="text-xs text-[#94A3B8]">{loc('Nothing read yet. Choose a photo to start.', 'لسه ماقريناش حاجة. اختار صورة عشان نبدأ.')}</p>
+        <p className="text-xs text-sub">{loc('Nothing read yet. Choose a photo to start.', 'لسه ماقريناش حاجة. اختار صورة عشان نبدأ.')}</p>
       )}
       {text && (
-        <div className="p-4 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-3">
-          <p className="text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">{text}</p>
+        <div className="p-4 rounded-2xl surface-raised border border-[#24476F] space-y-3">
+          <p className="text-sm text-main leading-relaxed whitespace-pre-wrap">{text}</p>
           <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(text, speechLocaleOf(lang)); }} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع', 'Écouter')} />
           <FollowUpAsk key={preview || 'x'} isAr={isAr} lang={lang} imageDataUrl={preview} contextText={text} />
         </div>

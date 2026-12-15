@@ -247,15 +247,15 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
 
   return (
-    <div className="tool-auto w-full min-h-screen bg-[#0B0F14] text-slate-100 p-4 sm:p-8 font-sans relative">
+    <div className="tool-auto w-full min-h-screen bg-[#0B0F14] text-main p-4 sm:p-8 font-sans relative">
       {/* Background glow ambiance */}
       <div className="absolute top-0 right-1/4 w-96 h-96 hidden rounded-full pointer-events-none" />
       <div className="absolute bottom-10 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto space-y-8 relative z-10">
         {/* Plain-language disclosure: who can see what */}
-        <div className="bg-[#1A232E] border border-[#33404E] rounded-2xl p-4 sm:p-5 text-xs leading-relaxed text-slate-300 space-y-1.5">
-          <p className="font-bold text-slate-100">
+        <div className="bg-[#1A232E] border border-[#33404E] rounded-2xl p-4 sm:p-5 text-xs leading-relaxed text-sub space-y-1.5">
+          <p className="font-bold text-main">
             {isArabic ? 'مين يقدر يشوف بياناتك؟' : L('Who can see your data?')}
           </p>
           <p>
@@ -270,14 +270,14 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-[#1769AA]/15 border border-[#1769AA]/40 rounded-2xl text-[#4B9FE1]">
+                <div className="p-3 bg-[#1769AA]/15 border border-[#1769AA]/40 rounded-2xl text-accent">
                   <Shield className="w-7 h-7" />
                 </div>
                 <div>
                   <h1 className="text-lg sm:text-3xl font-bold tracking-tight text-white">
                     {isArabic ? 'مركز ذكاء الخصوصية والأمان' : L('Privacy & Security Intelligence')}
                   </h1>
-                  <p className="hidden sm:block text-sm text-slate-400 mt-1">
+                  <p className="hidden sm:block text-sm text-sub mt-1">
                     {isArabic
                       ? 'الخصوصية التفاضلية، محو البيانات الشامل GDPR/FERPA، وسجل تدقيق غير قابل للتلاعب'
                       : L('Epsilon-Differential Privacy, GDPR Article 17 Cascade Erasure, and Cryptographic Chained Audit Logging')}
@@ -290,7 +290,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <Lock className="w-3.5 h-3.5" /> {isArabic ? 'متوافق مع FERPA / GDPR' : L('FERPA / GDPR Compliant')}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1769AA]/15 text-[#4B9FE1] border border-[#1769AA]/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1769AA]/15 text-accent border border-[#1769AA]/30">
                 <Cpu className="w-3.5 h-3.5" /> {isArabic ? 'محمي بتوقيع SHA-256' : L('SHA-256 Guarded')}
               </span>
             </div>
@@ -329,11 +329,11 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
           <div className="bg-[#1A232E] border border-[#33404E] rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Download className="w-5 h-5 text-[#4B9FE1]" />
+                <h3 className="text-lg font-bold text-main flex items-center gap-2">
+                  <Download className="w-5 h-5 text-accent" />
                   {isArabic ? 'تصدير البيانات الشخصية (GDPR - المادة 20)' : L('Self-Service Data Portability')}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-sub mt-1">
                   {isArabic
                     ? 'صدّر سجلّك الأكاديمي كامل: الحالة، المرحلة المعرفية، إتقان المفاهيم، المراجعة المتباعدة، والذاكرة المكانية في ملف JSON موقّع.'
                     : L('Export complete student history: state, cognitive stage, concept mastery, spaced retention, and spatial memories in signed JSON.')}
@@ -353,7 +353,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
               <div className="p-4 bg-[#0B0F14] border border-emerald-500/30 rounded-2xl flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div className="overflow-hidden">
-                  <span className="text-xs text-slate-400 block font-semibold">{isArabic ? 'بصمة التحقق SHA-256 للحزمة' : L('Package SHA-256 Integrity Checksum')}</span>
+                  <span className="text-xs text-sub block font-semibold">{isArabic ? 'بصمة التحقق SHA-256 للحزمة' : L('Package SHA-256 Integrity Checksum')}</span>
                   <span className="text-xs font-mono text-emerald-400 break-all">{exportChecksum}</span>
                 </div>
               </div>
@@ -361,7 +361,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
             {exportJson && (
               <div className="space-y-2">
-                <div className="flex justify-between items-center text-xs text-slate-400">
+                <div className="flex justify-between items-center text-xs text-sub">
                   <span>{isArabic ? 'معاينة حزمة التصدير' : L('Export Package Preview')}</span>
                   <button
                     onClick={() => {
@@ -373,12 +373,12 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                       a.click();
                       URL.revokeObjectURL(url);
                     }}
-                    className="text-[#4B9FE1] hover:underline font-semibold"
+                    className="text-accent hover:underline font-semibold"
                   >
                     Download .json file
                   </button>
                 </div>
-                <pre className="p-4 bg-[#0B0F14] border border-[#33404E] rounded-2xl text-xs font-mono text-slate-300 max-h-72 overflow-y-auto">
+                <pre className="p-4 bg-[#0B0F14] border border-[#33404E] rounded-2xl text-xs font-mono text-sub max-h-72 overflow-y-auto">
                   {exportJson}
                 </pre>
               </div>
@@ -394,7 +394,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                 <Trash2 className="w-5 h-5" />
                 {isArabic ? 'الحق في المحو الكامل (GDPR - المادة 17)' : L('Right to be Forgotten (Cascade Erasure)')}
               </h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-sub mt-1">
                 {isArabic
                   ? 'يمسح حالة الطالب نهائياً، ويعمّم الحذف على سجلات الأحداث، ويمسح ذاكرة العناصر المكانية، ويصدر إيصالاً مشفراً بالعملية.'
                   : L('Irreversibly deletes student state, cascades redactions across event logs, wipes spatial 2.0 object memories, and issues a cryptographic receipt.')}
@@ -412,7 +412,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
             {!erasureManifest ? (
               <div className="space-y-4">
-                <label className="flex items-center gap-3 cursor-pointer text-xs text-slate-300">
+                <label className="flex items-center gap-3 cursor-pointer text-xs text-sub">
                   <input
                     type="checkbox"
                     aria-label={isArabic ? 'تأكيد الرغبة في محو جميع بيانات الطالب بشكل نهائي لا رجعة فيه' : L('Confirm irrevocable erasure of all student data')}
@@ -422,8 +422,8 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                   />
                   <span>
                     {isArabic
-                      ? <>أؤكد إني عايز أمسح كل بيانات الطالب <code className="text-white font-mono">{activeStudent.uid}</code> نهائياً بلا رجعة.</>
-                      : <>{L('I confirm that I want to irrevocably erase all data for student')} <code className="text-white font-mono">{activeStudent.uid}</code>.</>}
+                      ? <>أؤكد إني عايز أمسح كل بيانات الطالب <code className="text-main font-mono">{activeStudent.uid}</code> نهائياً بلا رجعة.</>
+                      : <>{L('I confirm that I want to irrevocably erase all data for student')} <code className="text-main font-mono">{activeStudent.uid}</code>.</>}
                   </span>
                 </label>
 
@@ -433,7 +433,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                   className={`py-3 px-6 rounded-2xl font-bold text-sm transition flex items-center gap-2 ${
                     erasureConfirmed
                       ? 'bg-rose-500 text-white hover:bg-rose-600 shadow-lg shadow-rose-500/25 cursor-pointer'
-                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                      : 'bg-slate-800 text-sub cursor-not-allowed'
                   }`}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -449,21 +449,21 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                   <div className="p-3 bg-[#0B0F14] rounded-xl border border-[#33404E]">
-                    <span className="text-xs text-slate-400 block font-bold">{isArabic ? 'الملف الشخصي' : L('Profile Wiped')}</span>
+                    <span className="text-xs text-sub block font-bold">{isArabic ? 'الملف الشخصي' : L('Profile Wiped')}</span>
                     <span className="text-sm font-bold text-emerald-400">
                       {erasureManifest.recordsWiped.profileState ? (isArabic ? 'نعم' : 'Yes') : (isArabic ? 'لا' : 'No')}
                     </span>
                   </div>
                   <div className="p-3 bg-[#0B0F14] rounded-xl border border-[#33404E]">
-                    <span className="text-xs text-slate-400 block font-bold">{isArabic ? 'الأحداث المحجوبة' : L('Events Redacted')}</span>
+                    <span className="text-xs text-sub block font-bold">{isArabic ? 'الأحداث المحجوبة' : L('Events Redacted')}</span>
                     <span className="text-sm font-bold text-emerald-400">{erasureManifest.recordsWiped.learningEventsRedacted}</span>
                   </div>
                   <div className="p-3 bg-[#0B0F14] rounded-xl border border-[#33404E]">
-                    <span className="text-xs text-slate-400 block font-bold">{isArabic ? 'الذاكرة المكانية' : L('Spatial Memories')}</span>
+                    <span className="text-xs text-sub block font-bold">{isArabic ? 'الذاكرة المكانية' : L('Spatial Memories')}</span>
                     <span className="text-sm font-bold text-emerald-400">{erasureManifest.recordsWiped.spatialMemoriesWiped}</span>
                   </div>
                   <div className="p-3 bg-[#0B0F14] rounded-xl border border-[#33404E]">
-                    <span className="text-xs text-slate-400 block font-bold">{isArabic ? 'بيانات الحضور' : L('Presence Cleaned')}</span>
+                    <span className="text-xs text-sub block font-bold">{isArabic ? 'بيانات الحضور' : L('Presence Cleaned')}</span>
                     <span className="text-sm font-bold text-emerald-400">
                       {erasureManifest.recordsWiped.presenceCleaned ? 'Yes' : 'No'}
                     </span>
@@ -471,8 +471,8 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                 </div>
 
                 <div className="pt-2 border-t border-[#33404E]">
-                  <span className="text-xs text-slate-400 block font-semibold">{isArabic ? 'بصمة إيصال المحو المشفر' : L('Cryptographic Erasure Receipt Hash')}</span>
-                  <span className="text-xs font-mono text-[#4B9FE1] break-all">{erasureManifest.receiptHash}</span>
+                  <span className="text-xs text-sub block font-semibold">{isArabic ? 'بصمة إيصال المحو المشفر' : L('Cryptographic Erasure Receipt Hash')}</span>
+                  <span className="text-xs font-mono text-accent break-all">{erasureManifest.receiptHash}</span>
                 </div>
               </div>
             )}
@@ -484,11 +484,11 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
           <div className="bg-[#1A232E] border border-[#33404E] rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <FileCheck className="w-5 h-5 text-[#4B9FE1]" />
+                <h3 className="text-lg font-bold text-main flex items-center gap-2">
+                  <FileCheck className="w-5 h-5 text-accent" />
                   {isArabic ? 'سجل التدقيق المشفر بالسلاسل' : L('Tamper-Resistant Chained Audit Trail')}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-sub mt-1">
                   {L('Every security action is cryptographically chained to previous entries via SHA-256 block hashing.')}
                 </p>
               </div>
@@ -521,7 +521,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
             {/* Audit Chain Cards */}
             <div className="space-y-3">
               {auditChain.length === 0 && (
-                <p className="text-xs text-slate-400">{isArabic ? 'لا توجد سجلات بعد. الإجراءات اللي تعملها في الصفحة دي هتتسجل هنا.' : L('No audit entries yet. Actions you take on this page will be recorded here.')}</p>
+                <p className="text-xs text-sub">{isArabic ? 'لا توجد سجلات بعد. الإجراءات اللي تعملها في الصفحة دي هتتسجل هنا.' : L('No audit entries yet. Actions you take on this page will be recorded here.')}</p>
               )}
               {auditChain.map((entry, index) => (
                 <div
@@ -530,27 +530,27 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-xl bg-slate-800 text-[#4B9FE1] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded-xl bg-slate-800 text-accent font-mono font-bold">
                         Block #{index}
                       </span>
-                      <span className="px-2 py-0.5 rounded-xl bg-[#1769AA]/15 text-[#4B9FE1] font-semibold">
+                      <span className="px-2 py-0.5 rounded-xl bg-[#1769AA]/15 text-accent font-semibold">
                         {entry.action}
                       </span>
-                      <span className="text-slate-400 font-mono">actor: {entry.actorUid}</span>
+                      <span className="text-sub font-mono">actor: {entry.actorUid}</span>
                     </div>
-                    <span className="text-slate-500 font-mono text-xs">
+                    <span className="text-sub font-mono text-xs">
                       {new Date(entry.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                     <div className="truncate">
-                      <span className="text-slate-500">prevHash: </span>
-                      <span className="text-slate-400">{entry.prevHash.slice(0, 24)}...</span>
+                      <span className="text-sub">prevHash: </span>
+                      <span className="text-sub">{entry.prevHash.slice(0, 24)}...</span>
                     </div>
                     <div className="truncate">
-                      <span className="text-slate-500">entryHash: </span>
-                      <span className="text-[#4B9FE1]">{entry.entryHash.slice(0, 24)}...</span>
+                      <span className="text-sub">entryHash: </span>
+                      <span className="text-accent">{entry.entryHash.slice(0, 24)}...</span>
                     </div>
                   </div>
                 </div>

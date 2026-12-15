@@ -65,7 +65,7 @@ export default function HandwritingReader({ lang }: { lang: UiLang }) {
 
   return (
     <div className="space-y-4 text-start">
-              <p className="text-xs text-[#A9C4DD]">
+              <p className="text-xs text-sub">
                 {loc('The photo is sent to an AI service to be read. It is not saved by Rafiqi.', 'الصورة بتتبعت لخدمة ذكاء اصطناعي عشان تتقرأ. رفيقي مابيحفظهاش.')}
               </p>
               <div className="p-3.5 rounded-xl bg-white shadow-sm border border-sky-600 dark:bg-sky-950/30 dark:border-sky-400/70 flex items-start gap-2.5 text-slate-900 dark:text-sky-300 text-xs">
@@ -79,26 +79,26 @@ export default function HandwritingReader({ lang }: { lang: UiLang }) {
               </div>
               <ImagePickButtons id="handwriting-upload" isAr={isAr} onChange={handleHandwritingPicked} />
               {hwPreview && (
-                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[#112C4F] p-1" />
+                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />
               )}
               {hwStatus === 'working' && (
-                <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
+                <p aria-live="polite" className="text-xs text-sub flex items-center gap-2">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                   <span>{loc('Reading the handwriting...', 'جاري قراءة الخط...')}</span>
                 </p>
               )}
               {hwError && <p role="alert" className="text-xs text-rose-300">{hwError}</p>}
               {hwStatus === 'idle' && !hwText && (
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-sub">
                   {loc('Nothing read yet. Choose a photo to start.', 'لسه ماقريناش حاجة. اختار صورة عشان نبدأ.')}
                 </p>
               )}
               {hwText && (
-                <div className="p-5 rounded-2xl bg-[#17355C] border border-[#24476F] space-y-3">
-                  <p className="text-xs font-bold text-[#94A3B8]">
+                <div className="p-5 rounded-2xl surface-raised border border-[#24476F] space-y-3">
+                  <p className="text-xs font-bold text-sub">
                     {loc('Reading (uncertain words are in brackets):', 'القراءة (الكلمات غير المؤكدة بين أقواس):')}
                   </p>
-                  <p className="text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">
+                  <p className="text-sm text-main leading-relaxed whitespace-pre-wrap">
                     {hwText.split(/(\[[^\]]*\])/g).map((part, idx) =>
                       /^\[[^\]]*\]$/.test(part)
                         ? <span key={idx} className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/80 font-bold">{part}</span>

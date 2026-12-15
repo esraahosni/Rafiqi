@@ -121,7 +121,7 @@ export default function ProactiveSuggestionCard({
     badgeText: isAr ? 'مراجعة تثبيت' : L('Retention Review'),
     icon: RotateCcw,
     iconColor: 'text-sky-400',
-    actionBtn: 'from-[#1769AA] to-[#1769AA] hover:from-[#0D4778] hover:to-[#0D4778] text-white shadow-sky-500/20',
+    actionBtn: 'from-[#1769AA] to-[#1769AA] hover:from-[#0D4778] hover:to-[#0D4778] text-main shadow-sky-500/20',
   };
 
   if (typeKey === 'repeated_struggle' || typeKey === 'cognitive_strain' || typeKey === 'prerequisite_link') {
@@ -133,7 +133,7 @@ export default function ProactiveSuggestionCard({
       badgeText: isAr ? 'مساعدة مستهدفة' : L('Targeted Support'),
       icon: AlertTriangle,
       iconColor: 'text-rose-400',
-      actionBtn: 'from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-white shadow-rose-500/20',
+      actionBtn: 'from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-main shadow-rose-500/20',
     };
   } else if (typeKey === 'growth_challenge' || typeKey === 'breakthrough') {
     themeStyles = {
@@ -144,7 +144,7 @@ export default function ProactiveSuggestionCard({
       badgeText: isAr ? 'تحدٍ معرفي متقدم' : L('Growth Challenge'),
       icon: Sparkles,
       iconColor: 'text-emerald-400',
-      actionBtn: 'from-emerald-600 to-emerald-600 hover:from-emerald-700 hover:to-emerald-700 text-white shadow-emerald-500/20',
+      actionBtn: 'from-emerald-600 to-emerald-600 hover:from-emerald-700 hover:to-emerald-700 text-main shadow-emerald-500/20',
     };
   } else if (typeKey === 'strategy_optimization') {
     themeStyles = {
@@ -155,7 +155,7 @@ export default function ProactiveSuggestionCard({
       badgeText: isAr ? 'استراتيجية عالية الفاعلية' : L('Optimal Strategy'),
       icon: Zap,
       iconColor: 'text-[#38BDF8]',
-      actionBtn: 'from-[#1769AA] to-[#1769AA] hover:from-[#0D4778] hover:to-[#0D4778] text-white shadow-[#38BDF8]/20',
+      actionBtn: 'from-[#1769AA] to-[#1769AA] hover:from-[#0D4778] hover:to-[#0D4778] text-main shadow-[#38BDF8]/20',
     };
   }
 
@@ -184,7 +184,7 @@ export default function ProactiveSuggestionCard({
             {themeStyles.badgeText}
           </span>
           {(opportunity?.metadata?.daysOverdue || insight?.metricDelta) && (
-            <span className="text-xs font-medium text-slate-400 bg-[#0E0610]/70 px-2 py-0.5 rounded-xl border border-[#4A1224]/60">
+            <span className="text-xs font-medium text-sub bg-[#0E0610]/70 px-2 py-0.5 rounded-xl border border-[#4A1224]/60">
               {insight?.metricDelta || `${opportunity?.metadata?.daysOverdue}d overdue`}
             </span>
           )}
@@ -196,7 +196,7 @@ export default function ProactiveSuggestionCard({
             onClick={() => setShowSettings(!showSettings)}
             aria-label={localize(language, 'Proactive Settings', 'إعدادات الاقتراحات')}
             title={localize(language, 'Proactive Settings', 'إعدادات الاقتراحات')}
-            className="p-1.5 text-slate-400 hover:text-slate-200 rounded-xl hover:bg-[#150917]/70 transition-colors"
+            className="p-1.5 text-sub hover:text-main rounded-xl hover:bg-[#150917]/70 transition-colors"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
@@ -204,7 +204,7 @@ export default function ProactiveSuggestionCard({
             onClick={handleDismissClick}
             aria-label={localize(language, 'Dismiss', 'تجاهل')}
             title={localize(language, 'Dismiss', 'تجاهل')}
-            className="p-1.5 text-slate-400 hover:text-slate-200 rounded-xl hover:bg-[#150917]/70 transition-colors"
+            className="p-1.5 text-sub hover:text-main rounded-xl hover:bg-[#150917]/70 transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -220,8 +220,8 @@ export default function ProactiveSuggestionCard({
             exit={{ opacity: 0, height: 0 }}
             className="mb-4 p-3 rounded-2xl bg-[#080409]/90 border border-[#4A1224]/60 text-xs flex items-center justify-between gap-3 overflow-hidden"
           >
-            <div className="flex items-center gap-2 text-slate-300">
-              <BellOff className="w-4 h-4 text-slate-400" />
+            <div className="flex items-center gap-2 text-sub">
+              <BellOff className="w-4 h-4 text-sub" />
               <span>{localize(language, 'Proactive Learning Assistant Suggestions', 'اقتراحات المساعد التعليمي الاستباقي')}</span>
             </div>
             <button
@@ -245,10 +245,10 @@ export default function ProactiveSuggestionCard({
         {/* If rendering a ProactiveOpportunity */}
         {opportunity && (
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+            <h3 className="text-base sm:text-lg font-bold text-main tracking-tight">
               {isAr ? opportunity.titleAr : L(opportunity.titleEn)}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-sub mt-1 leading-relaxed">
               {isAr ? opportunity.messageAr : L(opportunity.messageEn)}
             </p>
           </div>
@@ -258,7 +258,7 @@ export default function ProactiveSuggestionCard({
         {insight && (
           <div className="space-y-3">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+              <h3 className="text-base sm:text-lg font-bold text-main tracking-tight">
                 {isAr ? insight.headlineAr : L(insight.headlineEn)}
               </h3>
             </div>
@@ -267,22 +267,22 @@ export default function ProactiveSuggestionCard({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               {/* Pillar 1: Evidence */}
               <div className="p-3 rounded-2xl bg-[#150917]/70 border border-[#4A1224]/60 space-y-1">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="text-xs font-bold text-sub uppercase tracking-wider flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   {localize(language, '1. Empirical Evidence', '١. الدليل التجريبي')}
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed font-medium">
+                <p className="text-xs text-main leading-relaxed font-medium">
                   {isAr ? insight.evidenceAr : L(insight.evidenceEn)}
                 </p>
               </div>
 
               {/* Pillar 2: Interpretation */}
               <div className="p-3 rounded-2xl bg-[#150917]/70 border border-[#4A1224]/60 space-y-1">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="text-xs font-bold text-sub uppercase tracking-wider flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
                   {localize(language, '2. Pedagogical Meaning', '٢. التفسير التربوي')}
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-sub leading-relaxed">
                   {isAr ? insight.interpretationAr : L(insight.interpretationEn)}
                 </p>
               </div>
@@ -312,9 +312,9 @@ export default function ProactiveSuggestionCard({
           {/* Secondary "Not Now" Snooze Button */}
           <button
             onClick={handleSnoozeClick}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0E0610]/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-[#4A1224]/60 hover:border-[#4A1224]/50 text-xs font-semibold transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0E0610]/90 hover:bg-slate-800 text-sub hover:text-main border border-[#4A1224]/60 hover:border-[#4A1224]/50 text-xs font-semibold transition-all active:scale-95 cursor-pointer"
           >
-            <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <Clock className="w-3.5 h-3.5 text-sub" />
             <span>{localize(language, 'Not Now', 'ليس الآن')}</span>
           </button>
         </div>
@@ -322,7 +322,7 @@ export default function ProactiveSuggestionCard({
         {/* Tertiary "Dismiss" Button */}
         <button
           onClick={handleDismissClick}
-          className="text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors px-2 py-1 cursor-pointer"
+          className="text-xs font-medium text-sub hover:text-main transition-colors px-2 py-1 cursor-pointer"
         >
           {localize(language, 'Dismiss', 'تجاهل')}
         </button>

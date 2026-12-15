@@ -99,15 +99,15 @@ export default function RetentionWarmupBanner({
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      className="mx-4 my-2 p-3.5 rounded-2xl bg-gradient-to-r bg-[#0D2542] border border-[#24476F] shadow-xl flex items-center justify-between gap-3 text-slate-100 backdrop-blur-xl animate-fade-in relative z-20"
+      className="mx-4 my-2 p-3.5 rounded-2xl bg-gradient-to-r surface-card border border-[#24476F] shadow-xl flex items-center justify-between gap-3 text-main backdrop-blur-xl animate-fade-in relative z-20"
     >
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center shrink-0 text-[#4B9FE1]">
+        <div className="w-8 h-8 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center shrink-0 text-accent">
           <Clock className="w-4 h-4 animate-spin-slow" />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-black uppercase tracking-wider text-[#4B9FE1]">
+            <span className="text-xs font-black uppercase tracking-wider text-accent">
               {isAr ? 'إنعاش الذاكرة التباعدية (SM-2)' : isFr ? 'Rappel Espacé Actif (SM-2)' : 'Spaced Retention Due (SM-2)'}
             </span>
             <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${
@@ -120,7 +120,7 @@ export default function RetentionWarmupBanner({
                 : (isAr ? 'مراجعة قريبة (٤٨ س)' : isFr ? 'À réviser sous 48h' : 'Due in 48h')}
             </span>
           </div>
-          <p className="text-xs font-semibold text-white truncate mt-0.5">
+          <p className="text-xs font-semibold text-main truncate mt-0.5">
             {isAr
               ? primeConcept.conceptName
                 ? `حان وقت تثبيت مفهوم "${primeConcept.conceptName}" قبل تلاشيه من الذاكرة.`
@@ -147,7 +147,7 @@ export default function RetentionWarmupBanner({
         </button>
         <button
           onClick={() => setIsDismissed(true)}
-          className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors"
+          className="p-1.5 rounded-xl text-sub hover:text-main hover:bg-slate-800/60 transition-colors"
           title={isAr ? 'إغلاق' : isFr ? 'Fermer' : 'Dismiss'}
         >
           <X className="w-3.5 h-3.5" />

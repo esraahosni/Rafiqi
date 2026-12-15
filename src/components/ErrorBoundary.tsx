@@ -112,8 +112,8 @@ class ErrorBoundary extends Component<Props, State> {
                 <Sparkles className="w-8 h-8 text-[#38BDF8]" />
               </div>
               
-              <h1 className="text-xl font-semibold text-white mb-2">{L('New Version Available')}</h1>
-              <p className="text-slate-300 text-sm mb-6 leading-relaxed">
+              <h1 className="text-xl font-semibold text-main mb-2">{L('New Version Available')}</h1>
+              <p className="text-sub text-sm mb-6 leading-relaxed">
                 {L('A fresh update was published. Click below to reload and apply the latest enhancements.')}
               </p>
 
@@ -125,7 +125,7 @@ class ErrorBoundary extends Component<Props, State> {
                 {L('Update & Reload')}
               </button>
 
-              <p className="mt-6 text-xs text-slate-500 tracking-wide font-mono">
+              <p className="mt-6 text-xs text-sub tracking-wide font-mono">
                 {L('Auto-update standby')}
               </p>
             </div>
@@ -145,7 +145,7 @@ class ErrorBoundary extends Component<Props, State> {
             </div>
             
             <h1 className="text-xl font-bold text-white mb-2">حدث خطأ غير متوقع</h1>
-            <p className="text-slate-300 text-sm mb-6 leading-relaxed">
+            <p className="text-sub text-sm mb-6 leading-relaxed">
               يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى. (إذا كنت تستخدم ترجمة جوجل التلقائية، يرجى إيقافها لأن الموقع يدعم العربية أصلاً).
             </p>
 
@@ -160,7 +160,7 @@ class ErrorBoundary extends Component<Props, State> {
             <div className="mt-5 text-xs text-rose-300 tracking-wide font-mono bg-[#080409]/80 p-3 rounded-xl border border-rose-500/20 text-left select-all" dir="ltr">
               <div className="font-bold text-rose-400">Ref: {this.state.error?.name || "APP_ERROR"}: {this.state.error?.message}</div>
               {this.state.error?.stack && (
-                <div className="mt-2 text-xs text-slate-400 whitespace-pre-wrap max-h-24 overflow-y-auto">
+                <div className="mt-2 text-xs text-sub whitespace-pre-wrap max-h-24 overflow-y-auto">
                   {this.state.error.stack.split('\n').slice(0, 3).join('\n')}
                 </div>
               )}

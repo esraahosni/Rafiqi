@@ -267,13 +267,13 @@ export default function Sidebar({
           ? 'bg-[#1769AA]/20 border border-[#1769AA]/50 text-white font-bold shadow-xs'
           : 'bg-[#1769AA]/10 border border-[#1769AA]/30 text-rafiqi-primary-dark font-bold shadow-xs'
         : isDarkMode
-          ? 'text-slate-300 hover:bg-[#17355C] hover:text-white border border-transparent hover:border-[#24476F]'
+          ? 'text-sub hover:surface-raised hover:text-white border border-transparent hover:border-[#24476F]'
           : 'text-slate-700 hover:bg-[#1769AA]/5 hover:text-slate-950 border border-transparent hover:border-[#1769AA]/20'
     }`;
 
   const navIcon = (active: boolean) => 
     `w-[18px] h-[18px] shrink-0 transition-transform group-hover:scale-105 group-focus-visible:scale-105 ${
-      active ? 'text-[#1769AA] dark:text-[#4B9FE1]' : 'text-slate-500 dark:text-slate-400 group-hover:text-[#1769AA] dark:group-hover:text-[#4B9FE1]'
+      active ? 'text-accent dark:text-[#4B9FE1]' : 'text-sub dark:text-slate-400 group-hover:text-accent dark:group-hover:text-accent'
     }`;
 
   const userInitial = (profile.name || profile.email || 'U').trim().charAt(0).toUpperCase();
@@ -285,7 +285,7 @@ export default function Sidebar({
         isCollapsed ? 'w-[74px]' : 'w-[280px]'
       } max-w-[85vw] h-full shrink-0 ${
         isDarkMode 
-          ? 'bg-[#0E2745] text-slate-200 border-[#1E2E44]' 
+          ? 'bg-[#0E2745] text-main border-[#1E2E44]' 
           : 'bg-white text-slate-800 border-[#D6E1EC]'
       } border-e backdrop-blur-2xl flex flex-col px-3 py-4 select-none transition-[width] duration-200`}
     >
@@ -316,7 +316,7 @@ export default function Sidebar({
             type="button"
             onClick={onClose}
             className={`lg:hidden p-1.5 rounded-xl ${
-              isDarkMode ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+              isDarkMode ? 'text-sub hover:text-main hover:bg-slate-800' : 'text-sub hover:text-slate-900 hover:bg-slate-100'
             } transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none`}
             aria-label={t('Close navigation drawer', 'إغلاق القائمة')}
           >
@@ -330,7 +330,7 @@ export default function Sidebar({
             type="button"
             onClick={toggleCollapse}
             className={`hidden lg:flex p-1.5 rounded-xl ${
-              isDarkMode ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+              isDarkMode ? 'text-sub hover:text-main hover:bg-slate-800' : 'text-sub hover:text-slate-900 hover:bg-slate-100'
             } transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none`}
             title={t('Collapse sidebar', 'طي الشريط الجانبي')}
             aria-label={t('Collapse sidebar', 'طي الشريط الجانبي')}
@@ -359,7 +359,7 @@ export default function Sidebar({
         {/* ── 1. MAIN (HOME ONLY) ── */}
         <div className="flex flex-col gap-0.5">
           {!isCollapsed && (
-            <div className={`text-xs font-bold ${isDarkMode ? 'text-slate-500' : 'text-slate-400'} tracking-wider px-3 pb-1 uppercase`}>
+            <div className={`text-xs font-bold ${isDarkMode ? 'text-sub' : 'text-sub'} tracking-wider px-3 pb-1 uppercase`}>
               {t('Main', 'الرئيسية')}
             </div>
           )}
@@ -382,9 +382,9 @@ export default function Sidebar({
             is how she reopens a chat. */}
         <div className={`pt-2 pb-0.5 ${isHomeActive ? 'hidden' : ''}`}>
           {!isCollapsed && (
-            <div className={`text-xs font-bold ${isDarkMode ? 'text-slate-500' : 'text-slate-400'} tracking-wider px-3 pb-1 uppercase flex items-center justify-between`}>
+            <div className={`text-xs font-bold ${isDarkMode ? 'text-sub' : 'text-sub'} tracking-wider px-3 pb-1 uppercase flex items-center justify-between`}>
               <span>{t('Official Sections', 'أقسام رفيقي الستة')}</span>
-              <span className="text-xs font-mono text-[#1769AA] dark:text-[#4B9FE1] font-bold">1–6</span>
+              <span className="text-xs font-mono text-accent dark:text-[#4B9FE1] font-bold">1–6</span>
             </div>
           )}
 
@@ -415,7 +415,7 @@ export default function Sidebar({
         {/* ── 4. SUPPORT & SYSTEM (HELP, SETTINGS, ADMIN) ── */}
         <div className="pt-2 pb-0.5">
           {!isCollapsed && isAdmin && (
-            <div className={`text-xs font-bold ${isDarkMode ? 'text-slate-500' : 'text-slate-400'} tracking-wider px-3 pb-1 uppercase`}>
+            <div className={`text-xs font-bold ${isDarkMode ? 'text-sub' : 'text-sub'} tracking-wider px-3 pb-1 uppercase`}>
               {t('Support & System', 'الدعم والنظام')}
             </div>
           )}
@@ -452,7 +452,7 @@ export default function Sidebar({
         {!isCollapsed && (profile.chatThreads?.length || 0) > 0 && (
           <div className="pt-2 pb-2 max-h-[32vh] overflow-y-auto custom-scrollbar flex flex-col gap-1 shrink-0">
             <div className="flex items-center justify-between px-3 pb-1">
-              <span className={`text-xs font-bold ${isDarkMode ? 'text-slate-500' : 'text-slate-400'} tracking-wider uppercase`}>
+              <span className={`text-xs font-bold ${isDarkMode ? 'text-sub' : 'text-sub'} tracking-wider uppercase`}>
                 {getTranslation(profile.language, 'chatHistory')}
               </span>
               <button
@@ -475,7 +475,7 @@ export default function Sidebar({
                 <div key={th.id} className={`group flex items-center gap-1 rounded-xl transition-all ${
                   active 
                     ? isDarkMode ? 'bg-[#1769AA]/20 border border-[#1769AA]/50' : 'bg-[#1769AA]/10 border border-[#1769AA]/30'
-                    : isDarkMode ? 'hover:bg-[#17355C] border border-transparent' : 'hover:bg-slate-100 border border-transparent'
+                    : isDarkMode ? 'hover:surface-raised border border-transparent' : 'hover:bg-slate-100 border border-transparent'
                 }`}>
                   <button
                     type="button"
@@ -483,8 +483,8 @@ export default function Sidebar({
                     className="flex flex-col flex-1 items-start justify-center gap-0.5 px-3 min-h-[48px] py-1 text-start overflow-hidden min-w-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none rounded-xl"
                     aria-current={active ? 'true' : undefined}
                   >
-                    <span className={`text-xs font-semibold truncate w-full max-w-[190px] ${isDarkMode ? 'text-slate-200' : 'text-slate-900'}`}>{th.title === 'New Chat' ? t('New Chat', 'محادثة جديدة') : th.title}</span>
-                    <span className={`text-xs truncate w-full max-w-[190px] ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>{th.lastMessageSnippet || t('No messages yet', 'لا توجد رسائل بعد')}</span>
+                    <span className={`text-xs font-semibold truncate w-full max-w-[190px] ${isDarkMode ? 'text-main' : 'text-slate-900'}`}>{th.title === 'New Chat' ? t('New Chat', 'محادثة جديدة') : th.title}</span>
+                    <span className={`text-xs truncate w-full max-w-[190px] ${isDarkMode ? 'text-sub' : 'text-sub'}`}>{th.lastMessageSnippet || t('No messages yet', 'لا توجد رسائل بعد')}</span>
                   </button>
                   <button
                     type="button"
@@ -492,7 +492,7 @@ export default function Sidebar({
                       e.stopPropagation();
                       setPendingDelete({ kind: 'single', threads: [th] });
                     }}
-                    className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 me-1 text-slate-400 hover:text-rose-500 focus-visible:text-rose-500 rounded-xl transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400 focus:outline-none"
+                    className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 me-1 text-sub hover:text-rose-500 focus-visible:text-rose-500 rounded-xl transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400 focus:outline-none"
                     title={t('Delete chat', 'حذف المحادثة')}
                     aria-label={t('Delete chat', 'حذف المحادثة')}
                   >
@@ -513,7 +513,7 @@ export default function Sidebar({
           onClick={() => { void undoDelete(); }}
           className={`mx-3 mt-1 min-h-[44px] px-3 rounded-xl text-xs font-bold flex items-center gap-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
             isDarkMode
-              ? 'bg-[#17355C] border-[#24476F] text-[#A9C4DD] hover:text-white'
+              ? 'surface-raised border-[#24476F] text-sub hover:text-white'
               : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
           }`}
         >
@@ -542,14 +542,14 @@ export default function Sidebar({
             aria-label={t('View Profile and Accommodation Passport', 'الملف الشخصي وجواز الإتاحة')}
           >
             <div className="relative shrink-0">
-              <div className="w-[32px] h-[32px] rounded-xl flex items-center justify-center text-[#0B1220] dark:text-white font-black text-xs shrink-0 overflow-hidden bg-transparent group-hover:scale-105 transition-transform">
+              <div className="w-[32px] h-[32px] rounded-xl flex items-center justify-center text-main dark:text-main font-black text-xs shrink-0 overflow-hidden bg-transparent group-hover:scale-105 transition-transform">
                 {profile.photoURL ? <img src={profile.photoURL} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : userInitial}
               </div>
               <span className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ${isDarkMode ? 'ring-[#0E2745]' : 'ring-white'}`} aria-hidden="true" />
             </div>
             {!isCollapsed && (
               <div className="leading-tight overflow-hidden flex-1">
-                <div className={`text-xs font-bold ${isDarkMode ? 'text-slate-100' : 'text-slate-900'} truncate`}>
+                <div className={`text-xs font-bold ${isDarkMode ? 'text-main' : 'text-slate-900'} truncate`}>
                   {profile.name || profile.email?.split('@')[0] || 'User'}
                 </div>
               </div>
@@ -605,7 +605,7 @@ export default function Sidebar({
               }
             }}
             className={`w-full max-w-md rounded-3xl p-6 space-y-4 text-start shadow-2xl border-2 ${
-              isDarkMode ? 'bg-[#112C4F] border-rose-500/60' : 'bg-white border-rose-400'
+              isDarkMode ? 'surface-control border-rose-500/60' : 'bg-white border-rose-400'
             }`}
           >
             <div className="flex items-center gap-3">
@@ -624,7 +624,7 @@ export default function Sidebar({
               </div>
             </div>
 
-            <div id="delete-chat-body" className={`text-sm leading-relaxed ${isDarkMode ? 'text-[#CBD5E1]' : 'text-slate-700'}`}>
+            <div id="delete-chat-body" className={`text-sm leading-relaxed ${isDarkMode ? 'text-sub' : 'text-slate-700'}`}>
               {pendingDelete.kind === 'single' ? (
                 <p>
                   {t('This deletes the conversation', 'هيتحذف المحادثة')}{' '}
@@ -659,7 +659,7 @@ export default function Sidebar({
                 onClick={() => setPendingDelete(null)}
                 className={`flex-1 min-h-[48px] px-4 rounded-xl text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   isDarkMode
-                    ? 'bg-[#17355C] text-[#94A3B8] hover:text-white'
+                    ? 'surface-raised text-sub hover:text-white'
                     : 'bg-slate-100 text-slate-700 hover:text-slate-900'
                 }`}
               >
