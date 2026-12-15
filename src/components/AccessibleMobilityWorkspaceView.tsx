@@ -459,7 +459,7 @@ export default function AccessibleMobilityWorkspaceView({
 
   return (
     <div
-      className={`rf-field-page w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
+      className={`rf-field-page page-fill w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
         isDarkMode ? 'text-main' : 'tool-light text-main'
       } font-sans selection:bg-[#1769AA]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
@@ -476,91 +476,6 @@ export default function AccessibleMobilityWorkspaceView({
 
       {/* ── HEADER ── */}
 
-      <header
-        role="banner"
-        className="flex items-center justify-end gap-2 px-3 sm:px-6 py-1"
-      >
-        <div className="flex items-center gap-3 min-w-0 flex-1">
-          {onMenuClick && (
-            <button
-              type="button"
-              onClick={onMenuClick}
-              aria-label={localize(profile.language, 'Open Main Menu', 'فتح القائمة الرئيسية')}
-              className="hidden min-h-[48px] min-w-[48px] p-2.5 rounded-xl surface-raised hover:bg-[#1769AA]/20 text-accent border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-          )}
-
-          <div className="min-w-0">
-            <div className="hidden items-center gap-2">
-              <span className="text-xs font-bold text-accent uppercase tracking-wider">
-                {localize(profile.language, 'Section 4: Move & Explore', 'القسم 4: الحركة والاستكشاف')}
-              </span>
-              <span className="text-sub">•</span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-400/70">
-                <ShieldAlert className="w-3 h-3" />
-                {localize(profile.language, 'Safety Critical Zone', 'منطقة حساسة للأمان')}
-              </span>
-            </div>
-            </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <ToolSwitcherSlot />
-          <HeaderMenu
-            ariaLabel={localize(profile.language, 'More actions', 'المزيد')}
-            isDarkMode={isDarkMode}
-            items={[
-              {
-                key: 'safety',
-                label: localize(profile.language, 'Safety Rules', 'تعليمات الأمان'),
-                ariaLabel: localize(profile.language, 'View Safety Advisory', 'عرض تعليمات الأمان والسلامة'),
-                icon: <ShieldAlert className="w-4 h-4 text-sky-400" />,
-                onSelect: () => setShowSafetyModal(true),
-              },
-              isSpeaking
-                ? {
-                    key: 'stop',
-                    label: localize(profile.language, 'Stop Audio', 'إيقاف'),
-                    ariaLabel: localize(profile.language, 'Stop Voice Reading', 'إيقاف النطق الصوتي'),
-                    icon: <VolumeX className="w-4 h-4" />,
-                    danger: true,
-                    onSelect: stopSpeaking,
-                  }
-                : {
-                    key: 'read',
-                    label: localize(profile.language, 'Read Aloud', 'قراءة صوتية'),
-                    ariaLabel: localize(profile.language, 'Read content aloud', 'قراءة المحتوى بصوت واضح'),
-                    icon: <Volume2 className="w-4 h-4" />,
-                    onSelect: () => {
-                const textToRead =
-                  activeTool === 'gps_nav'
-                    ? (userCoords ? (isAr ? `إحداثياتك الحالية محددة بدقة ${gpsAccuracyMeters} متراً.` : L(`Your location is set to within ${gpsAccuracyMeters} meters.`)) : (isAr ? 'فعّل زر تحديد الموقع.' : L('Turn on the locate button.')))
-                    : (camText || (isAr ? 'لسه مفيش نتيجة. اختار صورة.' : L('No result yet. Choose a photo.')));
-                speakText(textToRead);
-                    },
-                  },
-            ]}
-          />
-        </div>
-      </header>
-
-      {/* ── PROMINENT SAFETY BANNER (MANDATORY INVARIANT) ── */}
-      <aside
-        role="alert"
-        aria-label={localize(profile.language, 'Orientation & Mobility Safety Advisory', 'إشعار السلامة والأمان الحركي')}
-        className="bg-sky-500/10 border-b border-sky-400/70 px-4 sm:px-6 py-2.5 text-xs text-sky-200"
-      >
-        <div className="max-w-7xl mx-auto flex items-start gap-2.5">
-          <AlertTriangle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-          {/* Safety text is shown in full, never clamped: a truncated warning reads
-              as a broken banner and a safety advisory must not look optional. */}
-          <p className="flex-1 min-w-0 leading-relaxed font-semibold">
-            {isAr ? MOBILITY_SAFETY_DISCLAIMER_AR : L(MOBILITY_SAFETY_DISCLAIMER_EN)}
-          </p>
-        </div>
-      </aside>
 
       {/* ── SUB-NAV: 7 ACCESSIBLE MOBILITY TABS ── */}
       <nav

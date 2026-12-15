@@ -277,7 +277,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   return (
     <header 
       aria-label={t('Global Application Header', 'شريط العنوان والتحكم الرئيسي')}
-      className={`rf-chrome rf-chrome-glass relative ${mobileSearchOpen ? 'h-auto flex-wrap py-2 md:h-16 md:flex-nowrap md:py-0' : 'h-16'} w-full shrink-0 border-b ${
+      className={`rf-chrome rf-chrome-glass relative ${mobileSearchOpen ? 'h-auto flex-wrap py-2 md:h-[60px] md:flex-nowrap md:py-0' : 'h-14 sm:h-[60px]'} w-full shrink-0 border-b ${
         isDarkMode 
           ? 'bg-[#0E2745]/95 border-[#1E2E44] text-main' 
           : 'bg-white/95 border-[#D6E1EC] text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
@@ -329,19 +329,26 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             name the cards already carry. */}
         {/* One bar on every screen: on phones the bar carries the page title and
             the way back, since the pages no longer render a second header. */}
-        {!isHome && (
+        {!isHome && !(currentView === 'disability' && (activeTab || 'hub') === 'hub') && (
           <button
             type="button"
-            onClick={() => { if (typeof window !== 'undefined') window.history.back(); }}
+            /* The app navigates by replacing state, not by pushing history entries,
+               so history.back() would leave the app untouched. The button uses the
+               app's own navigation and returns to the home hub. */
+            onClick={() => {
+              if (onNavigate) onNavigate('disability', 'hub');
+            }}
             aria-label={t('Go back', 'الرجوع')}
             className="sm:hidden min-h-[44px] min-w-[44px] -ms-1 p-2 rounded-xl text-sub hover:text-accent flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
           >
             <ChevronRight className={`w-5 h-5 ${isAr ? '' : 'rotate-180'}`} aria-hidden="true" />
           </button>
         )}
-        <span className="sm:hidden flex-1 min-w-0 truncate text-sm font-extrabold text-main" title={breadcrumbs.sectionTitle}>
-          {breadcrumbs.subTab || breadcrumbs.sectionTitle}
-        </span>
+        {!isHome && (
+          <span className="sm:hidden flex-1 min-w-0 truncate text-sm font-extrabold text-main" title={breadcrumbs.sectionTitle}>
+            {breadcrumbs.subTab || breadcrumbs.sectionTitle}
+          </span>
+        )}
 
         {!isHome && (
         <nav aria-label={t('Breadcrumbs', 'مسار الصفحة')} className="max-sm:hidden flex items-center gap-1.5 text-xs sm:text-sm font-bold min-w-0 overflow-hidden">
@@ -504,24 +511,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       {/* ── RIGHT ZONE: LANGUAGE, THEME, NOTIFICATIONS & PROFILE MENU ── */}
       <div className="flex items-center gap-0.5 sm:gap-3 shrink-0">
         {/* Phone: search icon opens the search box (the home page has its own field) */}
-        {!isHome && (
-        <button
-          type="button"
-          onClick={() => {
-            const next = !mobileSearchOpen;
-            setMobileSearchOpen(next);
-            if (next) setTimeout(() => searchInputRef.current?.focus(), 50);
-          }}
-          data-testid="header-search-toggle"
-          aria-expanded={mobileSearchOpen}
-          aria-label={t('Search tools', 'ابحث عن أداة')}
-          className={`md:hidden min-h-[44px] min-w-[44px] rounded-full border flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
-            isDarkMode ? 'border-[#24476F] text-main hover:bg-slate-800' : 'border-slate-200 text-slate-800 hover:bg-slate-100'
-          }`}
-        >
-          <Search className="w-5 h-5" aria-hidden="true" />
-        </button>
-        )}
+        {/* Search removed from the bar (Esraa, Dec 2026): the bar carries one job —
+            orientation. Search lives inside the pages that own content to search. */}
 
         {/* Removed (Esraa, Dec 2026): the header eye was a fifth door to the vision camera and
             collided with the floating accessibility-panel eye. The camera stays reachable from the

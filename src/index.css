@@ -617,6 +617,8 @@ html.high-contrast button:focus-visible {
    `text-main` kept being overridden by a hard-coded white left in the same
    element. Unlayered wins, so the token is the one that paints.
    One class works in both themes; the value comes from the token ramp above. */
+.page-fill { min-height: calc(100dvh - 3.5rem); }
+@media (min-width: 640px) { .page-fill { min-height: calc(100dvh - 3.75rem); } }
 .text-main { color: var(--color-text-main, #0B1220); }
 .text-sub { color: var(--color-text-muted, #4A5A70); }
 .text-faint { color: var(--color-text-faint, #64748B); }

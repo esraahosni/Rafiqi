@@ -815,7 +815,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
 
   // Every tab of this screen sits on the page field (Esraa: «طبق نفس الكلام فكل
   // الفاتح»), so its root paints no page colour at all and the fixed gradient is
-  // the page. The text that lands on it is white via .rf-field-page in index.css;
+  // the page. The text that lands on it is white via .rf-field-page page-fill in index.css;
   // cards, panels and controls keep their own surfaces and their own text.
   return (
     <div dir={isAr ? 'rtl' : 'ltr'} className={`flex flex-col h-full w-full font-sans antialiased overflow-hidden selection:bg-[#1769AA]/40 selection:text-white transition-colors ${isDarkMode ? 'rf-field-page text-white' : 'tool-light rf-field-page text-white'}`}>

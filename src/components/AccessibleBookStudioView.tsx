@@ -421,80 +421,34 @@ export default function AccessibleBookStudioView({
     >
       {/* ── TOP HEADER ── */}
 
-      <header
-        className={`px-4 py-2.5 sm:px-6 sm:py-3 border-b backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 z-20 transition-colors duration-300 ${
-          isDarkMode
-            ? 'border-stone-800 bg-rafiqi-bg-dark/95 text-main'
-            : 'border-stone-200/90 bg-white/95 text-stone-900 shadow-sm'
-        }`}
-      >
-        <div className="flex items-center justify-end gap-2 px-3 sm:px-6 py-1">
-          <div className="hidden">
-            <Breadcrumbs
-              items={getRouteBreadcrumbs({ view: 'book_studio' }, profile?.language)}
-              onNavigate={(v) => {
-                if (v === 'disability' && onNavigateBack) onNavigateBack();
-              }}
-              onNavigateBack={onNavigateBack}
-              backLabel={isArLocale ? 'لوحة الميزات' : 'Hub'}
-              isDarkMode={isDarkMode}
-            />
-          </div>
-          <p className="hidden">
-            {localize(
-              profile?.language,
-              'Transform rough educational notes into structured Word (.docx) & PDF documents',
-              'تحويل المذكرات والملازم إلى كتب وامتحانات رسمية منسقة بملفات Word وPDF'
-            )}
-          </p>
-        </div>
-
-        {/* Header Actions: switcher and one "..." menu */}
-        <div className="flex items-center gap-2 shrink-0">
-          <ToolSwitcherSlot />
-          <HeaderMenu
-            ariaLabel={isArLocale ? 'المزيد' : L('More actions')}
-            isDarkMode={isDarkMode}
-            items={[
-              ...(rawSourceHistory.length > 0
-                ? [{
-                    key: 'undo',
-                    label: isArLocale ? 'تراجع / إلغاء' : L('Undo / Cancel'),
-                    ariaLabel: isArLocale ? 'تراجع عن التنسيق وإلغاء التغييرات واسترجاع النص الأصلي' : L('Undo changes / Cancel'),
-                    icon: <Undo2 className="w-4 h-4" />,
-                    onSelect: handleRevertToOriginal,
-                  }]
-                : []),
-              {
-                key: 'history',
-                label: isArLocale ? 'أرشيف الكتب المحفوظة' : L('Document History'),
-                icon: <History className="w-4 h-4" />,
-                onSelect: () => setShowHistoryModal(true),
-              },
-              ...(toggleTheme
-                ? [{
-                    key: 'theme',
-                    label: isDarkMode ? (isArLocale ? 'الوضع النهاري' : L('Light mode')) : (isArLocale ? 'الوضع الليلي' : L('Dark mode')),
-                    ariaLabel: 'Toggle theme',
-                    icon: isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />,
-                    onSelect: toggleTheme,
-                  }]
-                : []),
-              ...(onMenuClick
-                ? [{
-                    key: 'menu',
-                    label: isArLocale ? 'القائمة' : L('Menu'),
-                    ariaLabel: 'Toggle menu',
-                    icon: <Menu className="w-4 h-4" />,
-                    onSelect: onMenuClick,
-                  }]
-                : []),
-            ]}
-          />
-        </div>
-      </header>
-
       {/* ── WORKFLOW STEP NAVIGATOR (Screen-reader Accessible Tablist) ── */}
+      {/* The actions that used to sit in the removed sub-header menu: undo, the
+          saved-books archive and the theme switch. Kept as plain buttons in the
+          flow so nothing was lost with the bar. */}
+      <div className="px-3 sm:px-4 py-1 flex items-center justify-end gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={handleRevertToOriginal}
+          className="min-h-[44px] px-3 rounded-lg text-xs font-normal text-sub hover:text-main transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+        >
+          {isArLocale ? 'تراجع / إلغاء' : L('Undo / Cancel')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowHistoryModal(true)}
+          className="min-h-[44px] px-3 rounded-lg text-xs font-normal text-sub hover:text-main transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+        >
+          {isArLocale ? 'أرشيف الكتب المحفوظة' : L('Document History')}
+        </button>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="min-h-[44px] px-3 rounded-lg text-xs font-normal text-sub hover:text-main transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+        >
+          {isDarkMode ? (isArLocale ? 'الوضع النهاري' : L('Light mode')) : (isArLocale ? 'الوضع الليلي' : L('Dark mode'))}
+        </button>
+      </div>
+
       <nav
         aria-label={isArLocale ? 'خطوات استوديو الكتب التعليمية' : L('Book Studio Steps')}
         className={`px-3 sm:px-4 py-2 border-b shrink-0 flex items-center justify-start gap-2 ${

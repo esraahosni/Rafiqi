@@ -741,85 +741,12 @@ export default function AccessibleProductivityWorkspaceView({
 
   return (
     <div
-      className={`rf-field-page w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
+      className={`rf-field-page page-fill w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
         isDarkMode ? 'text-main' : 'tool-light text-main'
       } font-sans selection:bg-[#1769AA]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* ── HEADER & NAVIGATION ── */}
-
-      <header
-        role="banner"
-        className="flex items-center justify-end gap-2 px-3 sm:px-6 py-1"
-      >
-        <div className="flex items-center gap-3 min-w-0 flex-1">
-          {onMenuClick && (
-            <button
-              type="button"
-              onClick={onMenuClick}
-              aria-label={localize(profile.language, 'Open Main Menu', 'فتح القائمة الرئيسية')}
-              className="hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised hover:bg-[#1769AA]/20 text-accent border border-[#24476F] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-          )}
-
-          <div className="min-w-0">
-            <div className="hidden items-center gap-2">
-              <span className="text-xs font-bold text-accent uppercase tracking-wider">
-                {localize(profile.language, 'Section 3: Work & Create', 'القسم 3: العمل والإبداع')}
-              </span>
-              <span className="text-sub">•</span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                <ShieldCheck className="w-3 h-3" />
-                {localize(profile.language, 'WCAG 2.2 AA Verified', 'معتمد لإمكانية الوصول')}
-              </span>
-            </div>
-            </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <ToolSwitcherSlot />
-          <HeaderMenu
-            ariaLabel={localize(profile.language, 'More actions', 'المزيد')}
-            isDarkMode={isDarkMode}
-            items={[
-              isSpeaking
-                ? {
-                    key: 'stop',
-                    label: localize(profile.language, 'Stop Audio', 'إيقاف الصوت'),
-                    ariaLabel: localize(profile.language, 'Stop Voice Reading', 'إيقاف النطق الصوتي'),
-                    icon: <VolumeX className="w-4 h-4" />,
-                    danger: true,
-                    onSelect: stopSpeaking,
-                  }
-                : {
-                    key: 'read',
-                    label: localize(profile.language, 'Read Aloud', 'قراءة صوتية'),
-                    ariaLabel: localize(profile.language, 'Read Workspace Content Aloud', 'قراءة محتوى مساحة العمل بصوت واضح'),
-                    icon: <Volume2 className="w-4 h-4" />,
-                    onSelect: () => {
-                const currentText =
-                  activeTool === 'voice_doc'
-                    ? exportDocumentToPlainText(voiceDoc)
-                    : activeTool === 'writing_assistant'
-                    ? (generatedDraft ? generatedDraft.fullDraftText : (isAr ? 'لا توجد مسودة بعد. املأ النموذج واضغط توليد المسودة.' : L('No draft yet. Fill the form and press generate.')))
-                    : activeTool === 'powerpoint_creator'
-                    ? `الشريحة ${currentSlideIndex + 1}: ${presentationModel.slides[currentSlideIndex]?.title}. ${presentationModel.slides[currentSlideIndex]?.bulletPoints.join('. ')}`
-                    : activeTool === 'excel_assistant'
-                    ? generateSpreadsheetSummary(spreadsheetModel).summaryTextAr
-                    : activeTool === 'chart_describer'
-                    ? chartAnalysis.fullAccessibleDescriptionAr
-                    : activeTool === 'attendance'
-                    ? 'متتبع الحضور والغياب: أضف موادك وسجل حضورك وغيابك لتعرف نسبتك والغيابات المتبقية قبل الحرمان.'
-                    : selectedFormTemplate.descriptionAr;
-                speakText(currentText);
-                    },
-                  },
-            ]}
-          />
-        </div>
-      </header>
 
       {/* ── SUB-NAV: 6 ACCESSIBLE PRODUCTIVITY TABS ── */}
       <nav

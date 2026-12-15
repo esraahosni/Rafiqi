@@ -1562,7 +1562,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
   };
 
   return (
-    <div className={`rf-field-page tool-auto flex-1 flex flex-col text-main relative selection:bg-[#1769AA]/25 selection:text-white ${isEmbedded ? '' : ''}`}>
+    <div className={`rf-field-page tool-auto flex-1 flex flex-col text-main relative selection:bg-[#1769AA]/25 selection:text-white min-h-[calc(var(--app-h,100dvh)-3.5rem)] ${isEmbedded ? 'h-full' : ''}`}>
 
       {/* File Preview Modal */}
       <AnimatePresence>
@@ -1693,27 +1693,16 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
       {/* A. Compact module toolbar (the app shell's GlobalHeader owns navigation chrome) */}
       {/* The global bar carries the title and the way back; this row keeps only the
           chat's own actions, without a surface or a border of its own. */}
-      <header className="px-3 sm:px-6 py-1 flex justify-between items-center shrink-0">
+      <header className="px-3 sm:px-6 py-0.5 flex justify-end items-center gap-2 shrink-0">
         <div className="flex items-center gap-2">
           <ToolSwitcherSlot />
-          {/* Search Toggle */}
-          <button
-            type="button"
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-            className={`p-2 rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer ${
-              isSearchOpen ? 'bg-[#1769AA]/20 border-[#1769AA] text-main' : 'surface-control border-[#24476F] text-faint hover:text-main'
-            }`}
-            aria-label={localize(profile.language, 'Search within this conversation', 'بحث داخل هذه المحادثة')}
-            title={localize(profile.language, 'Search within this conversation', 'بحث داخل هذه المحادثة')}
-          >
-            <Search className="w-4 h-4" />
-          </button>
+          
 
           {/* Bookmarks Toggle */}
           <button
             type="button"
             onClick={() => setIsBookmarksOpen(true)}
-            className="relative p-2 rounded-xl surface-control border border-[#24476F] hover:border-[#1769AA] text-faint hover:text-main transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer"
+            className="relative p-2 rounded-lg text-faint hover:text-main transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer"
             aria-label={
               bookmarkedInsights.length > 0
                 ? localize(profile.language, `Saved insights, ${bookmarkedInsights.length} pinned`, `بنك الأفكار المحفوظة، ${bookmarkedInsights.length} مثبتة`)
@@ -1741,7 +1730,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                 try { recognitionRef.current.lang = next; } catch {}
               }
             }}
-            className="px-2.5 py-1.5 rounded-xl surface-control border border-[#24476F] hover:border-[#1769AA] text-sub hover:text-main text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer"
+            className="px-2 py-1 rounded-lg text-faint hover:text-main text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer"
             title={localize(profile.language, 'Click to switch dictation language (FR/EN/AR)', 'اضغط لتبديل لغة الاستماع')}
           >
             {dictationLang === 'fr-FR' ? '🇫🇷 FR' : dictationLang === 'ar-EG' ? '🇪🇬 AR' : '🇬🇧 EN'}

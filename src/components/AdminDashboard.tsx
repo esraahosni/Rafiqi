@@ -636,7 +636,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
     <div
       dir={isAr ? 'rtl' : 'ltr'}
       data-security-zone={adminView === 'database' ? 'database-dashboard' : 'admin-dashboard'}
-      className={`rf-field-page flex-1 flex flex-col min-w-0 w-full max-w-full text-white relative overflow-hidden custom-scrollbar font-sans ${isDarkTheme ? "" : "admin-light"} admin-stack selection:bg-emerald-500/30 selection:text-emerald-300`}
+      className={`rf-field-page page-fill flex-1 flex flex-col min-w-0 w-full max-w-full text-white relative overflow-hidden custom-scrollbar font-sans ${isDarkTheme ? "" : "admin-light"} admin-stack selection:bg-emerald-500/30 selection:text-emerald-300`}
     >
       {/* Background Nagm Gradient Accents */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
