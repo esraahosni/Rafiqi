@@ -1759,9 +1759,9 @@ textarea:not(.vision-ref *):focus {
   --color-text-muted: #B3C1D2;
   --color-text-faint: #8FA0B6;
   --surface-page: #0A2342;
-  --surface-card: #112C4F;
-  --surface-control: #17355C;
-  --surface-raised: #0D4778;
+  --surface-card: #0D2542;
+  --surface-control: #112C4F;
+  --surface-raised: #17355C;
   --rf-tg-page: #17212B;
   --rf-tg-raised: #26323F;
   --rf-tg-inset: #0E1621;

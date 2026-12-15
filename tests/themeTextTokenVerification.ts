@@ -35,7 +35,10 @@ const THEMED_FILES = [
 
 // A hard-coded text colour is allowed only when the same element carries its own
 // filled surface, or when the class is scoped to the dark theme.
-const FILLED = ['bg-[#1769AA]', 'bg-[#112C4F]', 'bg-[#0D4778]', 'surface-card', 'surface-control', 'surface-page', 'bg-gradient', 'hover:bg-'];
+const FILLED = ['bg-[#1769AA]', 'bg-[#112C4F]', 'bg-[#17355C]', 'bg-[#0D4778]', 'bg-rafiqi-primary', 'surface-card', 'surface-control', 'surface-page', 'bg-gradient', 'hover:bg-',
+  // Named filled surfaces: white on a saturated fill is the intended pairing.
+  'bg-emerald', 'bg-rose', 'bg-sky', 'bg-blue', 'bg-red', 'bg-green', 'bg-amber',
+  'bg-indigo', 'bg-violet', 'bg-teal', 'bg-slate-8', 'bg-slate-9'];
 const HARD_CODED = ['text-white', 'text-[#F8FAFC]'];
 
 for (const file of THEMED_FILES) {

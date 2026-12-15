@@ -348,7 +348,7 @@ export default function Sidebar({
           title={getTranslation(profile.language, 'newThread')}
           className={`w-full min-h-[48px] flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark active:bg-[#09355B] text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[#1769AA]/20 active:scale-[0.98] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none`}
         >
-          <Plus className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
+          <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
           {!isCollapsed && <span>{getTranslation(profile.language, 'newThread')}</span>}
         </button>
       </div>
@@ -613,7 +613,7 @@ export default function Sidebar({
                 <AlertCircle className="w-6 h-6" aria-hidden="true" />
               </div>
               <div>
-                <h3 id="delete-chat-title" className={`text-lg font-black ${isDarkMode ? 'text-[#F8FAFC]' : 'text-slate-900'}`}>
+                <h3 id="delete-chat-title" className={`text-lg font-black text-main`}>
                   {pendingDelete.kind === 'single'
                     ? t('Delete this conversation?', 'حذف المحادثة دي؟')
                     : t('Delete all conversations?', 'حذف كل المحادثات؟')}
@@ -628,14 +628,14 @@ export default function Sidebar({
               {pendingDelete.kind === 'single' ? (
                 <p>
                   {t('This deletes the conversation', 'هيتحذف المحادثة')}{' '}
-                  <strong className={isDarkMode ? 'text-white' : 'text-slate-900'}>«{threadTitle(pendingDelete.threads[0])}»</strong>{' '}
+                  <strong className="text-main">«{threadTitle(pendingDelete.threads[0])}»</strong>{' '}
                   {t('and its messages.', 'ورسايلها.')}
                 </p>
               ) : (
                 <>
                   <p>
                     {t('This deletes', 'هيتحذف')}{' '}
-                    <strong className={isDarkMode ? 'text-white' : 'text-slate-900'}>
+                    <strong className="text-main">
                       {pendingDelete.threads.length}
                     </strong>{' '}
                     {t('conversations and their messages:', 'محادثة ورسايلهم:')}

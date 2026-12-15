@@ -836,7 +836,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               }
             }}
             aria-label={localize(profile.language, 'Open navigation menu', 'فتح القائمة الرئيسية')}
-            className="lg:hidden p-2 rounded-xl text-slate-500 dark:text-sub hover:text-main bg-slate-100 dark:surface-control border border-slate-200 dark:border-[#24476F] hover:border-[#1769AA]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+            className="lg:hidden p-2 rounded-xl text-slate-500 dark:text-sub hover:text-main bg-slate-100 dark:surface-raised border border-slate-200 dark:border-[#24476F] hover:border-[#1769AA]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -863,7 +863,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
         </div>
 
         {/* Center: Suite Switcher Tabs */}
-        <div className="hidden md:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:surface-control border border-slate-200 dark:border-[#24476F]">
+        <div className="hidden md:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:surface-raised border border-slate-200 dark:border-[#24476F]">
           {[
             { id: 'hub' as const, labelEn: 'All Tools', labelAr: 'جميع الأدوات', Icon: Grid },
             { id: 'vision' as const, labelEn: 'Visual Assistant', labelAr: 'المساعد البصري', Icon: Eye },
@@ -906,7 +906,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 min-h-[36px] min-w-[38px] rounded-xl border border-slate-200 dark:border-[#24476F] bg-slate-100 dark:surface-control text-slate-500 dark:text-sub hover:text-sky-400 hover:border-[#1769AA]/50 transition-all flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="p-2 min-h-[36px] min-w-[38px] rounded-xl border border-slate-200 dark:border-[#24476F] bg-slate-100 dark:surface-raised text-slate-500 dark:text-sub hover:text-sky-400 hover:border-[#1769AA]/50 transition-all flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
               title={isDarkMode ? 'التبديل للوضع النهاري' : 'التبديل للوضع الليلي'}
               aria-label={L('Toggle light or dark theme')}
             >
@@ -915,7 +915,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
           )}
 
           {/* Language Switcher Pill (EN | AR) */}
-          <div className="flex items-center rounded-xl border border-slate-200 dark:border-[#24476F] bg-slate-100 dark:surface-control p-0.5">
+          <div className="flex items-center rounded-xl border border-slate-200 dark:border-[#24476F] bg-slate-100 dark:surface-raised p-0.5">
             <button
               type="button"
               onClick={() => updateLanguage('English')}
@@ -943,7 +943,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               if (onNavigate) (onNavigate as any)('profile');
               else setShowPassportModal(true);
             }}
-            className="flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-full border border-slate-200 dark:border-[#24476F] bg-slate-100 dark:surface-control hover:bg-white hover:dark:surface-card hover:border-[#1769AA]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+            className="flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-full border border-slate-200 dark:border-[#24476F] bg-slate-100 dark:surface-raised hover:bg-white hover:dark:surface-card hover:border-[#1769AA]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
             aria-label={localize(profile.language, 'Open user profile', 'فتح الملف الشخصي')}
           >
             <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#0D4778] to-[#1769AA] flex items-center justify-center text-xs font-bold text-white shadow-xs">
@@ -974,7 +974,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                 activeTab === 'hub' && !selectedSectionLanding
                   ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                  : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control'
+                  : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised'
               }`}
             >
               <Home className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
@@ -992,7 +992,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                 activeTab === 'vision'
                   ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                  : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control'
+                  : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised'
               }`}
             >
               <Eye className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
@@ -1018,7 +1018,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                     isSecActive
                       ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                      : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control'
+                      : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -1053,7 +1053,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                   activeTab === 'admin'
                     ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                    : 'font-semibold text-[#1769AA] dark:text-[#4B9FE1] hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control border border-[#1769AA]/20 bg-[#1769AA]/10'
+                    : 'font-semibold text-[#1769AA] dark:text-[#4B9FE1] hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised border border-[#1769AA]/20 bg-[#1769AA]/10'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -1070,7 +1070,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
           </div>
 
           {/* Bottom Sidebar Accessibility Reassurance Badge */}
-          <div className="p-4 rounded-2xl bg-slate-100 dark:surface-control border border-slate-200 dark:border-[#24476F] space-y-2 mt-auto text-start shadow-sm">
+          <div className="p-4 rounded-2xl bg-slate-100 dark:surface-raised border border-slate-200 dark:border-[#24476F] space-y-2 mt-auto text-start shadow-sm">
             <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1]">
               <div className="w-8 h-8 rounded-xl bg-[#1769AA]/20 flex items-center justify-center text-[#1769AA] dark:text-[#4B9FE1] shrink-0">
                 <Accessibility className="w-4 h-4" />
@@ -1165,7 +1165,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                       className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                         activeTab === 'hub' && !selectedSectionLanding
                           ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                          : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control'
+                          : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised'
                       }`}
                     >
                       <Home className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
@@ -1184,7 +1184,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                       className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                         activeTab === 'vision'
                           ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                          : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control'
+                          : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised'
                       }`}
                     >
                       <Eye className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
@@ -1213,7 +1213,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                             isSecActive
                               ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                              : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control'
+                              : 'font-semibold text-slate-500 dark:text-sub hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -1249,7 +1249,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                           activeTab === 'admin'
                             ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                            : 'font-semibold text-[#1769AA] dark:text-[#4B9FE1] hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-control border border-[#1769AA]/20 bg-[#1769AA]/10'
+                            : 'font-semibold text-[#1769AA] dark:text-[#4B9FE1] hover:text-slate-900 hover:dark:text-main hover:bg-slate-100 hover:dark:surface-raised border border-[#1769AA]/20 bg-[#1769AA]/10'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -1267,7 +1267,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                 </div>
 
                 {/* Bottom Badge */}
-                <div className="p-4 rounded-2xl bg-slate-100 dark:surface-control border border-slate-200 dark:border-[#24476F] space-y-1.5 text-start">
+                <div className="p-4 rounded-2xl bg-slate-100 dark:surface-raised border border-slate-200 dark:border-[#24476F] space-y-1.5 text-start">
                   <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1]">
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     <h4 className="text-xs font-bold text-slate-900 dark:text-main">
