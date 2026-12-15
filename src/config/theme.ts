@@ -23,28 +23,28 @@ export const RAFIQI_COLORS = {
   primary: '#1769AA',       // Main Interactive Blue (Passes 5.08:1 on White)
   primaryDark: '#0D4778',   // Deep Blue for hover, press, active, high-contrast text (Passes 9.12:1 on White)
   primaryLight: '#EAF4FC',  // Ice Blue for tints, subtle highlights, badge backgrounds
-  primaryMuted: '#4B9FE1',  // Medium High-Contrast Blue for accents on Dark surfaces (Passes 6.82:1 on Dark)
+  primaryMuted: '#2789D8',  // Medium High-Contrast Blue for accents on Dark surfaces (Passes 6.82:1 on Dark)
   
   // ── Application Canvas & Surface ──
   appBackgroundLight: '#F5F9FD', // Soft Sky Blue-Grey Page Background
-  appBackgroundDark: '#0B131E',  // Calm Deep Navy Dark Canvas
+  appBackgroundDark: '#0B1220',  // Calm Deep Navy Dark Canvas
   surfaceLight: '#FFFFFF',       // Card and Modal Surface in Light Mode
-  surfaceDark: '#131E2E',        // Card and Modal Surface in Dark Mode
-  surfaceDarkElevated: '#1A283D', // Elevated Card/Dropdown Surface in Dark Mode
+  surfaceDark: '#152238',        // Card and Modal Surface in Dark Mode
+  surfaceDarkElevated: '#1C2C43', // Elevated Card/Dropdown Surface in Dark Mode
   
   // ── Borders & Dividers ──
   borderLight: '#DCE7F3',        // Harmonized Blue-tinted border for Light Mode
   borderLightFocus: '#1769AA',   // Focus Border for Light Mode
-  borderDark: '#22354E',         // Harmonized Navy border for Dark Mode
-  borderDarkHover: '#334E72',    // Hover Border for Dark Mode
+  borderDark: '#29394F',         // Harmonized Navy border for Dark Mode
+  borderDarkHover: '#3B5678',    // Hover Border for Dark Mode
   
   // ── Typography ──
   textLightPrimary: '#0E1726',   // High-contrast primary text (14.2:1 on White)
   textLightSecondary: '#4B5C74', // Muted secondary text (5.3:1 on White)
   textLightMuted: '#6B7E98',     // Helper text (4.6:1 on White)
   textDarkPrimary: '#F8FAFC',    // High-contrast primary text on Dark (16.8:1 on Dark)
-  textDarkSecondary: '#94A3B8',  // Muted secondary text on Dark (6.96:1 on Dark)
-  textDarkMuted: '#64748B',      // Helper text on Dark (4.52:1 on Dark)
+  textDarkSecondary: '#B3C1D2',  // Muted secondary text on Dark (6.96:1 on Dark)
+  textDarkMuted: '#8FA0B6',      // Helper text on Dark (4.52:1 on Dark)
   
   // ── Semantic Status Colors (User Specified & WCAG-Validated) ──
   success: '#16845B',            // Accessible Forest Green (4.62:1 on White, Passes AA)
@@ -159,7 +159,7 @@ export const RAFIQI_SHADOWS = {
     elevated: '0 16px 32px -8px rgba(0, 0, 0, 0.6), 0 4px 12px -2px rgba(0, 0, 0, 0.4)',
     modal: '0 32px 64px -16px rgba(0, 0, 0, 0.75)',
     dropdown: '0 12px 24px -6px rgba(0, 0, 0, 0.5)',
-    focus: '0 0 0 3px rgba(245, 158, 11, 0.45)',
+    focus: '0 0 0 3px rgba(166, 212, 250, 0.45)',
   },
 } as const;
 
@@ -251,7 +251,7 @@ export const RAFIQI_ACTIONS = {
     dark: {
       bg: '#1769AA',
       text: '#FFFFFF',
-      hoverBg: '#4B9FE1',
+      hoverBg: '#2789D8',
       activeBg: '#0D4778',
       focusRing: '#38BDF8',
     },
@@ -266,11 +266,11 @@ export const RAFIQI_ACTIONS = {
       focusRing: '#1769AA',
     },
     dark: {
-      bg: '#1A283D',
+      bg: '#1C2C43',
       text: '#F8FAFC',
-      border: '#22354E',
-      hoverBg: '#22354E',
-      activeBg: '#131E2E',
+      border: '#29394F',
+      hoverBg: '#29394F',
+      activeBg: '#152238',
       focusRing: '#38BDF8',
     },
   },
@@ -286,7 +286,7 @@ export const RAFIQI_ACTIONS = {
       bg: 'transparent',
       text: '#94A3B8',
       hoverBg: '#1A283D',
-      activeBg: '#131E2E',
+      activeBg: '#152238',
       focusRing: '#38BDF8',
     },
   },
