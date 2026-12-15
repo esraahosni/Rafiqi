@@ -376,7 +376,7 @@ export default function SectionLandingView({
 
   return (
     <div
-      className={`rf-field-page min-h-full flex flex-col p-3 sm:p-4 lg:p-5 space-y-3 sm:space-y-4 select-none transition-colors duration-200 text-main`}
+      className={`rf-field-page flex flex-col p-3 sm:p-4 lg:p-5 space-y-3 sm:space-y-4 select-none transition-colors duration-200 text-main`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* ── BREADCRUMB NAVIGATION & ACTIONS ── */}

@@ -459,7 +459,7 @@ export default function AccessibleMobilityWorkspaceView({
 
   return (
     <div
-      className={`rf-field-page w-full min-w-0 max-w-full overflow-x-hidden min-h-screen flex flex-col ${
+      className={`rf-field-page w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
         isDarkMode ? 'text-main' : 'tool-light text-main'
       } font-sans selection:bg-[#1769AA]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
