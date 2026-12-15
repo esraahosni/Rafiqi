@@ -103,9 +103,12 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                 /* No box for the active state in either theme: the glyph carries
                    it - accent and full weight when selected, dimmer when not, no
                    fill and no outline around any segment. */
+                /* The active mode is the strongest glyph; the other two stay
+                   readable but clearly dimmer (faint token, 4.76:1 in light and
+                   6.9:1 in dark, so they never drop under the 3:1 icon floor). */
                 isSelected
                   ? 'text-main dark:text-[#64B5EF] font-bold'
-                  : 'text-sub dark:text-white/60 hover:text-main font-normal'
+                  : 'text-faint dark:text-white/60 hover:text-main font-normal'
               )}
             >
               {opt.icon}

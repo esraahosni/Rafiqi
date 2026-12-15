@@ -243,7 +243,12 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   };
 
   const breadcrumbs = getBreadcrumbTitle();
-  const userInitial = (profile.name || profile.email || 'U').trim().charAt(0).toUpperCase();
+  // The avatar shows the first letter of a Latin name. Arabic letters are never
+  // standalone shapes, so a single one (the hamza of إسراء, or a bare alef) read
+  // as punctuation in the small circle; those names get the user glyph instead.
+  const initialSource = (profile.name || profile.email || 'U').trim();
+  const rawInitial = initialSource.charAt(0).toUpperCase();
+  const userInitial = /^[A-Z0-9]$/.test(rawInitial) ? rawInitial : null;
 
   // Removed (Esraa, Dec 2026): the header bell and its panel. It carried two notices
   // derived from this same profile (passport active, onboarding unfinished) that the
@@ -576,8 +581,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             <div className="w-7 h-7 rounded-xl bg-transparent text-[#0B1220] dark:text-white text-xs font-bold flex items-center justify-center shrink-0">
               {profile.photoURL ? (
                 <img src={profile.photoURL} alt="" className="w-full h-full object-cover rounded-xl" />
-              ) : (
+              ) : userInitial ? (
                 userInitial
+              ) : (
+                <User className="w-4 h-4" aria-hidden="true" />
               )}
             </div>
             <span className="text-xs font-bold hidden sm:inline max-w-[100px] truncate text-slate-800 dark:text-slate-200">
