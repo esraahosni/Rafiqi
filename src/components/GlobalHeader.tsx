@@ -327,14 +327,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           <button
             type="button"
             onClick={() => onNavigate?.('disability', 'hub')}
-            className={`flex items-center gap-1 px-1.5 py-1 rounded-xl text-slate-500 dark:text-slate-400 hover:text-[#1769AA] dark:hover:text-[#4B9FE1] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
+            className={`flex items-center gap-1 px-1.5 py-1 rounded-xl text-sub hover:text-[#1769AA] dark:hover:text-[#4B9FE1] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
             title={t('Return to Home Dashboard', 'الرجوع للرئيسية')}
           >
             <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="hidden md:inline">{t('Home', 'الرئيسية')}</span>
           </button>
 
-          <ChevronRight className={`w-3.5 h-3.5 text-slate-400 shrink-0 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />
+          <ChevronRight className={`w-3.5 h-3.5 text-faint shrink-0 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />
 
           <span className="text-slate-900 dark:text-white font-extrabold truncate min-w-0 max-w-[38vw] sm:max-w-none" title={breadcrumbs.sectionTitle}>
             {breadcrumbs.sectionTitle}
@@ -342,7 +342,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
 
           {breadcrumbs.subTab && (
             <>
-              <ChevronRight className={`w-3.5 h-3.5 text-slate-400 shrink-0 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />
+              <ChevronRight className={`w-3.5 h-3.5 text-faint shrink-0 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />
               <span className="text-[#1769AA] dark:text-[#4B9FE1] font-bold truncate min-w-0 max-w-[26vw]" title={breadcrumbs.subTab}>
                 {breadcrumbs.subTab}
               </span>
@@ -413,7 +413,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
         data-testid="header-search-box"
       >
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="absolute top-0 h-11 md:h-full start-0 ps-3 flex items-center pointer-events-none text-slate-400">
+          <div className="absolute top-0 h-11 md:h-full start-0 ps-3 flex items-center pointer-events-none text-faint">
             <Search className="w-4 h-4" aria-hidden="true" />
           </div>
           <input
@@ -438,7 +438,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             aria-label={t('Global search', 'البحث العام في رفيقي')}
           />
           <div className="absolute top-0 h-11 md:h-full end-0 pe-2.5 flex items-center pointer-events-none">
-            <kbd className="hidden lg:inline px-1.5 py-0.5 text-xs font-mono text-slate-400 bg-slate-200 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">
+            <kbd className="hidden lg:inline px-1.5 py-0.5 text-xs font-mono text-faint bg-slate-200 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">
               ⌘K
             </kbd>
           </div>
@@ -454,7 +454,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               }`}
             >
               {searchResults.length === 0 ? (
-                <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-4 px-3">
+                <p className="text-xs text-sub text-center py-4 px-3">
                   {t('No tools match your search.', 'مفيش أدوات مطابقة لبحثك.')}
                 </p>
               ) : (
@@ -470,7 +470,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                     }`}
                   >
                     <span className="text-xs font-bold leading-tight">{r.title}</span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{r.section}</span>
+                    <span className="text-xs text-sub">{r.section}</span>
                   </button>
                 ))
               )}
@@ -520,7 +520,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               isAr
                 ? 'bg-[#1769AA] text-white shadow-xs'
-                : 'text-white/80 hover:text-white'
+                : 'text-[#4A5A70] hover:text-[#0B1220]'
             }`}
           >
             عربي
@@ -533,7 +533,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               !isAr && !isFr
                 ? 'bg-[#1769AA] text-white shadow-xs'
-                : 'text-white/80 hover:text-white'
+                : 'text-[#4A5A70] hover:text-[#0B1220]'
             }`}
           >
             EN
@@ -546,7 +546,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               isFr
                 ? 'bg-[#1769AA] text-white shadow-xs'
-                : 'text-white/80 hover:text-white'
+                : 'text-[#4A5A70] hover:text-[#0B1220]'
             }`}
           >
             FR
@@ -583,7 +583,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             <span className="text-xs font-bold hidden sm:inline max-w-[100px] truncate text-slate-800 dark:text-slate-200">
               {profile.name || profile.email?.split('@')[0] || 'User'}
             </span>
-            <ChevronDown className={`max-sm:hidden w-3.5 h-3.5 text-slate-400 transition-transform ${isProfileMenuOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`max-sm:hidden w-3.5 h-3.5 text-faint transition-transform ${isProfileMenuOpen ? 'rotate-180' : ''}`} />
           </button>
 
           {isProfileMenuOpen && (
@@ -599,7 +599,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                   deleted, not reworded, and it was the same label in another place. */}
               <div className="p-2.5 pb-2 border-b border-slate-200 dark:border-[#24476F] mb-1">
                 {profile.name && <p className="text-xs font-black truncate">{profile.name}</p>}
-                {profile.email && <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{profile.email}</p>}
+                {profile.email && <p className="text-xs text-sub truncate">{profile.email}</p>}
               </div>
 
               {/* Language (phone: the header switcher is hidden) */}

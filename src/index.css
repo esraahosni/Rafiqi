@@ -603,6 +603,14 @@ html.high-contrast button:focus-visible {
   --color-surface-soft: #E8F2FB;
 }
 
+@layer utilities {
+  /* Theme-aware text. One class, both themes; the value comes from the token
+     ramp above, so a component never has to know which theme is active. */
+  .text-main { color: var(--color-text-main, #0B1220); }
+  .text-sub { color: var(--color-text-muted, #4A5A70); }
+  .text-faint { color: var(--color-text-faint, #64748B); }
+}
+
 :root:not(.dark) body,
 :root:not(.dark) #root {
   background-color: var(--color-bg-main) !important;
@@ -667,18 +675,6 @@ html.high-contrast button:focus-visible {
   color: #0F172A !important;
 }
 
-/* Light mode is implemented as a surface adapter keyed off `html.dark`, while
-   components choose their text colour from their own isDarkMode prop. Any place
-   those two disagree leaves dark-mode text on a light surface. Text must follow
-   the same source of truth as the surface: neutralise white text unless the
-   element carries a filled background of its own (brand buttons stay white). */
-:root:not(.dark) [class*="text-white"]:not([class*="bg-"]),
-:root:not(.dark) [class*="text-white"]:not([class*="bg-"]) * {
-  color: #0B1220 !important;
-}
-:root:not(.dark) [class*="hover:text-white"]:not([class*="bg-"]):hover {
-  color: #0B1220 !important;
-}
 /* Secondary and faint text follow the palette rather than a stale literal. */
 :root:not(.dark) .text-slate-300,
 :root:not(.dark) .text-slate-400,
@@ -1745,6 +1741,11 @@ textarea:not(.vision-ref *):focus {
    the Telegram palette in one place, the same way the light adapter above does.
    ═══════════════════════════════════════════════════════════════════════════ */
 .dark {
+  /* Semantic text ramp for dark, mirroring the light tokens. Components read
+     these instead of hard-coded white so one class works in both themes. */
+  --color-text-main: #F4F7FC;
+  --color-text-muted: #B3C1D2;
+  --color-text-faint: #8FA0B6;
   --rf-tg-page: #17212B;
   --rf-tg-raised: #26323F;
   --rf-tg-inset: #0E1621;

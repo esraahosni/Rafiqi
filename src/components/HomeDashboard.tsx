@@ -237,10 +237,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   // white so every character sits on a solid surface; only the wash behind the
   // page and the accent gradient carry colour.
   const cardSurface = 'rf-card-glass';
-  const titleColor = isDarkMode ? 'text-white' : 'text-[#0B1220]';
+  // Read the semantic token, not the theme flag: the colour follows the surface
+  // the element actually sits on, so it cannot go white on a light page.
+  const titleColor = 'text-main';
   // Light secondary darkened from #5A6B82 so it still clears 4.5:1 on the
   // strongest part of the page field (the violet bloom sits behind the greeting).
-  const bodyColor = isDarkMode ? 'text-[#94A3B8]' : 'text-[#4A5A70]';
+  const bodyColor = 'text-sub';
   const rowDivider = isDarkMode ? 'border-[#24476F]' : 'border-[#EDF2F8]';
   const accentText = isDarkMode ? 'text-[#7DD3FC]' : 'text-[#0284C7]';
   // Glyph ramp: white on #3B82F6..#8B5CF6 stays above the 3:1 icon floor.
@@ -299,7 +301,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               aria-label={t('Search every tool in Rafiqi', 'البحث في كل أدوات رفيقي')}
               aria-describedby="home-search-status"
               className={`flex-1 min-w-0 min-h-[56px] bg-transparent text-sm sm:text-base font-medium outline-none ${
-                isDarkMode ? 'text-white placeholder-slate-400' : 'text-[#0E1726] placeholder-[#5A6B82]'
+                'text-main placeholder-[#64748B] dark:placeholder-[#8FA0B6]'
               }`}
             />
             {searchQuery && (
