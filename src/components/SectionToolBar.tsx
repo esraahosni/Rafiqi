@@ -63,12 +63,12 @@ export default function SectionToolBar({ sectionId, isAr, isDarkMode, isActive, 
               aria-selected={active}
               aria-label={isAr ? f.titleAr : L(f.titleEn)}
               onClick={() => onSelect(f)}
-              className={`min-w-0 max-w-full min-h-[48px] px-3.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-colors ${
+              className={`min-w-0 max-w-full min-h-[48px] px-3.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-colors ${
                 active
-                  ? 'bg-[#1769AA] border-[#1769AA] text-white'
+                  ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
                   : isDarkMode
-                    ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-slate-200 hover:border-[#1769AA]'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-[#1769AA]'
+                    ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-slate-200 hover:border-[var(--color-primary)]'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-[var(--color-primary)]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />

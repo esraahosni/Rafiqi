@@ -85,7 +85,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             isInvalid
               ? 'border-rafiqi-error-text-light dark:border-rafiqi-error-text-dark focus:ring-rafiqi-error-text-light dark:focus:ring-rafiqi-error-text-dark'
               : 'border-rafiqi-border-light dark:border-rafiqi-border-dark hover:border-rafiqi-primary/50 dark:hover:border-rafiqi-primary/50 focus:border-rafiqi-primary dark:focus:border-rafiqi-primary',
-            'outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-rafiqi-focus focus:ring-offset-2 focus:ring-offset-rafiqi-surface-light dark:focus:ring-offset-rafiqi-bg-dark',
+            'outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-rafiqi-focus focus:ring-offset-2 focus:ring-offset-rafiqi-surface-light dark:focus:ring-offset-rafiqi-bg-dark',
             'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-900',
             className
           )}

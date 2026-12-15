@@ -96,7 +96,7 @@ export default function ChatWorkspacePanel({
       name: newSubjectName.trim(),
       icon: 'sparkles',
       progress: 0,
-      color: 'from-[#1769AA] to-[#4B9FE1]',
+      color: 'from-[var(--color-primary)] to-[var(--color-primary-soft)]',
     };
     const updated = [...subjects, newSub];
     setSubjects(updated);
@@ -203,7 +203,7 @@ export default function ChatWorkspacePanel({
               value={newSubjectName}
               onChange={(e) => setNewSubjectName(e.target.value)}
               placeholder={localize(profile.language, 'Subject name (e.g. Algorithms)', 'اسم المادة (مثل الخوارزميات)')}
-              className="min-h-[48px] w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#0A96A5]"
+              className="min-h-[48px] w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[#0A96A5]"
               autoFocus
             />
             <div className="flex items-center justify-end gap-2">
@@ -217,7 +217,7 @@ export default function ChatWorkspacePanel({
               <button
                 type="submit"
                 disabled={!newSubjectName.trim()}
-                className="px-3 py-1 bg-[#1769AA] text-white font-bold rounded-xl text-xs disabled:opacity-40 transition-all shadow-md shadow-[var(--color-midnight-border)]/20"
+                className="px-3 py-1 bg-[var(--color-primary)] text-white font-bold rounded-xl text-xs disabled:opacity-40 transition-all shadow-md shadow-[var(--color-midnight-border)]/20"
               >
                 {localize(profile.language, 'Add', 'إضافة')}
               </button>
@@ -279,7 +279,7 @@ export default function ChatWorkspacePanel({
                 {/* Progress Bar */}
                 <div className="w-full bg-[var(--color-midnight-bg)] rounded-full h-1.5 overflow-hidden border border-[var(--color-midnight-border)]/50">
                   <div 
-                    className="h-full bg-gradient-to-r from-[var(--color-midnight-border)] via-[#1769AA] to-[#0A96A5] rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-[var(--color-midnight-border)] via-[var(--color-primary)] to-[#0A96A5] rounded-full transition-all duration-500"
                     style={{ width: `${Math.max(progress, 2)}%` }}
                   />
                 </div>
@@ -297,7 +297,7 @@ export default function ChatWorkspacePanel({
               <Clock className="w-3.5 h-3.5 text-[#0A96A5]" />
               {localize(profile.language, 'Current Study Session', 'جلسة المذاكرة الحالية')}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-black bg-[var(--color-midnight-border)]/50 text-[#0A96A5] border border-[#1769AA]/60">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-black bg-[var(--color-midnight-border)]/50 text-[#0A96A5] border border-[var(--color-primary)]/60">
               {studyMinutes}m
             </span>
           </div>

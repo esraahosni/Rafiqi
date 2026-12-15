@@ -132,7 +132,7 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
       className="fixed bottom-24 start-4 end-4 sm:start-auto sm:end-6 max-w-md z-50 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 shadow-2xl rounded-3xl p-5 backdrop-blur-xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
     >
       <div className="flex items-start gap-3.5">
-        <div className="p-3 bg-[#1769AA]/15 text-sky-400 rounded-2xl shrink-0 mt-0.5 border border-sky-400/20">
+        <div className="p-3 bg-[var(--color-primary)]/15 text-sky-400 rounded-2xl shrink-0 mt-0.5 border border-sky-400/20">
           <Smartphone className="w-6 h-6" />
         </div>
 
@@ -162,13 +162,13 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
           {isIosDevice ? (
             <div className="mt-3.5 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs text-slate-200">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1769AA]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">1</span>
+                <span className="w-5 h-5 rounded-full bg-[var(--color-primary)]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">1</span>
                 <span className="flex items-center gap-1">
                   {L('Tap Safari Share button', 'اضغط زر المشاركة في سفاري')} <Share2 className="w-3.5 h-3.5 text-sky-400 inline" />
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1769AA]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">2</span>
+                <span className="w-5 h-5 rounded-full bg-[var(--color-primary)]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">2</span>
                 <span className="flex items-center gap-1">
                   {L('Select "Add to Home Screen"', 'اختر "إضافة إلى الشاشة الرئيسية"')} <PlusSquare className="w-3.5 h-3.5 text-sky-400 inline" />
                 </span>
@@ -186,7 +186,7 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
               <button
                 onClick={handleInstall}
                 disabled={isInstalling}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#1769AA] text-white text-xs font-black shadow-lg shadow-[#1769AA]/30 hover:opacity-95 active:scale-95 transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary)] text-white text-xs font-black shadow-lg shadow-[var(--color-primary)]/30 hover:opacity-95 active:scale-95 transition-all"
               >
                 <Download className="w-4 h-4" />
                 <span>{L('Install Rafiqi App', 'تثبيت تطبيق رفيقي')}</span>

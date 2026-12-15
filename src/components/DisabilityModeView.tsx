@@ -814,7 +814,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
 
 
   return (
-    <div dir={isAr ? 'rtl' : 'ltr'} className={`flex flex-col h-full w-full min-h-screen font-sans antialiased overflow-hidden selection:bg-[#1769AA]/40 selection:text-white transition-colors ${isDarkMode ? 'bg-[#F5F9FD] dark:bg-[var(--color-midnight-bg)] text-slate-900 dark:text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-slate-900'}`}>
+    <div dir={isAr ? 'rtl' : 'ltr'} className={`flex flex-col h-full w-full min-h-screen font-sans antialiased overflow-hidden selection:bg-[var(--color-primary)]/40 selection:text-white transition-colors ${isDarkMode ? 'bg-[#F5F9FD] dark:bg-[var(--color-midnight-bg)] text-slate-900 dark:text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-slate-900'}`}>
       
       {/* ── TOP HEADER (Suppressed when running inside App.tsx shell with onMenuClick) ── */}
       {!onMenuClick && (
@@ -832,7 +832,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               }
             }}
             aria-label={localize(profile.language, 'Open navigation menu', 'فتح القائمة الرئيسية')}
-            className="lg:hidden p-2 rounded-xl text-slate-500 dark:text-[#94A3B8] hover:text-white bg-slate-100 dark:bg-[var(--color-midnight-elevated)] border border-slate-200 dark:border-[var(--color-midnight-border)] hover:border-[#1769AA]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+            className="lg:hidden p-2 rounded-xl text-slate-500 dark:text-[#94A3B8] hover:text-white bg-slate-100 dark:bg-[var(--color-midnight-elevated)] border border-slate-200 dark:border-[var(--color-midnight-border)] hover:border-[var(--color-primary)]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -844,14 +844,14 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
             }}
             className="flex items-center gap-2.5 cursor-pointer group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0D4778] to-[#1769AA] flex items-center justify-center text-white shadow-md shadow-[#1769AA]/25 group-hover:scale-105 transition-transform duration-200">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[var(--color-primary-press)] to-[var(--color-primary)] flex items-center justify-center text-white shadow-md shadow-[var(--color-primary)]/25 group-hover:scale-105 transition-transform duration-200">
               <Brain className="w-5 h-5 text-white" />
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-black tracking-tight text-slate-900 dark:text-[#F8FAFC] leading-none group-hover:text-[#1769AA] group-hover:dark:text-[#4B9FE1] transition-colors">
+              <span className="text-lg font-black tracking-tight text-slate-900 dark:text-[#F8FAFC] leading-none group-hover:text-[var(--color-primary)] group-hover:dark:text-[var(--color-primary-soft)] transition-colors">
                 Rafiqi
               </span>
-              <span className="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[#1769AA]/30 text-[#1769AA] dark:text-[#4B9FE1] border border-[#1769AA]/50 uppercase tracking-wider">
+              <span className="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[var(--color-primary)]/30 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] border border-[var(--color-primary)]/50 uppercase tracking-wider">
                 A11y
               </span>
             </div>
@@ -882,9 +882,9 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                     handleSelectTab(suite.id);
                   }
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                   isSelected
-                    ? 'bg-[#1769AA] text-white shadow-md font-black'
+                    ? 'bg-[var(--color-primary)] text-white shadow-md font-black'
                     : 'text-slate-500 dark:text-[#94A3B8] hover:text-white hover:bg-white hover:dark:bg-[var(--color-midnight-surface)]'
                 }`}
               >
@@ -902,7 +902,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 min-h-[36px] min-w-[38px] rounded-xl border border-slate-200 dark:border-[var(--color-midnight-border)] bg-slate-100 dark:bg-[var(--color-midnight-elevated)] text-slate-500 dark:text-[#94A3B8] hover:text-sky-400 hover:border-[#1769AA]/50 transition-all flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="p-2 min-h-[36px] min-w-[38px] rounded-xl border border-slate-200 dark:border-[var(--color-midnight-border)] bg-slate-100 dark:bg-[var(--color-midnight-elevated)] text-slate-500 dark:text-[#94A3B8] hover:text-sky-400 hover:border-[var(--color-primary)]/50 transition-all flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               title={isDarkMode ? 'التبديل للوضع النهاري' : 'التبديل للوضع الليلي'}
               aria-label="Toggle light or dark theme"
             >
@@ -916,7 +916,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               type="button"
               onClick={() => updateLanguage('English')}
               className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                !isAr ? 'bg-[#1769AA] text-white font-black shadow-xs' : 'text-slate-500 dark:text-[#94A3B8] hover:text-white'
+                !isAr ? 'bg-[var(--color-primary)] text-white font-black shadow-xs' : 'text-slate-500 dark:text-[#94A3B8] hover:text-white'
               }`}
             >
               EN
@@ -925,7 +925,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               type="button"
               onClick={() => updateLanguage('Arabic')}
               className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                isAr ? 'bg-[#1769AA] text-white font-black shadow-xs' : 'text-slate-500 dark:text-[#94A3B8] hover:text-white'
+                isAr ? 'bg-[var(--color-primary)] text-white font-black shadow-xs' : 'text-slate-500 dark:text-[#94A3B8] hover:text-white'
               }`}
             >
               AR
@@ -939,10 +939,10 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               if (onNavigate) (onNavigate as any)('profile');
               else setShowPassportModal(true);
             }}
-            className="flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-full border border-slate-200 dark:border-[var(--color-midnight-border)] bg-slate-100 dark:bg-[var(--color-midnight-elevated)] hover:bg-white hover:dark:bg-[var(--color-midnight-surface)] hover:border-[#1769AA]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+            className="flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-full border border-slate-200 dark:border-[var(--color-midnight-border)] bg-slate-100 dark:bg-[var(--color-midnight-elevated)] hover:bg-white hover:dark:bg-[var(--color-midnight-surface)] hover:border-[var(--color-primary)]/50 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
             aria-label={localize(profile.language, 'Open user profile', 'فتح الملف الشخصي')}
           >
-            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#0D4778] to-[#1769AA] flex items-center justify-center text-xs font-bold text-white shadow-xs">
+            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[var(--color-primary-press)] to-[var(--color-primary)] flex items-center justify-center text-xs font-bold text-white shadow-xs">
               {profile.name ? profile.name.charAt(0).toUpperCase() : <User className="w-3.5 h-3.5" />}
             </div>
             <span className="text-xs font-medium text-slate-900 dark:text-[#F8FAFC] max-w-[120px] truncate hidden md:inline">
@@ -969,11 +969,11 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               aria-current={activeTab === 'hub' && !selectedSectionLanding ? 'page' : undefined}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                 activeTab === 'hub' && !selectedSectionLanding
-                  ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
+                  ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
                   : 'font-semibold text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)]'
               }`}
             >
-              <Home className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+              <Home className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
               <span>{localize(profile.language, 'Home', 'الرئيسية')}</span>
             </button>
 
@@ -987,17 +987,17 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               aria-current={activeTab === 'vision' ? 'page' : undefined}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                 activeTab === 'vision'
-                  ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
+                  ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
                   : 'font-semibold text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)]'
               }`}
             >
-              <Eye className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+              <Eye className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
               <span>{localize(profile.language, 'Visual Assistant', 'المساعد البصري')}</span>
             </button>
 
             {/* The Six Official Product Sections */}
             <div className="pt-3 pb-1 px-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#1769AA] dark:text-[#4B9FE1]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
                 {isAr ? 'الأقسام الرسمية (٦)' : L('Official Sections (6)')}
               </p>
             </div>
@@ -1013,12 +1013,12 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                   aria-current={isSecActive ? 'page' : undefined}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                     isSecActive
-                      ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
+                      ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
                       : 'font-semibold text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <SecIcon className="w-4 h-4 shrink-0 text-[#1769AA] dark:text-[#4B9FE1]" />
+                    <SecIcon className="w-4 h-4 shrink-0 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
                     <span className="truncate">
                       {isAr ? `${sec.numericOrder}. ${sec.titleAr}` : `${sec.numericOrder}. ${sec.titleEn}`}
                     </span>
@@ -1048,8 +1048,8 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                 aria-current={activeTab === 'admin' ? 'page' : undefined}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                   activeTab === 'admin'
-                    ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                    : 'font-semibold text-[#1769AA] dark:text-[#4B9FE1] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)] border border-[#1769AA]/20 bg-[#1769AA]/10'
+                    ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
+                    : 'font-semibold text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)] border border-[var(--color-primary)]/20 bg-[var(--color-primary)]/10'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -1057,7 +1057,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                   <span>{localize(profile.language, 'Users & Database', 'إدارة المستخدمين وقاعدة البيانات')}</span>
                 </div>
                 <span className={`text-xs px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider ${
-                  activeTab === 'admin' ? 'bg-[#F5F9FD] dark:bg-[var(--color-midnight-bg)] text-[#1769AA] dark:text-[#4B9FE1]' : 'bg-[#1769AA]/20 text-[#1769AA] dark:text-[#4B9FE1]'
+                  activeTab === 'admin' ? 'bg-[#F5F9FD] dark:bg-[var(--color-midnight-bg)] text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]' : 'bg-[var(--color-primary)]/20 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                 }`}>
                   {localize(profile.language, 'Admin', 'مشرف')}
                 </span>
@@ -1067,8 +1067,8 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
 
           {/* Bottom Sidebar Accessibility Reassurance Badge */}
           <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[var(--color-midnight-elevated)] border border-slate-200 dark:border-[var(--color-midnight-border)] space-y-2 mt-auto text-start shadow-sm">
-            <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1]">
-              <div className="w-8 h-8 rounded-xl bg-[#1769AA]/20 flex items-center justify-center text-[#1769AA] dark:text-[#4B9FE1] shrink-0">
+            <div className="flex items-center gap-2 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
+              <div className="w-8 h-8 rounded-xl bg-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] shrink-0">
                 <Accessibility className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
@@ -1087,7 +1087,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
           {/* Desktop Sidebar Bottom Footer: User Info & Log Out */}
           <div className="pt-3 mt-3 border-t border-slate-200 dark:border-[var(--color-midnight-border)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#0D4778] to-[#1769AA] flex items-center justify-center text-xs font-bold text-white shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[var(--color-primary-press)] to-[var(--color-primary)] flex items-center justify-center text-xs font-bold text-white shrink-0">
                 {profile.name ? profile.name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
               </div>
               <div className="min-w-0 flex-1">
@@ -1134,7 +1134,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                   {/* Drawer Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[var(--color-midnight-border)]">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#1769AA] flex items-center justify-center text-white">
+                      <div className="w-8 h-8 rounded-xl bg-[var(--color-primary)] flex items-center justify-center text-white">
                         <Brain className="w-4 h-4" />
                       </div>
                       <span className="font-bold text-slate-900 dark:text-[#F8FAFC] text-base">Rafiqi</span>
@@ -1160,11 +1160,11 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                       aria-current={activeTab === 'hub' && !selectedSectionLanding ? 'page' : undefined}
                       className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                         activeTab === 'hub' && !selectedSectionLanding
-                          ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
+                          ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
                           : 'font-semibold text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)]'
                       }`}
                     >
-                      <Home className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+                      <Home className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
                       <span>{localize(profile.language, 'Home', 'الرئيسية')}</span>
                     </button>
 
@@ -1179,17 +1179,17 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                       aria-current={activeTab === 'vision' ? 'page' : undefined}
                       className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                         activeTab === 'vision'
-                          ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
+                          ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
                           : 'font-semibold text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)]'
                       }`}
                     >
-                      <Eye className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+                      <Eye className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
                       <span>{localize(profile.language, 'Visual Assistant', 'المساعد البصري')}</span>
                     </button>
 
                     {/* The Six Official Product Sections */}
                     <div className="pt-3 pb-1 px-3">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#1769AA] dark:text-[#4B9FE1]">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
                         {isAr ? 'الأقسام الرسمية (٦)' : L('Official Sections (6)')}
                       </p>
                     </div>
@@ -1208,12 +1208,12 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                           aria-current={isSecActive ? 'page' : undefined}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                             isSecActive
-                              ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
+                              ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
                               : 'font-semibold text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)]'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <SecIcon className="w-4 h-4 shrink-0 text-[#1769AA] dark:text-[#4B9FE1]" />
+                            <SecIcon className="w-4 h-4 shrink-0 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
                             <span className="truncate">
                               {isAr ? `${sec.numericOrder}. ${sec.titleAr}` : `${sec.numericOrder}. ${sec.titleEn}`}
                             </span>
@@ -1244,8 +1244,8 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                         aria-current={activeTab === 'admin' ? 'page' : undefined}
                         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer text-start ${
                           activeTab === 'admin'
-                            ? 'font-bold bg-[#1769AA] text-white shadow-md shadow-[#1769AA]/30 border border-[#1769AA]/40'
-                            : 'font-semibold text-[#1769AA] dark:text-[#4B9FE1] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)] border border-[#1769AA]/20 bg-[#1769AA]/10'
+                            ? 'font-bold bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/30 border border-[var(--color-primary)]/40'
+                            : 'font-semibold text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] hover:text-slate-900 hover:dark:text-[#F8FAFC] hover:bg-slate-100 hover:dark:bg-[var(--color-midnight-elevated)] border border-[var(--color-primary)]/20 bg-[var(--color-primary)]/10'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -1253,7 +1253,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                           <span>{localize(profile.language, 'Users & Database', 'إدارة المستخدمين وقاعدة البيانات')}</span>
                         </div>
                         <span className={`text-xs px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider ${
-                          activeTab === 'admin' ? 'bg-[#F5F9FD] dark:bg-[var(--color-midnight-bg)] text-[#1769AA] dark:text-[#4B9FE1]' : 'bg-[#1769AA]/20 text-[#1769AA] dark:text-[#4B9FE1]'
+                          activeTab === 'admin' ? 'bg-[#F5F9FD] dark:bg-[var(--color-midnight-bg)] text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]' : 'bg-[var(--color-primary)]/20 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                         }`}>
                           {localize(profile.language, 'Admin', 'مشرف')}
                         </span>
@@ -1264,7 +1264,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
 
                 {/* Bottom Badge */}
                 <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[var(--color-midnight-elevated)] border border-slate-200 dark:border-[var(--color-midnight-border)] space-y-1.5 text-start">
-                  <div className="flex items-center gap-2 text-[#1769AA] dark:text-[#4B9FE1]">
+                  <div className="flex items-center gap-2 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     <h4 className="text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
                       {localize(profile.language, 'Accessibility First', 'الإتاحة أولاً')}
@@ -1282,7 +1282,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                 {/* Mobile Drawer Bottom User & Log Out */}
                 <div className="pt-4 border-t border-slate-200 dark:border-[var(--color-midnight-border)] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0D4778] to-[#1769AA] flex items-center justify-center text-xs font-bold text-white shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[var(--color-primary-press)] to-[var(--color-primary)] flex items-center justify-center text-xs font-bold text-white shrink-0">
                       {profile.name ? profile.name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -1382,7 +1382,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               >
                 <React.Suspense fallback={
                   <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                    <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                   </div>
                 }>
                   <VisionCompanionView
@@ -1406,7 +1406,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               >
                 <React.Suspense fallback={
                   <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                    <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                   </div>
                 }>
                   <CaregiverHub
@@ -1429,7 +1429,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               >
                 <React.Suspense fallback={
                   <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                    <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                   </div>
                 }>
                   <OrgDashboard profile={profile} onNavigateBack={handleNavigateBack} />
@@ -1448,7 +1448,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
                 <div className="flex-1 min-h-0 bg-[var(--color-midnight-bg)] rounded-2xl shadow-xl border border-[rgba(72,139,190,0.22)] overflow-hidden relative flex flex-col">
                   <React.Suspense fallback={
                     <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                      <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                      <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                     </div>
                   }>
                     <ChatInterface
@@ -1480,7 +1480,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               >
                 <React.Suspense fallback={
                   <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                    <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                   </div>
                 }>
                   <ProfilePage
@@ -1507,7 +1507,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               >
                 <React.Suspense fallback={
                   <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                    <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                   </div>
                 }>
                   <StudentSettingsView
@@ -1534,7 +1534,7 @@ const DisabilityModeView = React.forwardRef<ChatInterfaceRef, DisabilityModeView
               >
                 <React.Suspense fallback={
                   <div className="flex-1 flex items-center justify-center p-8 text-slate-500 dark:text-[#94A3B8]">
-                    <div className="w-8 h-8 border-2 border-[#1769AA] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
                   </div>
                 }>
                   <AdminDashboard

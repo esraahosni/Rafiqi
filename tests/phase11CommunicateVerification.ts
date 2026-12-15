@@ -336,8 +336,8 @@ export async function runPhase11CommunicateTests() {
 
   const viewContent = readFileSync(resolve('src/components/AccessibleCommunicateWorkspaceView.tsx'), 'utf8');
   assert(!viewContent.includes('#00AEB8'), 'src/components/AccessibleCommunicateWorkspaceView.tsx contains ZERO legacy cyan #00AEB8');
-  assert(viewContent.includes('#1769AA'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #1769AA primary brand');
-  assert(viewContent.includes('#0D4778'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #0D4778 navy dark');
+  assert(viewContent.includes('--color-primary'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #1769AA primary brand');
+  assert(viewContent.includes('--color-primary-press'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #0D4778 navy dark');
   // Premium Midnight: the surface is a token now, not a literal navy.
   assert(viewContent.includes('--color-midnight-surface'), 'AccessibleCommunicateWorkspaceView uses the dark surface token');
   assert(viewContent.includes('--color-midnight-bg'), 'AccessibleCommunicateWorkspaceView uses the dark background token');

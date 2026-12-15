@@ -165,7 +165,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       className="flex flex-col gap-6 w-full max-w-lg"
     >
       <div className="space-y-2 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1] flex items-center justify-center mx-auto mb-2">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] flex items-center justify-center mx-auto mb-2">
           <Globe className="w-6 h-6" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -189,12 +189,12 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
             onClick={() => setLanguage(langOpt.id as LanguagePreference)}
             className={`min-h-[48px] p-4 rounded-xl border-2 transition-all flex items-center justify-between cursor-pointer ${
               language === langOpt.id
-                ? 'border-[#1769AA] bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1] font-bold shadow-xs'
-                : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-700 dark:text-slate-300 hover:border-[#1769AA]/40'
+                ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] font-bold shadow-xs'
+                : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-700 dark:text-slate-300 hover:border-[var(--color-primary)]/40'
             }`}
           >
             <span className="text-sm font-bold">{langOpt.label}</span>
-            {language === langOpt.id && <Check className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />}
+            {language === langOpt.id && <Check className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />}
           </button>
         ))}
       </div>
@@ -211,7 +211,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
               onClick={() => setDialect('ar-EG')}
               className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex flex-col gap-1 ${
                 dialect === 'ar-EG'
-                  ? 'border-[#1769AA] bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                   : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-600 dark:text-slate-400'
               }`}
             >
@@ -223,7 +223,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
               onClick={() => setDialect('ar-MSA')}
               className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex flex-col gap-1 ${
                 dialect === 'ar-MSA'
-                  ? 'border-[#1769AA] bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                   : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-600 dark:text-slate-400'
               }`}
             >
@@ -238,7 +238,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       <div className="p-4 rounded-2xl bg-white dark:bg-[var(--color-midnight-surface)] border border-slate-200 dark:border-[var(--color-midnight-border)] text-start space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Volume2 className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+            <Volume2 className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
             <span className="text-xs font-bold text-slate-900 dark:text-white">
               {t('Speech & Voice Preview', 'الصوت والنطق الصوتي')}
             </span>
@@ -251,7 +251,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
                 : 'Welcome to Rafiqi. Your accessibility companion is ready.';
               speak(testPhrase, language as any);
             }}
-            className="px-3 py-1.5 rounded-xl bg-[#1769AA] text-white text-xs font-bold hover:bg-[#0D4778] transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
+            className="px-3 py-1.5 rounded-xl bg-[var(--color-primary)] text-white text-xs font-bold hover:bg-[var(--color-primary-press)] transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
           >
             <Volume2 className="w-3.5 h-3.5" />
             <span>{t('Test Voice', 'تجربة الصوت')}</span>
@@ -269,7 +269,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       <button
         type="button"
         onClick={handleNextStep}
-        className="w-full min-h-[48px] bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[#1769AA]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full min-h-[48px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[var(--color-primary)]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
       >
         <span>{t('Continue to Display Settings', 'المتابعة لإعدادات العرض')}</span>
         <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -287,7 +287,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       className="flex flex-col gap-6 w-full max-w-lg"
     >
       <div className="space-y-2 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1] flex items-center justify-center mx-auto mb-2">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] flex items-center justify-center mx-auto mb-2">
           <Sun className="w-6 h-6" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -330,7 +330,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
           aria-checked={highContrast}
           onClick={() => setHighContrast(!highContrast)}
           className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-            highContrast ? 'bg-[#1769AA]' : 'bg-slate-300 dark:bg-slate-700'
+            highContrast ? 'bg-[var(--color-primary)]' : 'bg-slate-300 dark:bg-slate-700'
           }`}
         >
           <div className={`w-5 h-5 rounded-full bg-white transition-transform ${
@@ -343,10 +343,10 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       <div className="p-4 rounded-2xl bg-white dark:bg-[var(--color-midnight-surface)] border border-slate-200 dark:border-[var(--color-midnight-border)] text-start space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
           <label className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Type className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />
+            <Type className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
             <span>{t('Text Size Scale', 'حجم الخط في المنصة')}</span>
           </label>
-          <span className="text-xs font-bold text-[#1769AA] dark:text-[#4B9FE1] capitalize">
+          <span className="text-xs font-bold text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] capitalize">
             {fontSizeScale}
           </span>
         </div>
@@ -358,7 +358,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
               onClick={() => setFontSizeScale(scale)}
               className={`p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                 fontSizeScale === scale
-                  ? 'border-[#1769AA] bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                   : 'border-slate-300 dark:border-[var(--color-midnight-border)] bg-slate-50 dark:bg-[var(--color-midnight-bg)] text-slate-700 dark:text-slate-200'
               }`}
             >
@@ -386,7 +386,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
           aria-checked={reduceMotion}
           onClick={() => setReduceMotion(!reduceMotion)}
           className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-            reduceMotion ? 'bg-[#1769AA]' : 'bg-slate-300 dark:bg-slate-700'
+            reduceMotion ? 'bg-[var(--color-primary)]' : 'bg-slate-300 dark:bg-slate-700'
           }`}
         >
           <div className={`w-5 h-5 rounded-full bg-white transition-transform ${
@@ -409,7 +409,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
         <button
           type="button"
           onClick={handleNextStep}
-          className="flex-1 min-h-[48px] bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[#1769AA]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[48px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[var(--color-primary)]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>{t('Continue to Audio Preferences', 'المتابعة لتفضيلات الصوت')}</span>
           <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -428,7 +428,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       className="flex flex-col gap-6 w-full max-w-lg"
     >
       <div className="space-y-2 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1] flex items-center justify-center mx-auto mb-2">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] flex items-center justify-center mx-auto mb-2">
           <Volume2 className="w-6 h-6" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -445,7 +445,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
           <label className="text-xs font-bold text-slate-900 dark:text-white">
             {t('Speech Rate', 'سرعة النطق الصوتي')}
           </label>
-          <span className="text-xs font-bold text-[#1769AA] dark:text-[#4B9FE1]">
+          <span className="text-xs font-bold text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
             {speechRate}x
           </span>
         </div>
@@ -457,7 +457,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
               onClick={() => setSpeechRate(rate)}
               className={`p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                 speechRate === rate
-                  ? 'border-[#1769AA] bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                   : 'border-slate-300 dark:border-[var(--color-midnight-border)] bg-slate-50 dark:bg-[var(--color-midnight-bg)] text-slate-700 dark:text-slate-200'
               }`}
             >
@@ -484,7 +484,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
               onClick={() => setDescriptionDetail(item.id as any)}
               className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center ${
                 descriptionDetail === item.id
-                  ? 'border-[#1769AA] bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                   : 'border-slate-300 dark:border-[var(--color-midnight-border)] bg-slate-50 dark:bg-[var(--color-midnight-bg)] text-slate-700 dark:text-slate-200'
               }`}
             >
@@ -510,7 +510,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
           aria-checked={autoSpeak}
           onClick={() => setAutoSpeak(!autoSpeak)}
           className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-            autoSpeak ? 'bg-[#1769AA]' : 'bg-slate-300 dark:bg-slate-700'
+            autoSpeak ? 'bg-[var(--color-primary)]' : 'bg-slate-300 dark:bg-slate-700'
           }`}
         >
           <div className={`w-5 h-5 rounded-full bg-white transition-transform ${
@@ -533,7 +533,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
         <button
           type="button"
           onClick={handleNextStep}
-          className="flex-1 min-h-[48px] bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[#1769AA]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[48px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[var(--color-primary)]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>{t('Continue to Assistive Mode (Optional)', 'المتابعة لنمط المساعدة (اختياري)')}</span>
           <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -552,7 +552,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       className="flex flex-col gap-6 w-full max-w-lg"
     >
       <div className="space-y-2 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1] flex items-center justify-center mx-auto mb-2">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] flex items-center justify-center mx-auto mb-2">
           <ShieldCheck className="w-6 h-6" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -616,20 +616,20 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
               onClick={() => setOptionalAssistiveMode(profileOpt.id as any)}
               className={`p-3.5 rounded-xl border-2 text-start transition-all cursor-pointer flex flex-col gap-1.5 ${
                 isSelected
-                  ? 'border-[#1769AA] bg-[#1769AA]/10 text-slate-900 dark:text-white ring-2 ring-[#1769AA]/20 shadow-xs'
-                  : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-700 dark:text-slate-300 hover:border-[#1769AA]/40'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-slate-900 dark:text-white ring-2 ring-[var(--color-primary)]/20 shadow-xs'
+                  : 'border-slate-200 dark:border-[var(--color-midnight-border)] bg-white dark:bg-[var(--color-midnight-surface)] text-slate-700 dark:text-slate-300 hover:border-[var(--color-primary)]/40'
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${
-                    isSelected ? 'bg-[#1769AA] text-white' : 'bg-slate-100 dark:bg-[var(--color-midnight-bg)] text-[#1769AA] dark:text-[#4B9FE1]'
+                    isSelected ? 'bg-[var(--color-primary)] text-white' : 'bg-slate-100 dark:bg-[var(--color-midnight-bg)] text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]'
                   }`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   <span className="font-bold text-xs">{t(profileOpt.labelEn, profileOpt.labelAr)}</span>
                 </div>
-                {isSelected && <CheckCircle className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" />}
+                {isSelected && <CheckCircle className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />}
               </div>
               <p className="text-xs text-slate-500 dark:text-[#94A3B8] leading-tight ps-9">
                 {t(profileOpt.descEn, profileOpt.descAr)}
@@ -653,7 +653,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
         <button
           type="button"
           onClick={handleNextStep}
-          className="flex-1 min-h-[48px] bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[#1769AA]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[48px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-[var(--color-primary)]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>{t('Review & Finish', 'مراجعة التفضيلات والبدء')}</span>
           <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -670,7 +670,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
       animate={{ opacity: 1, scale: 1 }}
       className="flex flex-col items-center gap-6 w-full max-w-lg bg-white dark:bg-[var(--color-midnight-surface)] p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-[var(--color-midnight-border)] text-center"
     >
-      <div className="w-16 h-16 bg-[#1769AA]/15 text-[#1769AA] dark:text-[#4B9FE1] rounded-2xl flex items-center justify-center mx-auto border border-[#1769AA]/30">
+      <div className="w-16 h-16 bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] rounded-2xl flex items-center justify-center mx-auto border border-[var(--color-primary)]/30">
         <CheckCircle className="w-9 h-9" />
       </div>
 
@@ -713,7 +713,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
         </div>
         <div className="flex items-center justify-between">
           <span className="text-slate-500 dark:text-[#94A3B8]">{t('Assistive Focus', 'محور المساعدة')}</span>
-          <span className="font-bold text-[#1769AA] dark:text-[#4B9FE1]">
+          <span className="font-bold text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
             {!optionalAssistiveMode || optionalAssistiveMode === 'None'
               ? t('General access', 'الوصول الشامل')
               : optionalAssistiveMode === 'Visual' ? t('Visual', 'إعاقة بصرية')
@@ -725,7 +725,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
 
       {/* Note about editing in Section 6 */}
       <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-start flex items-center gap-2.5 text-xs text-blue-800 dark:text-blue-200">
-        <Info className="w-4 h-4 shrink-0 text-[#1769AA] dark:text-[#4B9FE1]" />
+        <Info className="w-4 h-4 shrink-0 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" />
         <span>{t('You can change any of these settings anytime from Section 6 (Personalize).', 'يمكنك تغيير أي من هذه الإعدادات لاحقاً في أي وقت من قسم التخصيص.')}</span>
       </div>
 
@@ -744,7 +744,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
           type="button"
           onClick={finishOnboarding}
           disabled={isSubmitting}
-          className="flex-1 min-h-[48px] bg-[#1769AA] hover:bg-[#0D4778] active:bg-[#0D4778] text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-[#1769AA]/25 transition-all flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50"
+          className="flex-1 min-h-[48px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] active:bg-[var(--color-primary-press)] text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-[var(--color-primary)]/25 transition-all flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50"
         >
           {isSubmitting ? (
             <span className="flex items-center gap-2">
@@ -773,7 +773,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
         <button
           type="button"
           onClick={finishOnboarding}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-[var(--color-midnight-surface)] hover:bg-slate-100 dark:hover:bg-[var(--color-midnight-elevated)] text-[#1769AA] dark:text-[#4B9FE1] rounded-xl transition-all text-xs font-bold border border-slate-200 dark:border-[var(--color-midnight-border)] shadow-xs cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-[var(--color-midnight-surface)] hover:bg-slate-100 dark:hover:bg-[var(--color-midnight-elevated)] text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] rounded-xl transition-all text-xs font-bold border border-slate-200 dark:border-[var(--color-midnight-border)] shadow-xs cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
           title={t('Skip setup and go directly to Dashboard', 'تخطي الإعداد والدخول للرئيسية فوراً')}
         >
           <span>{t('Skip for now', 'تخطي الآن')}</span>
@@ -824,7 +824,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
                   onClick={() => s.id < step && setStep(s.id)}
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-xs z-10 ${
                     step === s.id
-                      ? 'bg-[#1769AA] text-white ring-4 ring-[#1769AA]/20 scale-105'
+                      ? 'bg-[var(--color-primary)] text-white ring-4 ring-[var(--color-primary)]/20 scale-105'
                       : step > s.id
                       ? 'bg-emerald-600 text-white cursor-pointer'
                       : 'bg-white dark:bg-[var(--color-midnight-surface)] border-2 border-slate-200 dark:border-[var(--color-midnight-border)] text-slate-400'
@@ -833,7 +833,7 @@ export default function Onboarding({ onComplete, user }: OnboardingProps) {
                   {step > s.id ? <Check className="w-4 h-4" /> : s.id}
                 </button>
                 <span className={`text-xs font-bold mt-1.5 whitespace-nowrap transition-colors ${
-                  step >= s.id ? 'text-[#1769AA] dark:text-[#4B9FE1]' : 'text-slate-400'
+                  step >= s.id ? 'text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]' : 'text-slate-400'
                 }`}>
                   {s.label}
                 </span>

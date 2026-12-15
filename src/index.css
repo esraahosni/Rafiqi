@@ -1569,10 +1569,28 @@ html.dark .tool-blue .bg-\[\#121B1E\], html.dark .tool-blue .bg-\[\#162327\] { b
 html.dark .tool-blue .border-stone-800, html.dark .tool-blue .border-stone-700 { border-color: #33404E !important; }
 
 html.dark {
-  --color-rafiqi-bg-dark: #0B0F14;
-  --color-rafiqi-surface-dark: #1A232E;
-  --color-rafiqi-surface-elevated: #1F2933;
-  --color-rafiqi-border-dark: #33404E;
+  /* Premium Midnight. These are the values the app actually resolves in dark:
+     the semantic tokens are re-pointed here, once, so a component asks for
+     --color-primary and gets the dark accent without knowing the theme. */
+  --color-rafiqi-bg-dark: #0B1220;
+  --color-rafiqi-surface-dark: #152238;
+  --color-rafiqi-surface-elevated: #1C2C43;
+  --color-rafiqi-border-dark: #29394F;
+
+  --color-primary: #2789D8;
+  --color-primary-press: #1E6FB0;
+  --color-primary-soft: #A6D4FA;
+  --color-accent: #2789D8;
+  --color-accent-soft: #A6D4FA;
+  --color-bg-main: #0B1220;
+  --color-bg-card: #152238;
+  --color-surface-2: #1C2C43;
+  --color-surface-3: #223A57;
+  --color-text-main: #F4F7FC;
+  --color-text-muted: #B3C1D2;
+  --color-faint: #8A99AC;
+  --color-border: #29394F;
+  --color-border-2: #33465F;
 }
 
 /* Uniform comfortable control size app-wide (48px minimum for buttons and inputs).

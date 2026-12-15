@@ -110,12 +110,12 @@ export default function RetentionWarmupBanner({
       className="mx-4 my-2 p-3.5 rounded-2xl bg-gradient-to-r bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] shadow-xl flex items-center justify-between gap-3 text-slate-100 backdrop-blur-xl animate-fade-in relative z-20"
     >
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center shrink-0 text-[#4B9FE1]">
+        <div className="w-8 h-8 rounded-xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center shrink-0 text-[var(--color-primary-soft)]">
           <Clock className="w-4 h-4 animate-spin-slow" />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-black uppercase tracking-wider text-[#4B9FE1]">
+            <span className="text-xs font-black uppercase tracking-wider text-[var(--color-primary-soft)]">
               {isAr ? 'إنعاش الذاكرة التباعدية (SM-2)' : isFr ? 'Rappel Espacé Actif (SM-2)' : 'Spaced Retention Due (SM-2)'}
             </span>
             <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${
@@ -141,7 +141,7 @@ export default function RetentionWarmupBanner({
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={() => onStartRefresher(primeConcept.conceptId, primeConcept.conceptName)}
-          className="px-3 py-1.5 rounded-xl bg-[#1769AA] hover:opacity-95 text-white font-black text-xs transition-all shadow-md shadow-[#38BDF8]/20 flex items-center gap-1 active:scale-95"
+          className="px-3 py-1.5 rounded-xl bg-[var(--color-primary)] hover:opacity-95 text-white font-black text-xs transition-all shadow-md shadow-[#38BDF8]/20 flex items-center gap-1 active:scale-95"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>{isAr ? 'تحدي الـ 30 ثانية' : isFr ? 'Défi 30s' : '30s Refresher'}</span>

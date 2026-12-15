@@ -538,8 +538,8 @@ export async function runAudioDocumentIntelligencePhase7Verification(): Promise<
     assert(!viewContent.includes('#00AEB8'), 'AudioDocumentIntelligenceView contains ZERO legacy cyan (#00AEB8)');
 
     // Uses Unified Blue palette tokens
-    assert(viewContent.includes('#1769AA'), 'Uses Unified Blue primary token #1769AA');
-    assert(viewContent.includes('#0D4778') || viewContent.includes('#0D2542'), 'Uses Unified Blue deep container tokens');
+    assert(viewContent.includes('--color-primary'), 'Uses Unified Blue primary token #1769AA');
+    assert(viewContent.includes('--color-primary-press') || viewContent.includes('#0D2542'), 'Uses Unified Blue deep container tokens');
 
     // Screen-reader live region
     assert(

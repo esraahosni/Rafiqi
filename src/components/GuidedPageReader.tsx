@@ -95,7 +95,7 @@ export default function GuidedPageReader({ lang, onClose }: Props) {
       className="rounded-3xl bg-white dark:bg-[var(--color-midnight-nav)] border-2 border-slate-300 dark:border-[var(--color-midnight-primary)] shadow-xl p-4 sm:p-5 space-y-3 text-start"
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sky-700 dark:text-[#1769AA]">
+        <div className="flex items-center gap-2 text-sky-700 dark:text-[var(--color-primary)]">
           <BookOpen className="w-4 h-4" />
           <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F8FF]">
             {isAr ? 'تصوير صفحات كتاب بتوجيه صوتي' : L('Guided page scanner')}

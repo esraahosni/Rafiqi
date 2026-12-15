@@ -91,7 +91,8 @@ export async function runUnifiedBlueThemeVerification(): Promise<{ passed: numbe
 
   const brandLogoPath = path.resolve(process.cwd(), 'src', 'components', 'ui', 'BrandLogo.tsx');
   const brandLogoContent = fs.readFileSync(brandLogoPath, 'utf8');
-  assert(brandLogoContent.includes('from-[#0D4778] to-[#1769AA]'), 'BrandLogo.tsx uses primary dark to primary blue gradient');
+  // Premium Midnight: the gradient is the semantic accent pair, so it follows the theme.
+  assert(brandLogoContent.includes('from-[var(--color-primary-press)] to-[var(--color-primary)]'), 'BrandLogo.tsx uses the semantic accent gradient');
 
   const breadcrumbsPath = path.resolve(process.cwd(), 'src', 'components', 'ui', 'Breadcrumbs.tsx');
   const breadcrumbsContent = fs.readFileSync(breadcrumbsPath, 'utf8');
@@ -110,11 +111,11 @@ export async function runUnifiedBlueThemeVerification(): Promise<{ passed: numbe
 
   const visionPath = path.resolve(process.cwd(), 'src', 'components', 'VisionCompanionView.tsx');
   const visionContent = fs.readFileSync(visionPath, 'utf8');
-  assert(visionContent.includes('#1769AA') && !visionContent.includes('#00AEB8'), 'VisionCompanionView.tsx migrated legacy cyan to Rafiqi blue');
+  assert(visionContent.includes('--color-primary') && !visionContent.includes('#00AEB8'), 'VisionCompanionView.tsx migrated legacy cyan to Rafiqi blue');
 
   const disabilityPath = path.resolve(process.cwd(), 'src', 'components', 'DisabilityModeView.tsx');
   const disabilityContent = fs.readFileSync(disabilityPath, 'utf8');
-  assert(disabilityContent.includes('#1769AA'), 'DisabilityModeView.tsx active tabs use Rafiqi primary blue');
+  assert(disabilityContent.includes('--color-primary'), 'DisabilityModeView.tsx active tabs use Rafiqi primary blue');
 
   console.log(`\nPhase 1 Unified Blue Design System Summary: ${passed} Passed, ${failed} Failed`);
   return { passed, failed };

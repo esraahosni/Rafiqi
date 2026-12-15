@@ -135,7 +135,7 @@ export default function LiveTextCamera({
         <button
           type="button"
           onClick={begin}
-          className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
+          className="px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)]"
         >
           <Camera className="w-4 h-4" />
           <span>{loc('Start live reading', 'ابدأ القراءة المباشرة')}</span>
@@ -159,7 +159,7 @@ export default function LiveTextCamera({
           <button
             type="button"
             onClick={() => { stopSpeaking(); speak(text, isAr ? 'ar-SA' : 'en-US'); }}
-            className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
           >
             <Volume2 className="w-4 h-4" />
             <span>{loc('Read again', 'اقرأ تاني')}</span>

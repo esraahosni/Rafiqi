@@ -265,7 +265,7 @@ const GlobalVoiceControls: React.FC<GlobalVoiceControlsProps> = ({ profile, isAr
             ? 'bg-red-600 border-red-300 scale-110 animate-pulse'
             : voice.status === 'processing'
             ? 'bg-sky-500 border-sky-200'
-            : 'bg-[#1769AA] border-white hover:bg-[#0D4778]'
+            : 'bg-[var(--color-primary)] border-white hover:bg-[var(--color-primary-press)]'
         } text-white`}
         style={{ minWidth: 56, minHeight: 56 }}
       >

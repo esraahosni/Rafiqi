@@ -97,7 +97,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 setIsOpen(false);
               }}
               className={cn(
-                'w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-colors cursor-pointer text-start outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]',
+                'w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-colors cursor-pointer text-start outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]',
                 'focus-visible:ring-2 focus-visible:ring-rafiqi-focus',
                 item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
                 item.destructive

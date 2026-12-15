@@ -405,7 +405,7 @@ export default function AccessibleMobilityWorkspaceView({
     <div
       className={`w-full min-w-0 max-w-full overflow-x-hidden min-h-screen flex flex-col ${
         isDarkMode ? 'bg-[var(--color-midnight-bg)] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[var(--color-midnight-bg)]'
-      } font-sans selection:bg-[#1769AA]/30`}
+      } font-sans selection:bg-[var(--color-primary)]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* Screen reader live announcements */}
@@ -428,7 +428,7 @@ export default function AccessibleMobilityWorkspaceView({
             type="button"
             onClick={onNavigateBack}
             aria-label={localize(profile.language, 'Back to Move & Explore Section', 'الرجوع لقسم الحركة والاستكشاف')}
-            className="min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+            className="min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[var(--color-primary)]/20 text-[var(--color-primary-soft)] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)]"
           >
             <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
           </button>
@@ -437,7 +437,7 @@ export default function AccessibleMobilityWorkspaceView({
               type="button"
               onClick={onMenuClick}
               aria-label={localize(profile.language, 'Open Main Menu', 'فتح القائمة الرئيسية')}
-              className="hidden min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+              className="hidden min-h-[48px] min-w-[48px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[var(--color-primary)]/20 text-[var(--color-primary-soft)] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)]"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -445,7 +445,7 @@ export default function AccessibleMobilityWorkspaceView({
 
           <div className="min-w-0">
             <div className="hidden items-center gap-2">
-              <span className="text-xs font-bold text-[#4B9FE1] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--color-primary-soft)] uppercase tracking-wider">
                 {localize(profile.language, 'Section 4: Move & Explore', 'القسم 4: الحركة والاستكشاف')}
               </span>
               <span className="text-[var(--color-midnight-border)]">•</span>
@@ -543,14 +543,14 @@ export default function AccessibleMobilityWorkspaceView({
                   setActiveTool(t.id);
                   speakText(isAr ? t.titleAr : L(t.titleEn));
                 }}
-                className={`relative min-w-0 w-full h-full min-h-[96px] px-2.5 py-2.5 rounded-2xl text-center transition-all flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] border ${
+                className={`relative min-w-0 w-full h-full min-h-[96px] px-2.5 py-2.5 rounded-2xl text-center transition-all flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)] border ${
                   isActive
-                    ? 'bg-[#1769AA] border-[#1769AA] text-white shadow-md'
-                    : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-[#F8FAFC] hover:border-[#1769AA]'
+                    ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white shadow-md'
+                    : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] text-[#F8FAFC] hover:border-[var(--color-primary)]'
                 }`}
               >
                 <span className="relative shrink-0">
-                  <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-[#1769AA]/15 text-[#4B9FE1]'}`}>
+                  <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-[var(--color-primary)]/15 text-[var(--color-primary-soft)]'}`}>
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </span>
@@ -592,7 +592,7 @@ export default function AccessibleMobilityWorkspaceView({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
-                    <Navigation className="w-5 h-5 text-[#1769AA]" />
+                    <Navigation className="w-5 h-5 text-[var(--color-primary)]" />
                     <span>{localize(profile.language, 'My Location & Maps', 'موقعي والخرائط')}</span>
                   </h2>
                   <p className="text-xs text-[#94A3B8] mt-1">
@@ -608,7 +608,7 @@ export default function AccessibleMobilityWorkspaceView({
                   type="button"
                   onClick={handleRequestLocation}
                   disabled={isLocatingGps}
-                  className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>
@@ -669,7 +669,7 @@ export default function AccessibleMobilityWorkspaceView({
                       onClick={() => setSelectedNavigationApp(p.id as any)}
                       className={`min-h-[48px] px-4 py-2 rounded-xl text-sm font-bold border transition-all cursor-pointer ${
                         selectedNavigationApp === p.id
-                          ? 'bg-[#1769AA] text-white border-[#1769AA]'
+                          ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)]'
                           : 'bg-[var(--color-midnight-surface)] text-[#CBD5E1] border-[var(--color-midnight-border)] hover:text-white'
                       }`}
                     >
@@ -691,7 +691,7 @@ export default function AccessibleMobilityWorkspaceView({
                     })()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                    className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
                   >
                     <MapPin className="w-4 h-4" />
                     <span>{localize(profile.language, 'Show my location on the map', 'اعرض موقعي على الخريطة')}</span>

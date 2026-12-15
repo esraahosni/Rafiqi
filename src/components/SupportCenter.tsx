@@ -93,7 +93,7 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
 
       <div className="max-w-3xl w-full space-y-6 pb-10">
         {/* Contact card */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#1769AA] via-[#1769AA] to-[#0D4778] border border-rafiqi-focus/30 text-white rounded-[28px] p-6 md:p-8 shadow-2xl shadow-[#1769AA]/10 flex flex-col md:flex-row md:items-center gap-5">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-primary)] to-[var(--color-primary-press)] border border-rafiqi-focus/30 text-white rounded-[28px] p-6 md:p-8 shadow-2xl shadow-[var(--color-primary)]/10 flex flex-col md:flex-row md:items-center gap-5">
           <div className="flex-1">
             <h2 className="font-display text-xl font-bold tracking-tight">{t('Need a hand?', 'محتاج مساعدة؟')}</h2>
             <p className="text-sm text-white/90 mt-1 font-medium">{t('Email our team and we’ll get back to you.', 'ابعتلنا إيميل وهنرد عليك في أقرب وقت.')}</p>

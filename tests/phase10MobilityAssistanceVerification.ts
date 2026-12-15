@@ -367,8 +367,8 @@ export async function runPhase10MobilityTests() {
 
   const viewContent = readFileSync(resolve('src/components/AccessibleMobilityWorkspaceView.tsx'), 'utf8');
   assert(!viewContent.includes('#00AEB8'), 'src/components/AccessibleMobilityWorkspaceView.tsx contains ZERO legacy cyan #00AEB8');
-  assert(viewContent.includes('#1769AA'), 'AccessibleMobilityWorkspaceView uses Unified Blue #1769AA primary brand');
-  assert(viewContent.includes('#0D4778'), 'AccessibleMobilityWorkspaceView uses Unified Blue #0D4778 navy dark');
+  assert(viewContent.includes('--color-primary'), 'AccessibleMobilityWorkspaceView uses Unified Blue #1769AA primary brand');
+  assert(viewContent.includes('--color-primary-press'), 'AccessibleMobilityWorkspaceView uses Unified Blue #0D4778 navy dark');
   // Premium Midnight: the surface is a token now, not a literal navy.
   assert(viewContent.includes('--color-midnight-surface'), 'AccessibleMobilityWorkspaceView uses the dark surface token');
   assert(viewContent.includes('--color-midnight-bg'), 'AccessibleMobilityWorkspaceView uses the dark background token');

@@ -1544,13 +1544,13 @@ export default function AudioDocumentIntelligenceView({
       </div>
 
       {/* Top Header: back, title, tool switcher, "..." menu */}
-      <header className="px-3 sm:px-4 py-2.5 border-b border-[#1769AA]/30 bg-[var(--color-midnight-bg)] flex items-center gap-2 shadow-md">
+      <header className="px-3 sm:px-4 py-2.5 border-b border-[var(--color-primary)]/30 bg-[var(--color-midnight-bg)] flex items-center gap-2 shadow-md">
         {onNavigateBack && (
           <button
             type="button"
             onClick={onNavigateBack}
             aria-label={isAr ? 'الرجوع للقائمة السابقة' : L('Navigate back')}
-            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[#1769AA]/20 text-[#4B9FE1] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] hover:bg-[var(--color-primary)]/20 text-[var(--color-primary-soft)] border border-[var(--color-midnight-border)] transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)]"
           >
             <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
           </button>
@@ -1600,9 +1600,9 @@ export default function AudioDocumentIntelligenceView({
                 announce(isAr ? tab.labelAr : L(tab.labelEn));
               }}
               title={isAr ? tab.labelAr : L(tab.labelEn)}
-              className={`min-w-0 min-h-[48px] px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 text-center leading-snug sm:shrink-0 sm:whitespace-nowrap cursor-pointer focus:ring-2 focus:ring-[#1769AA] border-2 ${
+              className={`min-w-0 min-h-[48px] px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 text-center leading-snug sm:shrink-0 sm:whitespace-nowrap cursor-pointer focus:ring-2 focus:ring-[var(--color-primary)] border-2 ${
                 isSelected
-                  ? 'bg-[#1769AA] text-white shadow-md border-[#1769AA]'
+                  ? 'bg-[var(--color-primary)] text-white shadow-md border-[var(--color-primary)]'
                   : 'bg-white text-slate-900 border-slate-300 shadow-sm hover:bg-slate-100 dark:bg-transparent dark:text-[#94A3B8] dark:border-[var(--color-midnight-border)] dark:hover:text-white dark:hover:bg-[var(--color-midnight-border)]'
               }`}
             >
@@ -1629,7 +1629,7 @@ export default function AudioDocumentIntelligenceView({
               <div className="flex flex-col items-stretch gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                 <div>
                   <h2 id="audio-upload-title" className="text-sm font-bold text-white flex items-center gap-2">
-                    <Headphones className="w-4 h-4 text-[#4B9FE1]" />
+                    <Headphones className="w-4 h-4 text-[var(--color-primary-soft)]" />
                     <span>{isAr ? '1. رفع التسجيل الصوتي للمحاضرة' : L('1. Upload Lecture Audio')}</span>
                   </h2>
                   <p className="text-xs text-[#94A3B8] mt-0.5">
@@ -1652,7 +1652,7 @@ export default function AudioDocumentIntelligenceView({
                   type="button"
                   onClick={() => audioInputRef.current?.click()}
                   disabled={isRecordingLecture}
-                  className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Upload className="w-4 h-4" />
                   <span>{isAr ? 'اختيار ملف صوتي' : L('Choose Audio')}</span>
@@ -1684,9 +1684,9 @@ export default function AudioDocumentIntelligenceView({
               </div>
 
               {/* Privacy Notice Disclosure */}
-              <div className="p-3 rounded-2xl bg-[var(--color-midnight-bg)]/70 border border-[#1769AA]/30 text-xs text-[#94A3B8] flex items-center justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-primary)]/30 text-xs text-[#94A3B8] flex items-center justify-between gap-3">
                 <div className="flex items-start gap-2 min-w-0 flex-1">
-                  <ShieldCheck className="w-4 h-4 text-[#4B9FE1] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--color-primary-soft)] shrink-0 mt-0.5" />
                   <p className="flex-1 leading-relaxed">
                     {isAr ? CLOUD_PROCESSING_PRIVACY_NOTICE_AR : L(CLOUD_PROCESSING_PRIVACY_NOTICE_EN)}
                   </p>
@@ -1695,7 +1695,7 @@ export default function AudioDocumentIntelligenceView({
 
               {/* Selected File Card */}
               {audioFile && (
-                <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 flex items-center justify-between text-xs">
+                <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 flex items-center justify-between text-xs">
                   <div>
                     <span className="font-bold text-white block">{audioFileName}</span>
                     <span className="text-[#94A3B8]">
@@ -1726,14 +1726,14 @@ export default function AudioDocumentIntelligenceView({
 
               {/* Transcription Progress Banner */}
               {isTranscribing && (
-                <div data-testid="processing-status-bar" className="p-3.5 rounded-2xl bg-[var(--color-midnight-surface)] border border-[#1769AA] space-y-2">
-                  <div className="flex justify-between text-xs font-bold text-[#4B9FE1]">
+                <div data-testid="processing-status-bar" className="p-3.5 rounded-2xl bg-[var(--color-midnight-surface)] border border-[var(--color-primary)] space-y-2">
+                  <div className="flex justify-between text-xs font-bold text-[var(--color-primary-soft)]">
                     <span>{transcriptionStatusMsg}</span>
                     <span>{transcriptionProgress}%</span>
                   </div>
                   <div className="w-full bg-[var(--color-midnight-bg)] rounded-full h-2 overflow-hidden">
                     <div
-                      className="bg-[#1769AA] h-2 transition-all duration-300"
+                      className="bg-[var(--color-primary)] h-2 transition-all duration-300"
                       style={{ width: `${transcriptionProgress}%` }}
                     />
                   </div>
@@ -1742,8 +1742,8 @@ export default function AudioDocumentIntelligenceView({
 
               {/* Empty State when no transcript is generated yet */}
               {!transcript && !isTranscribing && (
-                <div data-testid="lecture-empty-state" className="p-8 text-center rounded-2xl bg-[var(--color-midnight-bg)]/40 border border-dashed border-[#1769AA]/30 space-y-2">
-                  <Headphones className="w-8 h-8 text-[#4B9FE1] mx-auto opacity-70" />
+                <div data-testid="lecture-empty-state" className="p-8 text-center rounded-2xl bg-[var(--color-midnight-bg)]/40 border border-dashed border-[var(--color-primary)]/30 space-y-2">
+                  <Headphones className="w-8 h-8 text-[var(--color-primary-soft)] mx-auto opacity-70" />
                   <h3 className="text-sm font-bold text-white">
                     {isAr ? 'لا توجد محاضرة مفرغة حالياً' : L('No lecture transcribed yet')}
                   </h3>
@@ -1766,25 +1766,25 @@ export default function AudioDocumentIntelligenceView({
                   className="p-4 rounded-3xl bg-[var(--color-midnight-surface)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] shadow-sm space-y-3"
                 >
                   <h3 id="chapters-title" className="text-xs font-bold text-white flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#4B9FE1]" />
+                    <Clock className="w-4 h-4 text-[var(--color-primary-soft)]" />
                     <span>{isAr ? 'فصول المحاضرة والتوقيتات' : L('Lecture Chapters & Timestamps')}</span>
                   </h3>
                   <div className="space-y-2 max-h-80 overflow-y-auto custom-scrollbar">
                     {lectureChapters.map((chap) => (
                       <div
                         key={chap.id}
-                        className="p-2.5 rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[#1769AA]/30 border border-[#1769AA]/20 text-start text-xs transition-colors"
+                        className="p-2.5 rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[var(--color-primary)]/30 border border-[var(--color-primary)]/20 text-start text-xs transition-colors"
                       >
                         <div className="flex items-center justify-between font-bold text-white mb-0.5">
                           <button
                             type="button"
                             onClick={() => handleSelectChapter(chap)}
-                            className="flex-1 text-start hover:text-[#4B9FE1] cursor-pointer"
+                            className="flex-1 text-start hover:text-[var(--color-primary-soft)] cursor-pointer"
                           >
                             <span>{chap.title}</span>
                           </button>
                           <div className="flex items-center gap-1">
-                            <span className="text-[#4B9FE1]">[{chap.startTime}]</span>
+                            <span className="text-[var(--color-primary-soft)]">[{chap.startTime}]</span>
                             <button
                               type="button"
                               onClick={() => handleEditChapter(chap.id, chap.title)}
@@ -1801,7 +1801,7 @@ export default function AudioDocumentIntelligenceView({
                               type="text"
                               value={editingChapterTitle}
                               onChange={(e) => setEditingChapterTitle(e.target.value)}
-                              className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[#1769AA] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                              className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                               aria-label={isAr ? 'اسم الفصل الجديد' : L('New chapter title')}
                             />
                             <div className="flex gap-2 justify-end">
@@ -1837,7 +1837,7 @@ export default function AudioDocumentIntelligenceView({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                     <h3 id="transcript-reader-title" className="text-xs font-bold text-white flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#4B9FE1]" />
+                      <FileText className="w-4 h-4 text-[var(--color-primary-soft)]" />
                       <span>{isAr ? 'قارئ النص المتزامن' : L('Synchronized Transcript Reader')}</span>
                     </h3>
 
@@ -1850,7 +1850,7 @@ export default function AudioDocumentIntelligenceView({
                           type="button"
                           onClick={() => setSpeechRate(rate)}
                           className={`px-2 py-0.5 rounded-xl transition-colors ${
-                            speechRate === rate ? 'bg-[#1769AA] text-white' : 'text-[#94A3B8] hover:text-white'
+                            speechRate === rate ? 'bg-[var(--color-primary)] text-white' : 'text-[#94A3B8] hover:text-white'
                           }`}
                         >
                           {rate}x
@@ -1860,12 +1860,12 @@ export default function AudioDocumentIntelligenceView({
                   </div>
 
                   {/* Playback Controls Bar */}
-                  <div className="flex items-center justify-center gap-3 p-3 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/30">
+                  <div className="flex items-center justify-center gap-3 p-3 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/30">
                     <button
                       type="button"
                       onClick={() => playSegment(Math.max(0, activeSegmentIndex - 1))}
                       aria-label={isAr ? 'الفقرة السابقة' : L('Previous segment')}
-                      className="p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[#1769AA]/20 cursor-pointer"
+                      className="p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[var(--color-primary)]/20 cursor-pointer"
                     >
                       <SkipBack className="w-4 h-4" />
                     </button>
@@ -1873,7 +1873,7 @@ export default function AudioDocumentIntelligenceView({
                       type="button"
                       onClick={() => isPlayingAudio ? pauseOrStopAudio() : playSegment(activeSegmentIndex)}
                       aria-label={isPlayingAudio ? (isAr ? 'إيقاف مؤقت' : L('Pause')) : (isAr ? 'تشغيل' : L('Play'))}
-                      className="p-3 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold shadow-md cursor-pointer"
+                      className="p-3 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold shadow-md cursor-pointer"
                     >
                       {isPlayingAudio ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
                     </button>
@@ -1881,7 +1881,7 @@ export default function AudioDocumentIntelligenceView({
                       type="button"
                       onClick={() => playSegment(Math.min(segments.length - 1, activeSegmentIndex + 1))}
                       aria-label={isAr ? 'الفقرة التالية' : L('Next segment')}
-                      className="p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[#1769AA]/20 cursor-pointer"
+                      className="p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[var(--color-primary)]/20 cursor-pointer"
                     >
                       <SkipForward className="w-4 h-4" />
                     </button>
@@ -1889,7 +1889,7 @@ export default function AudioDocumentIntelligenceView({
                       type="button"
                       onClick={() => playSegment(activeSegmentIndex)}
                       aria-label={isAr ? 'إعادة الفقرة الحالية' : L('Replay current segment')}
-                      className="p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[#1769AA]/20 cursor-pointer"
+                      className="p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[var(--color-primary)]/20 cursor-pointer"
                     >
                       <RotateCcw className="w-4 h-4" />
                     </button>
@@ -1904,18 +1904,18 @@ export default function AudioDocumentIntelligenceView({
                           key={seg.id}
                           className={`p-3.5 rounded-2xl text-xs leading-relaxed transition-all ${
                             isActive
-                              ? 'bg-[#1769AA]/30 border-2 border-[#1769AA] text-white shadow-md'
+                              ? 'bg-[var(--color-primary)]/30 border-2 border-[var(--color-primary)] text-white shadow-md'
                               : 'bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#94A3B8] hover:text-white'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1.5 border-b border-white/5 pb-1">
-                            <span className="font-bold text-[#4B9FE1]">[{seg.timestamp}]</span>
+                            <span className="font-bold text-[var(--color-primary-soft)]">[{seg.timestamp}]</span>
                             <div className="flex items-center gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => handleReplaySegment(idx)}
                                 aria-label={isAr ? `إعادة استماع الفقرة [${seg.timestamp}]` : `Replay segment [${seg.timestamp}]`}
-                                className="p-1.5 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[#1769AA]/30 cursor-pointer"
+                                className="p-1.5 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[var(--color-primary)]/30 cursor-pointer"
                                 title={isAr ? 'إعادة استماع' : L('Replay')}
                               >
                                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1924,7 +1924,7 @@ export default function AudioDocumentIntelligenceView({
                                 type="button"
                                 onClick={() => handleEditSegment(seg.id, seg.text)}
                                 aria-label={isAr ? `تعديل تفريغ الفقرة [${seg.timestamp}]` : `Edit segment text [${seg.timestamp}]`}
-                                className="p-1.5 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[#1769AA]/30 cursor-pointer"
+                                className="p-1.5 rounded-xl text-[#94A3B8] hover:text-white hover:bg-[var(--color-primary)]/30 cursor-pointer"
                                 title={isAr ? 'تعديل النص' : L('Edit text')}
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
@@ -1937,7 +1937,7 @@ export default function AudioDocumentIntelligenceView({
                               <textarea
                                 value={editingSegmentText}
                                 onChange={(e) => setEditingSegmentText(e.target.value)}
-                                className="min-h-[48px] w-full p-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[#1769AA] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA] px-4 py-2.5"
+                                className="min-h-[48px] w-full p-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)] px-4 py-2.5"
                                 rows={3}
                                 aria-label={isAr ? 'تعديل نص تفريغ الفقرة' : L('Edit segment transcript text')}
                               />
@@ -1986,10 +1986,10 @@ export default function AudioDocumentIntelligenceView({
                 >
                   <div className="flex flex-col items-stretch gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                     <h3 id="lecture-summary-title" className="text-xs font-bold text-white flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#4B9FE1]" />
+                      <Sparkles className="w-4 h-4 text-[var(--color-primary-soft)]" />
                       <span>{isAr ? 'الملخص الدراسي الذكي الموثق' : L('Smart Grounded Study Summary')}</span>
                     </h3>
-                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 text-xs font-bold w-fit" role="group" aria-label={isAr ? 'لغة الملخص' : L('Summary language')}>
+                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 text-xs font-bold w-fit" role="group" aria-label={isAr ? 'لغة الملخص' : L('Summary language')}>
                       {([
                         { id: 'ar' as const, label: 'عربي' },
                         { id: 'en' as const, label: 'EN' },
@@ -2001,7 +2001,7 @@ export default function AudioDocumentIntelligenceView({
                           onClick={() => setSummaryLang(opt.id)}
                           aria-pressed={summaryLang === opt.id}
                           className={`px-3 py-1 rounded-xl transition-colors cursor-pointer ${
-                            summaryLang === opt.id ? 'bg-[#1769AA] text-white' : 'text-[#94A3B8] hover:text-white'
+                            summaryLang === opt.id ? 'bg-[var(--color-primary)] text-white' : 'text-[#94A3B8] hover:text-white'
                           }`}
                         >
                           {opt.label}
@@ -2012,7 +2012,7 @@ export default function AudioDocumentIntelligenceView({
                       type="button"
                       onClick={handleGenerateSummary}
                       disabled={isGeneratingSummary}
-                      className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {isGeneratingSummary ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                       <span>{isAr ? 'توليد الملخص' : L('Generate Summary')}</span>
@@ -2021,7 +2021,7 @@ export default function AudioDocumentIntelligenceView({
                       type="button"
                       data-testid="lecture-export-docx-btn"
                       onClick={handleExportLectureDocx}
-                      className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[#1769AA]/40 border border-[#1769AA]/60 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                      className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[var(--color-primary)]/40 border border-[var(--color-primary)]/60 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{isAr ? 'تنزيل المحاضرة كملف Word' : L('Download lecture as Word')}</span>
@@ -2030,7 +2030,7 @@ export default function AudioDocumentIntelligenceView({
 
                   {lectureSummary && (
                     <div className="space-y-3 text-xs">
-                      <div className="p-3 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/30 space-y-1">
+                      <div className="p-3 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/30 space-y-1">
                         <span className="font-bold text-white block">{isAr ? 'الزبدة المركزة:' : L('Short Summary:')}</span>
                         <p className="text-[#94A3B8] leading-relaxed">{lectureSummary.shortSummary}</p>
                       </div>
@@ -2051,7 +2051,7 @@ export default function AudioDocumentIntelligenceView({
                           <span className="font-bold text-white block">{isAr ? 'التعريفات والمصطلحات:' : L('Key Definitions:')}</span>
                           {lectureSummary.definitions.map((d, i) => (
                             <div key={i} className="text-[#94A3B8]">
-                              <strong className="text-[#4B9FE1]">{d.term}:</strong> {d.definition}
+                              <strong className="text-[var(--color-primary-soft)]">{d.term}:</strong> {d.definition}
                             </div>
                           ))}
                         </div>
@@ -2062,7 +2062,7 @@ export default function AudioDocumentIntelligenceView({
                           <span className="font-bold text-white block">{isAr ? 'التواريخ والأرقام والإحصائيات:' : L('Dates, Numbers & Metrics:')}</span>
                           <div className="flex flex-wrap gap-1.5">
                             {lectureSummary.datesAndNumbers.map((num, i) => (
-                              <span key={i} className="px-2 py-0.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 text-[#4B9FE1] font-mono">
+                              <span key={i} className="px-2 py-0.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 text-[var(--color-primary-soft)] font-mono">
                                 {num}
                               </span>
                             ))}
@@ -2084,7 +2084,7 @@ export default function AudioDocumentIntelligenceView({
                       {lectureSummary.revisionQuestions && lectureSummary.revisionQuestions.length > 0 && (
                         <div className="space-y-1">
                           <span className="font-bold text-white block">{isAr ? 'أسئلة مراجعة مقترحة للامتحان:' : L('Suggested Revision Questions:')}</span>
-                          <ul className="list-decimal list-inside text-[#4B9FE1] space-y-0.5">
+                          <ul className="list-decimal list-inside text-[var(--color-primary-soft)] space-y-0.5">
                             {lectureSummary.revisionQuestions.map((rq, i) => (
                               <li key={i} className="text-[#94A3B8]"><span className="text-white">{rq}</span></li>
                             ))}
@@ -2101,7 +2101,7 @@ export default function AudioDocumentIntelligenceView({
                   className="p-5 rounded-3xl bg-[var(--color-midnight-surface)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] shadow-sm space-y-4"
                 >
                   <h3 id="ask-lecture-title" className="text-xs font-bold text-white flex items-center gap-2 border-b border-[var(--color-midnight-border)] pb-3">
-                    <HelpCircle className="w-4 h-4 text-[#4B9FE1]" />
+                    <HelpCircle className="w-4 h-4 text-[var(--color-primary-soft)]" />
                     <span>{isAr ? 'اسأل المحاضرة (إجابات موثقة بالتوقيت)' : L('Ask Your Lecture (Timestamp Grounded)')}</span>
                   </h3>
 
@@ -2112,21 +2112,21 @@ export default function AudioDocumentIntelligenceView({
                       onChange={(e) => setLectureQuestion(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleAskLecture()}
                       placeholder={isAr ? 'ماذا قال المحاضر عن...؟' : L('What did the lecturer say about...?')}
-                      className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-sm text-white outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]"
+                      className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-sm text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]"
                     />
                     <button
                       type="button"
                       onClick={handleAskLecture}
                       disabled={isAskingLecture || !lectureQuestion.trim()}
-                      className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                     >
                       {isAskingLecture ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                     </button>
                   </div>
 
                   {lectureAnswer && (
-                    <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 space-y-2 text-xs">
-                      <div className="flex items-center justify-between text-[#4B9FE1] font-bold">
+                    <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 space-y-2 text-xs">
+                      <div className="flex items-center justify-between text-[var(--color-primary-soft)] font-bold">
                         <span>{isAr ? 'الإجابة الموثقة:' : L('Grounded Answer:')}</span>
                         {lectureAnswer.timestamp && <span>[{lectureAnswer.timestamp}]</span>}
                       </div>
@@ -2153,7 +2153,7 @@ export default function AudioDocumentIntelligenceView({
               <div className="space-y-2">
                 <div>
                   <h2 id="doc-upload-title" className="text-sm font-bold text-white flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#4B9FE1]" />
+                    <BookOpen className="w-4 h-4 text-[var(--color-primary-soft)]" />
                     <span>{isAr ? 'قارئ المستندات الميسر (PDF, DOCX, EPUB)' : L('Accessible Document Reader (PDF, DOCX, EPUB)')}</span>
                   </h2>
                   <p className="text-xs text-[#94A3B8]">
@@ -2175,7 +2175,7 @@ export default function AudioDocumentIntelligenceView({
                 <button
                   type="button"
                   onClick={() => docInputRef.current?.click()}
-                  className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
+                  className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
                 >
                   <Upload className="w-4 h-4" />
                   <span>{isAr ? 'رفع مستند' : L('Upload Document')}</span>
@@ -2185,7 +2185,7 @@ export default function AudioDocumentIntelligenceView({
 
               {/* Scanned OCR Notice */}
               {isDocScanned && (
-                <div className="p-3.5 rounded-2xl bg-[#E8F4FD] dark:bg-[#0C5A8F]/20 border border-[#1769AA]/50 text-[#0C4A6E] dark:text-[#7DD3FC] text-xs space-y-2">
+                <div className="p-3.5 rounded-2xl bg-[#E8F4FD] dark:bg-[#0C5A8F]/20 border border-[var(--color-primary)]/50 text-[#0C4A6E] dark:text-[#7DD3FC] text-xs space-y-2">
                   <div className="flex items-start gap-2.5">
                     <AlertTriangle className="w-5 h-5 shrink-0" />
                     <span className="leading-relaxed">
@@ -2204,7 +2204,7 @@ export default function AudioDocumentIntelligenceView({
                     onClick={runPdfOcr}
                     disabled={pdfOcrStatus === 'running'}
                     data-testid="pdf-ocr-run"
-                    className="min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] disabled:opacity-60"
+                    className="min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)] disabled:opacity-60"
                   >
                     <FileText className="w-4 h-4" />
                     <span>
@@ -2375,7 +2375,7 @@ export default function AudioDocumentIntelligenceView({
                       }}
                       className={`min-h-[48px] px-1 rounded-xl text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400 ${
                         readingMode === mode.id
-                          ? 'bg-[#1769AA] text-white shadow-sm'
+                          ? 'bg-[var(--color-primary)] text-white shadow-sm'
                           : 'bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-[#94A3B8] hover:text-white'
                       }`}
                     >
@@ -2398,7 +2398,7 @@ export default function AudioDocumentIntelligenceView({
                           : (isAr ? 'تم إيقاف حفظ موضع القراءة ونسخة الملف. الملف مش هيتخزن على الجهاز.' : L('Reading progress and the on-device file copy are off. The file will not be stored.'))
                       );
                     }}
-                    className="mt-0.5 w-5 h-5 shrink-0 rounded text-[#1769AA] focus:ring-[#1769AA]"
+                    className="mt-0.5 w-5 h-5 shrink-0 rounded text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
                   />
                   <span>
                     {isAr ? 'تذكر موضع القراءة والاحتفاظ بنسخة من الملف على هذا الجهاز بموافقتي' : L('Remember reading position and keep a copy of this file on this device, with my consent')}
@@ -2408,7 +2408,7 @@ export default function AudioDocumentIntelligenceView({
 
               {/* Reading Controls Bar */}
               {docPages.length > 0 && (
-                <div data-testid="reading-controls" className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div data-testid="reading-controls" className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/30 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-white">
                       {isAr ? `الصفحة ${currentPage} من ${docPages.length}` : `Page ${currentPage} of ${docPages.length}`}
@@ -2432,7 +2432,7 @@ export default function AudioDocumentIntelligenceView({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <ListenButton isAr={isAr} onSpeak={() => readCurrentPageAloud()} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={isAr ? 'قراءة الصفحة صوتياً' : L('Read Page Aloud')} />
+                    <ListenButton isAr={isAr} onSpeak={() => readCurrentPageAloud()} className="px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={isAr ? 'قراءة الصفحة صوتياً' : L('Read Page Aloud')} />
                     <button
                       type="button"
                       onClick={pauseOrStopAudio}
@@ -2468,7 +2468,7 @@ export default function AudioDocumentIntelligenceView({
               )}
 
               {readAloudError && (
-                <div role="alert" data-testid="read-aloud-error" className="p-3 rounded-xl bg-[#E8F4FD] dark:bg-[#0D4778]/40 border border-[#1769AA] text-xs text-[#0C4A6E] dark:text-white leading-relaxed">
+                <div role="alert" data-testid="read-aloud-error" className="p-3 rounded-xl bg-[#E8F4FD] dark:bg-[var(--color-primary-press)]/40 border border-[var(--color-primary)] text-xs text-[#0C4A6E] dark:text-white leading-relaxed">
                   {readAloudError}
                 </div>
               )}
@@ -2578,7 +2578,7 @@ export default function AudioDocumentIntelligenceView({
                             type="button"
                             onClick={runPdfOcr}
                             disabled={pdfOcrStatus === 'running'}
-                            className="min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] disabled:opacity-60"
+                            className="min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)] disabled:opacity-60"
                           >
                             <FileText className="w-4 h-4" />
                             <span>
@@ -2605,7 +2605,7 @@ export default function AudioDocumentIntelligenceView({
               >
                 <div className="flex flex-col items-stretch gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                   <h3 id="reading-history-title" className="text-xs font-bold text-white flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#4B9FE1]" />
+                    <Clock className="w-4 h-4 text-[var(--color-primary-soft)]" />
                     <span>{isAr ? 'سجل القراءة واستئناف الموضع' : L('Reading History & Progress Resume')}</span>
                   </h3>
                   <button
@@ -2625,7 +2625,7 @@ export default function AudioDocumentIntelligenceView({
                   {readingHistory.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/20 flex items-stretch text-xs overflow-hidden"
+                      className="rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/20 flex items-stretch text-xs overflow-hidden"
                     >
                       <button
                         type="button"
@@ -2634,13 +2634,13 @@ export default function AudioDocumentIntelligenceView({
                         aria-label={isAr
                           ? `افتح ${item.title} عند صفحة ${item.lastPageNumber}`
                           : L(`Open ${item.title} at page ${item.lastPageNumber}`)}
-                        className="flex-1 min-h-[48px] p-3.5 text-start flex flex-col gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                        className="flex-1 min-h-[48px] p-3.5 text-start flex flex-col gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                       >
                         <span className="font-bold text-white block truncate">{item.title}</span>
                         <span className="text-[#94A3B8] text-xs">
                           {item.fileType.toUpperCase()} · {isAr ? `صفحة ${item.lastPageNumber}` : `Page ${item.lastPageNumber}`}
                         </span>
-                        <span className="text-xs text-[#4B9FE1]">{item.wordCount} {isAr ? 'كلمة' : L('words')}</span>
+                        <span className="text-xs text-[var(--color-primary-soft)]">{item.wordCount} {isAr ? 'كلمة' : L('words')}</span>
                       </button>
                       <button
                         type="button"
@@ -2650,7 +2650,7 @@ export default function AudioDocumentIntelligenceView({
                           setReadingHistory(getDocumentReadingHistory());
                         }}
                         aria-label={isAr ? `حذف ${item.title} من السجل` : L(`Remove ${item.title} from history`)}
-                        className="min-w-[48px] min-h-[48px] flex items-center justify-center text-[#94A3B8] hover:text-[#C43D4D] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                        className="min-w-[48px] min-h-[48px] flex items-center justify-center text-[#94A3B8] hover:text-[#C43D4D] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                         title={isAr ? 'حذف' : L('Remove')}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -2674,10 +2674,10 @@ export default function AudioDocumentIntelligenceView({
                 to another tab to guess. */}
             <div
               data-testid="ask-document-status"
-              className="lg:col-span-2 p-4 rounded-2xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[#1769AA]/30 shadow-sm flex flex-col gap-3 text-xs"
+              className="lg:col-span-2 p-4 rounded-2xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-primary)]/30 shadow-sm flex flex-col gap-3 text-xs"
             >
               <div role="status" aria-live="polite" className="flex items-center gap-2 min-w-0">
-                <FileText className="w-4 h-4 text-[#4B9FE1] shrink-0" aria-hidden="true" />
+                <FileText className="w-4 h-4 text-[var(--color-primary-soft)] shrink-0" aria-hidden="true" />
                 <span className="text-white font-bold break-words [overflow-wrap:anywhere]">
                   {docPages.length > 0
                     ? (isAr
@@ -2701,7 +2701,7 @@ export default function AudioDocumentIntelligenceView({
               <button
                 type="button"
                 onClick={() => docInputRef.current?.click()}
-                className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Upload className="w-4 h-4" aria-hidden="true" />
                 <span>
@@ -2719,7 +2719,7 @@ export default function AudioDocumentIntelligenceView({
               className="p-5 rounded-3xl bg-[var(--color-midnight-surface)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] shadow-sm space-y-4"
             >
               <h2 id="ask-doc-title" className="text-sm font-bold text-white flex items-center gap-2 border-b border-[var(--color-midnight-border)] pb-3">
-                <HelpCircle className="w-4 h-4 text-[#4B9FE1]" />
+                <HelpCircle className="w-4 h-4 text-[var(--color-primary-soft)]" />
                 <span>{isAr ? 'اسأل المستند (باستشهاد أرقام الصفحات)' : L('Ask Document (With Page Citations)')}</span>
               </h2>
 
@@ -2730,13 +2730,13 @@ export default function AudioDocumentIntelligenceView({
                   onChange={(e) => setContentQuestion(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAskContent()}
                   placeholder={isAr ? 'اكتب سؤالك عن المستند' : L('Ask a question from document...')}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-sm text-white outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]"
+                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-sm text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]"
                 />
                 <button
                   type="button"
                   onClick={handleAskContent}
                   disabled={isAskingContent || !contentQuestion.trim()}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isAskingContent ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                   <span>{isAr ? 'اسأل' : L('Ask')}</span>
@@ -2744,8 +2744,8 @@ export default function AudioDocumentIntelligenceView({
               </div>
 
               {contentAnswer && (
-                <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-[#4B9FE1] font-bold">
+                <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-[var(--color-primary-soft)] font-bold">
                     <span>{isAr ? 'الإجابة الموثقة:' : L('Grounded Answer:')}</span>
                     {contentAnswer.citationPage && <span>{isAr ? `صفحة ${contentAnswer.citationPage}` : `Page ${contentAnswer.citationPage}`}</span>}
                   </div>
@@ -2762,14 +2762,14 @@ export default function AudioDocumentIntelligenceView({
             >
               <div className="flex flex-col items-stretch gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                 <h2 id="quiz-gen-title" className="text-sm font-bold text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#4B9FE1]" />
+                  <Sparkles className="w-4 h-4 text-[var(--color-primary-soft)]" />
                   <span>{isAr ? 'مولد الاختبارات التدريبية الميسرة' : L('Accessible Practice Quiz Generator')}</span>
                 </h2>
                 <button
                   type="button"
                   onClick={handleGenerateQuiz}
                   disabled={isGeneratingQuiz}
-                  className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {isGeneratingQuiz ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                   <span>{isAr ? 'توليد اختبار' : L('Generate Quiz')}</span>
@@ -2793,7 +2793,7 @@ export default function AudioDocumentIntelligenceView({
                       onClick={() => setQuizType(t.id)}
                       aria-pressed={quizType === t.id}
                       className={`px-3 min-h-[48px] rounded-xl font-bold transition-colors cursor-pointer border-2 ${
-                        quizType === t.id ? 'bg-[#1769AA] text-white border-[#1769AA] shadow-sm' : 'bg-white text-slate-900 border-slate-300 shadow-sm dark:bg-transparent dark:text-[#94A3B8] dark:border-[var(--color-midnight-border)] hover:text-slate-950'
+                        quizType === t.id ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)] shadow-sm' : 'bg-white text-slate-900 border-slate-300 shadow-sm dark:bg-transparent dark:text-[#94A3B8] dark:border-[var(--color-midnight-border)] hover:text-slate-950'
                       }`}
                     >
                       {isAr ? t.labelAr : L(t.labelEn)}
@@ -2812,7 +2812,7 @@ export default function AudioDocumentIntelligenceView({
                       onClick={() => setQuizDifficulty(diff)}
                       aria-pressed={quizDifficulty === diff}
                       className={`px-3 min-h-[48px] rounded-xl font-bold transition-colors cursor-pointer border-2 ${
-                        quizDifficulty === diff ? 'bg-[#1769AA] text-white border-[#1769AA] shadow-sm' : 'bg-white text-slate-900 border-slate-300 shadow-sm dark:bg-transparent dark:text-[#94A3B8] dark:border-[var(--color-midnight-border)] hover:text-slate-950'
+                        quizDifficulty === diff ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)] shadow-sm' : 'bg-white text-slate-900 border-slate-300 shadow-sm dark:bg-transparent dark:text-[#94A3B8] dark:border-[var(--color-midnight-border)] hover:text-slate-950'
                       }`}
                     >
                       {isAr ? ({ easy: 'سهل', medium: 'متوسط', hard: 'صعب' } as const)[diff] : L(diff === 'easy' ? 'Easy' : diff === 'medium' ? 'Medium' : 'Hard')}
@@ -2831,7 +2831,7 @@ export default function AudioDocumentIntelligenceView({
                 <p role="status" className="text-xs font-bold text-white">{isAr ? 'جارٍ توليد الأسئلة من المستند...' : L('Writing questions from your document...')}</p>
               )}
               {quizError && (
-                <div role="alert" data-testid="quiz-error" className="p-3 rounded-xl bg-[#0D4778]/50 border border-[#1769AA] text-xs text-white leading-relaxed">{quizError}</div>
+                <div role="alert" data-testid="quiz-error" className="p-3 rounded-xl bg-[var(--color-primary-press)]/50 border border-[var(--color-primary)] text-xs text-white leading-relaxed">{quizError}</div>
               )}
 
               {/* Generated Quiz Items */}
@@ -2839,7 +2839,7 @@ export default function AudioDocumentIntelligenceView({
                 <div className="space-y-4 text-xs">
                   <p className="text-xs text-[#FFA4A4] italic">{generatedQuiz.isAiGeneratedNotice}</p>
                   {generatedQuiz.questions.map((q, qIdx) => (
-                    <div key={q.id} className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/30 space-y-2">
+                    <div key={q.id} className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/30 space-y-2">
                       <p className="font-bold text-white">
                         {qIdx + 1}. {q.question}
                       </p>
@@ -2873,7 +2873,7 @@ export default function AudioDocumentIntelligenceView({
                           <button
                             type="button"
                             onClick={() => setRevealedShortAnswers((prev) => ({ ...prev, [q.id]: true }))}
-                            className="px-3 min-h-[48px] rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold cursor-pointer"
+                            className="px-3 min-h-[48px] rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold cursor-pointer"
                           >
                             {isAr ? 'اعرض الإجابة الصحيحة' : L('Show correct answer')}
                           </button>
@@ -2894,14 +2894,14 @@ export default function AudioDocumentIntelligenceView({
                             value={shortAnswers[q.id] || ''}
                             onChange={(e) => setShortAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
                             placeholder={isAr ? 'اكتب إجابتك هنا...' : L('Type your answer here...')}
-                            className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]"
+                            className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]"
                             aria-label={isAr ? `إجابة السؤال ${qIdx + 1}` : `Answer for question ${qIdx + 1}`}
                           />
                           <div className="flex items-center justify-between">
                             <button
                               type="button"
                               onClick={() => setRevealedShortAnswers((prev) => ({ ...prev, [q.id]: true }))}
-                              className="px-3 py-1 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold cursor-pointer"
+                              className="px-3 py-1 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold cursor-pointer"
                             >
                               {isAr ? 'عرض الإجابة النموذجية' : L('Show Model Answer')}
                             </button>
@@ -2917,7 +2917,7 @@ export default function AudioDocumentIntelligenceView({
                       )}
 
                       {quizAnswers[q.id] !== undefined && q.type !== 'short_answer' && (
-                        <p className="text-xs text-[#4B9FE1] pt-1">
+                        <p className="text-xs text-[var(--color-primary-soft)] pt-1">
                           {isAr ? 'التفسير المدعوم:' : L('Grounded explanation:')} {q.groundedExplanation}
                         </p>
                       )}
@@ -2934,14 +2934,14 @@ export default function AudioDocumentIntelligenceView({
             >
               <div className="flex flex-col items-stretch gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                 <h2 id="study-notes-title" className="text-sm font-bold text-white flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#4B9FE1]" />
+                  <FileText className="w-4 h-4 text-[var(--color-primary-soft)]" />
                   <span>{isAr ? 'المذكرة الدراسية المنظمة الميسرة' : L('Structured Study Notes Guide')}</span>
                 </h2>
                 <button
                   type="button"
                   onClick={handleGenerateStudyNotes}
                   disabled={isGeneratingNotes}
-                  className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {isGeneratingNotes ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                   <span>{isAr ? 'توليد مذكرة دراسية' : L('Generate Study Notes')}</span>
@@ -2957,11 +2957,11 @@ export default function AudioDocumentIntelligenceView({
                 <p role="status" className="text-xs font-bold text-white">{isAr ? 'جارٍ إعداد المذكرة من المستند...' : L('Preparing notes from your document...')}</p>
               )}
               {notesError && (
-                <div role="alert" data-testid="notes-error" className="p-3 rounded-xl bg-[#0D4778]/50 border border-[#1769AA] text-xs text-white leading-relaxed">{notesError}</div>
+                <div role="alert" data-testid="notes-error" className="p-3 rounded-xl bg-[var(--color-primary-press)]/50 border border-[var(--color-primary)] text-xs text-white leading-relaxed">{notesError}</div>
               )}
 
               {structuredNotes && (
-                <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/30 space-y-3 text-xs">
+                <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/30 space-y-3 text-xs">
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-sm text-white">{structuredNotes.title}</h3>
                     <button
@@ -2973,7 +2973,7 @@ export default function AudioDocumentIntelligenceView({
                         navigator.clipboard.writeText(content);
                         toast.success(isAr ? 'تم نسخ المذكرة الدراسية' : L('Study notes copied to clipboard'));
                       }}
-                      className="px-2.5 py-1 rounded-xl bg-[var(--color-midnight-surface)] hover:bg-[#1769AA]/30 text-white flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-xl bg-[var(--color-midnight-surface)] hover:bg-[var(--color-primary)]/30 text-white flex items-center gap-1 cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>{isAr ? 'نسخ المذكرة' : L('Copy Notes')}</span>
@@ -2985,7 +2985,7 @@ export default function AudioDocumentIntelligenceView({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                     {structuredNotes.sections.map((sec, sIdx) => (
                       <div key={sIdx} className="p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] space-y-1.5">
-                        <span className="font-bold text-[#4B9FE1] block">{sec.heading}</span>
+                        <span className="font-bold text-[var(--color-primary-soft)] block">{sec.heading}</span>
                         <ul className="list-disc list-inside text-[#94A3B8] space-y-1">
                           {sec.points.map((pt, pIdx) => (
                             <li key={pIdx}>{pt}</li>
@@ -2998,7 +2998,7 @@ export default function AudioDocumentIntelligenceView({
                   {structuredNotes.reviewQuestions.length > 0 && (
                     <div className="pt-2 border-t border-[var(--color-midnight-border)]">
                       <span className="font-bold text-white block mb-1">{isAr ? 'أسئلة مراجعة وتثبيت المفاهيم:' : L('Concept Review Questions:')}</span>
-                      <ol className="list-decimal list-inside text-[#4B9FE1] space-y-0.5">
+                      <ol className="list-decimal list-inside text-[var(--color-primary-soft)] space-y-0.5">
                         {structuredNotes.reviewQuestions.map((rq, rqIdx) => (
                           <li key={rqIdx} className="text-[#94A3B8]"><span className="text-white">{rq}</span></li>
                         ))}
@@ -3025,7 +3025,7 @@ export default function AudioDocumentIntelligenceView({
                 {/* Uniform card header: numbered icon tile + title (same organization as the home hub) */}
                 <div className="flex items-center justify-center gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                   <span className="relative shrink-0">
-                    <span className="w-10 h-10 rounded-xl bg-[#1769AA]/10 text-[#4B9FE1] flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary-soft)] flex items-center justify-center">
                       <Grid className="w-5 h-5" aria-hidden="true" />
                     </span>
                   </span>
@@ -3039,7 +3039,7 @@ export default function AudioDocumentIntelligenceView({
                     ? 'بيقرا الجدول اللي في المستند اللي فتحته خلية خلية. استخدم الأسهم للتنقل، وكل خلية بتتقرا لوحدها.'
                     : L('Reads the table in your loaded document one cell at a time. Use the arrows to move; each cell is announced on its own.')}
                 </p>
-                <p className="text-center text-[#4B9FE1] text-xs font-bold" data-testid="table-source">
+                <p className="text-center text-[var(--color-primary-soft)] text-xs font-bold" data-testid="table-source">
                   {tableSourceIsDocument
                     ? (isAr ? `الجدول من المستند: ${docTitle}` : `Table from your document: ${docTitle}`)
                     : (isAr ? 'مفيش مستند محمّل — افتح مستند من تبويب قارئ المستندات الأول وهيبقى جدوله هنا.' : L('No document loaded - open one in the Reader tab first and its table will appear here.'))}
@@ -3058,32 +3058,32 @@ export default function AudioDocumentIntelligenceView({
                     <p className="text-[#94A3B8] leading-relaxed">{parsedTable.tableSummary}</p>
 
                     {/* Cell Navigation D-Pad */}
-                    <div className="p-3 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/30 flex items-center justify-center gap-2">
+                    <div className="p-3 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/30 flex items-center justify-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleNavigateTableCell(-1, 0)}
-                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] text-white font-bold"
+                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] text-white font-bold"
                       >
                         {isAr ? 'أعلى' : 'Up'}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleNavigateTableCell(1, 0)}
-                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] text-white font-bold"
+                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] text-white font-bold"
                       >
                         {isAr ? 'أسفل' : L('Down')}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleNavigateTableCell(0, isAr ? 1 : -1)}
-                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] text-white font-bold"
+                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] text-white font-bold"
                       >
                         {isAr ? 'يمين' : L('Left')}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleNavigateTableCell(0, isAr ? -1 : 1)}
-                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] text-white font-bold"
+                        className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] text-white font-bold"
                       >
                         {isAr ? 'يسار' : L('Right')}
                       </button>
@@ -3092,7 +3092,7 @@ export default function AudioDocumentIntelligenceView({
                     {/* Current Cell Announcement */}
                     <div className="p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] font-bold text-white">
                       <span>{isAr ? 'الخلية النشطة:' : L('Active Cell:')} </span>
-                      <span className="text-[#4B9FE1]">
+                      <span className="text-[var(--color-primary-soft)]">
                         [{parsedTable.headers[tableSelectedCell.col] || `Col ${tableSelectedCell.col + 1}`}]:{' '}
                         {parsedTable.rows[tableSelectedCell.row]?.[tableSelectedCell.col] || '—'}
                       </span>
@@ -3108,7 +3108,7 @@ export default function AudioDocumentIntelligenceView({
               >
                 <div className="flex items-center justify-center gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                   <span className="relative shrink-0">
-                    <span className="w-10 h-10 rounded-xl bg-[#1769AA]/10 text-[#4B9FE1] flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary-soft)] flex items-center justify-center">
                       <Calculator className="w-5 h-5" aria-hidden="true" />
                     </span>
                   </span>
@@ -3129,15 +3129,15 @@ export default function AudioDocumentIntelligenceView({
                     value={sampleMathText}
                     onChange={(e) => setSampleMathText(e.target.value)}
                     placeholder={isAr ? 'مثال: \\frac{a + b}{c} = \\sqrt{x^2 + y^2}' : 'e.g. \\frac{a + b}{c} = \\sqrt{x^2 + y^2}'}
-                    className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-white font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]"
+                    className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-white font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]"
                     aria-label={isAr ? 'صيغة المعادلة الرياضية' : L('Mathematical expression formula')}
                   />
 
-                  <ListenButton isAr={isAr} onSpeak={() => handleVerbalizeMath()} className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold flex items-center justify-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={isAr ? 'نطق المعادلة لفظياً' : L('Verbalize Equation Aloud')} />
+                  <ListenButton isAr={isAr} onSpeak={() => handleVerbalizeMath()} className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold flex items-center justify-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={isAr ? 'نطق المعادلة لفظياً' : L('Verbalize Equation Aloud')} />
 
                   {verbalizedMath && (
-                    <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 space-y-1">
-                      <span className="text-xs text-[#4B9FE1] font-bold">{isAr ? 'النطق اللفظي الميسر:' : L('Accessible Spoken Form:')}</span>
+                    <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 space-y-1">
+                      <span className="text-xs text-[var(--color-primary-soft)] font-bold">{isAr ? 'النطق اللفظي الميسر:' : L('Accessible Spoken Form:')}</span>
                       <p className="text-white leading-relaxed">{verbalizedMath}</p>
                     </div>
                   )}
@@ -3152,7 +3152,7 @@ export default function AudioDocumentIntelligenceView({
             >
               <div className="flex items-center justify-center gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                 <span className="relative shrink-0">
-                  <span className="w-10 h-10 rounded-xl bg-[#1769AA]/10 text-[#4B9FE1] flex items-center justify-center">
+                  <span className="w-10 h-10 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary-soft)] flex items-center justify-center">
                     <BookMarked className="w-5 h-5" aria-hidden="true" />
                   </span>
                 </span>
@@ -3173,7 +3173,7 @@ export default function AudioDocumentIntelligenceView({
                     URL.revokeObjectURL(url);
                     toast.success(isAr ? 'تم تنزيل ملف برايل' : L('Braille file downloaded'));
                   }}
-                  className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="w-full min-h-[48px] px-3 py-1.5 justify-center rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{isAr ? 'تنزيل ملف .BRF' : L('Download .BRF')}</span>
@@ -3192,10 +3192,10 @@ export default function AudioDocumentIntelligenceView({
                   value={brailleInputText}
                   onChange={(e) => handleConvertBraille(e.target.value)}
                   placeholder={isAr ? 'اكتب نصاً لتحويله إلى رموز برايل...' : L('Type text to convert to Braille...')}
-                  className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]"
+                  className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]"
                 />
 
-                <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 text-lg tracking-widest text-[#93FFD8] select-all font-mono">
+                <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 text-lg tracking-widest text-[#93FFD8] select-all font-mono">
                   {brailleOutput || '⠀'}
                 </div>
 
@@ -3214,7 +3214,7 @@ export default function AudioDocumentIntelligenceView({
             >
               <div className="flex flex-col items-stretch gap-3 border-b border-[var(--color-midnight-border)] pb-3">
                 <h2 id="vocab-assistant-title" className="text-sm font-bold text-white flex items-center gap-2">
-                  <BookMarked className="w-4 h-4 text-[#4B9FE1]" />
+                  <BookMarked className="w-4 h-4 text-[var(--color-primary-soft)]" />
                   <span>{isAr ? 'قاموس المفردات والمصطلحات الأكاديمية المحفوظة' : L('Saved Vocabulary & Academic Terminology')}</span>
                 </h2>
               </div>
@@ -3226,13 +3226,13 @@ export default function AudioDocumentIntelligenceView({
                   onChange={(e) => setLookupWord(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleLookupWord()}
                   placeholder={isAr ? 'اكتب كلمة أو مصطلح' : L('Search term explanation and translation...')}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]"
+                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border-2 border-slate-300 dark:border-[var(--color-midnight-border)] text-white text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]"
                 />
                 <button
                   type="button"
                   onClick={handleLookupWord}
                   disabled={isLookingUpVocab || !lookupWord.trim()}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isLookingUpVocab ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                   <span>{isAr ? 'ابحث' : L('Search')}</span>
@@ -3240,8 +3240,8 @@ export default function AudioDocumentIntelligenceView({
               </div>
 
               {lookupResult && (
-                <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 space-y-1 text-xs">
-                  <div className="flex justify-between items-center text-[#4B9FE1] font-bold">
+                <div className="p-3.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 space-y-1 text-xs">
+                  <div className="flex justify-between items-center text-[var(--color-primary-soft)] font-bold">
                     <span>{lookupResult.word}</span>
                     <span className="text-xs text-[#93FFD8]">{lookupResult.translation}</span>
                   </div>
@@ -3256,7 +3256,7 @@ export default function AudioDocumentIntelligenceView({
                     {savedVocabulary.map((v) => (
                       <div key={v.id} className="p-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] flex items-center justify-between gap-2">
                         <div>
-                          <strong className="text-[#4B9FE1] block">{v.word}</strong>
+                          <strong className="text-[var(--color-primary-soft)] block">{v.word}</strong>
                           <span className="text-xs text-[#94A3B8] line-clamp-1">{v.definition}</span>
                         </div>
                         <button

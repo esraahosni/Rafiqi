@@ -186,7 +186,7 @@ export default function AdminSecurityTab({
         </div>
 
         <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
-          <div className="p-3 rounded-2xl bg-[var(--color-midnight-border)]/40 text-[#4B9FE1] border border-[#4B9FE1]/30">
+          <div className="p-3 rounded-2xl bg-[var(--color-midnight-border)]/40 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30">
             <Globe className="w-6 h-6" />
           </div>
           <div>
@@ -280,7 +280,7 @@ export default function AdminSecurityTab({
           </span>
 
           {auditLimit > 50 && (
-            <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] border border-[#4B9FE1]/40">
+            <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-[var(--color-midnight-border)]/60 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/40">
               {t('All Records Loaded (500 max)', 'كل السجلات محمّلة (500 كحد أقصى)')}
             </span>
           )}
@@ -291,8 +291,8 @@ export default function AdminSecurityTab({
             onClick={handleShowAllActivities}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95 ${
               auditLimit > 50 && !securitySearchTerm && securityUserFilter === 'all' && securityTriggerFilter === 'all'
-                ? 'bg-[#1769AA] text-white shadow-[#4B9FE1]/20 ring-2 ring-[#4B9FE1] font-extrabold'
-                : 'bg-slate-800 hover:bg-slate-700 text-[#4B9FE1] border border-[#4B9FE1]/30'
+                ? 'bg-[var(--color-primary)] text-white shadow-[var(--color-primary-soft)]/20 ring-2 ring-[var(--color-primary-soft)] font-extrabold'
+                : 'bg-slate-800 hover:bg-slate-700 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30'
             }`}
             title={t('Reset all filters and load all activities from database', 'إعادة تعيين الفلاتر وتحميل كل الأنشطة')}
           >
@@ -321,7 +321,7 @@ export default function AdminSecurityTab({
             placeholder={t('Search users, emails, UIDs, IPs, routes, or details...', 'ابحثي في المستخدمين أو الإيميلات أو UID أو IP أو المسارات...')}
             value={securitySearchTerm}
             onChange={(e) => setSecuritySearchTerm(e.target.value)}
-            className="min-h-[48px] w-full pl-10 pr-9 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all font-mono px-4 py-2.5"
+            className="min-h-[48px] w-full pl-10 pr-9 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] focus:ring-1 focus:ring-[var(--color-primary-soft)]/30 transition-all font-mono px-4 py-2.5"
           />
           {securitySearchTerm && (
             <button
@@ -340,7 +340,7 @@ export default function AdminSecurityTab({
           <select
             value={securityUserFilter}
             onChange={(e) => setSecurityUserFilter(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all cursor-pointer font-bold"
+            className="w-full px-3 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] focus:ring-1 focus:ring-[var(--color-primary-soft)]/30 transition-all cursor-pointer font-bold"
           >
             <option value="all">{t('All Users', 'كل المستخدمين')} ({uniqueAuditUsers.length})</option>
             {uniqueAuditUsers.map((u) => (
@@ -357,7 +357,7 @@ export default function AdminSecurityTab({
           <select
             value={securityTriggerFilter}
             onChange={(e) => setSecurityTriggerFilter(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] focus:ring-1 focus:ring-[#4B9FE1]/30 transition-all cursor-pointer font-bold"
+            className="w-full px-3 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-xs text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] focus:ring-1 focus:ring-[var(--color-primary-soft)]/30 transition-all cursor-pointer font-bold"
           >
             <option value="all">{t('All Triggers', 'كل المشغّلات')} ({securityAudits.length})</option>
             <option value="devtools_inspect_shortcut">
@@ -410,7 +410,7 @@ export default function AdminSecurityTab({
                     : record.eventType === 'contextmenu_inspect'
                     ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
                     : record.eventType === 'devtools_opened'
-                    ? 'bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] border-[#4B9FE1]/40'
+                    ? 'bg-[var(--color-midnight-border)]/60 text-[var(--color-primary-soft)] border-[var(--color-primary-soft)]/40'
                     : 'bg-sky-500/20 text-sky-300 border-sky-400/70';
 
                 return (
@@ -429,7 +429,7 @@ export default function AdminSecurityTab({
                         <span className="font-mono text-xs text-slate-500">UID: {record.uid}</span>
                         <button
                           onClick={() => setSecurityUserFilter(record.uid || record.email || 'anonymous')}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#4B9FE1] hover:text-[#4B9FE1] transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary-soft)] hover:text-[var(--color-primary-soft)] transition-colors"
                           title={isArabic ? `عرض كل أنشطة ${record.name || record.email}` : `Filter all activities for ${record.name || record.email}`}
                         >
                           <Filter className="w-2.5 h-2.5" /> {t('Filter User', 'فلترة المستخدم')}
@@ -448,7 +448,7 @@ export default function AdminSecurityTab({
                         </button>
                         <button
                           onClick={() => setSecuritySearchTerm(record.ip)}
-                          className="text-slate-500 hover:text-[#4B9FE1] transition-colors"
+                          className="text-slate-500 hover:text-[var(--color-primary-soft)] transition-colors"
                           title={t('Filter by this IP address', 'فلترة بهذا العنوان')}
                         >
                           <Search className="w-3 h-3" />
@@ -486,7 +486,7 @@ export default function AdminSecurityTab({
                         <p className="text-xs text-slate-400">{t('Try adjusting your search query, selected user, or trigger type.', 'جرّبي تعديل البحث أو المستخدم أو نوع المشغّل.')}</p>
                         <button
                           onClick={handleShowAllActivities}
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#1769AA] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95"
                         >
                           <Layers className="w-3.5 h-3.5" />
                           {t('Show All Activities', 'عرض كل الأنشطة')}

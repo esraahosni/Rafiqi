@@ -270,7 +270,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-[#1769AA]/15 border border-[#1769AA]/40 rounded-2xl text-[#4B9FE1]">
+                <div className="p-3 bg-[var(--color-primary)]/15 border border-[var(--color-primary)]/40 rounded-2xl text-[var(--color-primary-soft)]">
                   <Shield className="w-7 h-7" />
                 </div>
                 <div>
@@ -290,7 +290,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <Lock className="w-3.5 h-3.5" /> {isArabic ? 'متوافق مع FERPA / GDPR' : L('FERPA / GDPR Compliant')}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1769AA]/15 text-[#4B9FE1] border border-[#1769AA]/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--color-primary)]/15 text-[var(--color-primary-soft)] border border-[var(--color-primary)]/30">
                 <Cpu className="w-3.5 h-3.5" /> {isArabic ? 'محمي بتوقيع SHA-256' : L('SHA-256 Guarded')}
               </span>
             </div>
@@ -311,8 +311,8 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`flex items-center gap-2 w-full sm:w-auto sm:shrink-0 min-h-[48px] px-4 py-2.5 rounded-2xl text-sm text-start leading-snug font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#1769AA] to-[#1769AA] text-white font-bold shadow-lg shadow-[#1769AA]/20'
-                      : 'bg-white text-slate-800 border border-slate-300 shadow-sm dark:bg-[var(--color-midnight-surface)] dark:text-slate-300 dark:border-[var(--color-midnight-border)] dark:hover:border-[#1769AA] dark:hover:text-white'
+                      ? 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary)] text-white font-bold shadow-lg shadow-[var(--color-primary)]/20'
+                      : 'bg-white text-slate-800 border border-slate-300 shadow-sm dark:bg-[var(--color-midnight-surface)] dark:text-slate-300 dark:border-[var(--color-midnight-border)] dark:hover:border-[var(--color-primary)] dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -330,7 +330,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Download className="w-5 h-5 text-[#4B9FE1]" />
+                  <Download className="w-5 h-5 text-[var(--color-primary-soft)]" />
                   {isArabic ? 'تصدير البيانات الشخصية (GDPR - المادة 20)' : L('Self-Service Data Portability')}
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
@@ -342,7 +342,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
               <button
                 onClick={handleGenerateExport}
-                className="py-2.5 px-5 bg-gradient-to-r from-[#1769AA] to-[#1769AA] text-white font-bold rounded-2xl hover:bg-[#0D4778] transition shadow-lg shadow-[#1769AA]/20 flex items-center gap-2 text-sm"
+                className="py-2.5 px-5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary)] text-white font-bold rounded-2xl hover:bg-[var(--color-primary-press)] transition shadow-lg shadow-[var(--color-primary)]/20 flex items-center gap-2 text-sm"
               >
                 <Download className="w-4 h-4" />
                 {isArabic ? 'إنشاء حزمة التصدير الآن' : L('Generate Export Package')}
@@ -373,7 +373,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                       a.click();
                       URL.revokeObjectURL(url);
                     }}
-                    className="text-[#4B9FE1] hover:underline font-semibold"
+                    className="text-[var(--color-primary-soft)] hover:underline font-semibold"
                   >
                     Download .json file
                   </button>
@@ -472,7 +472,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
                 <div className="pt-2 border-t border-[var(--color-midnight-border)]">
                   <span className="text-xs text-slate-400 block font-semibold">{isArabic ? 'بصمة إيصال المحو المشفر' : L('Cryptographic Erasure Receipt Hash')}</span>
-                  <span className="text-xs font-mono text-[#4B9FE1] break-all">{erasureManifest.receiptHash}</span>
+                  <span className="text-xs font-mono text-[var(--color-primary-soft)] break-all">{erasureManifest.receiptHash}</span>
                 </div>
               </div>
             )}
@@ -485,7 +485,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <FileCheck className="w-5 h-5 text-[#4B9FE1]" />
+                  <FileCheck className="w-5 h-5 text-[var(--color-primary-soft)]" />
                   {isArabic ? 'سجل التدقيق المشفر بالسلاسل' : L('Tamper-Resistant Chained Audit Trail')}
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
@@ -530,10 +530,10 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-xl bg-slate-800 text-[#4B9FE1] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded-xl bg-slate-800 text-[var(--color-primary-soft)] font-mono font-bold">
                         Block #{index}
                       </span>
-                      <span className="px-2 py-0.5 rounded-xl bg-[#1769AA]/15 text-[#4B9FE1] font-semibold">
+                      <span className="px-2 py-0.5 rounded-xl bg-[var(--color-primary)]/15 text-[var(--color-primary-soft)] font-semibold">
                         {entry.action}
                       </span>
                       <span className="text-slate-400 font-mono">actor: {entry.actorUid}</span>
@@ -550,7 +550,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                     </div>
                     <div className="truncate">
                       <span className="text-slate-500">entryHash: </span>
-                      <span className="text-[#4B9FE1]">{entry.entryHash.slice(0, 24)}...</span>
+                      <span className="text-[var(--color-primary-soft)]">{entry.entryHash.slice(0, 24)}...</span>
                     </div>
                   </div>
                 </div>

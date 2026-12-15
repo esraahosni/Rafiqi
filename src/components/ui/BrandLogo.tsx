@@ -71,7 +71,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     return (
       <div
         className={cn(
-          'inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[#0D4778] to-[#1769AA] text-white p-1.5 shadow-sm select-none',
+          'inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-primary-press)] to-[var(--color-primary)] text-white p-1.5 shadow-sm select-none',
           className
         )}
         aria-label="Rafiqi"
@@ -97,7 +97,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {/* Logomark Container */}
       <div
         className={cn(
-          'inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#0D4778] to-[#1769AA] text-white p-2 shadow-sm shrink-0'
+          'inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--color-primary-press)] to-[var(--color-primary)] text-white p-2 shadow-sm shrink-0'
         )}
         aria-hidden="true"
       >

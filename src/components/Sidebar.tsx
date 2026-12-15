@@ -171,19 +171,19 @@ export default function Sidebar({
   // center's real home inside التخصيص والإعدادات (دائرة الرعاية). One door only.
 
   const navBtn = (active: boolean) =>
-    `group flex items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} w-full min-h-[48px] py-2 rounded-xl text-[13px] font-medium text-start transition-all relative select-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none cursor-pointer ${
+    `group flex items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} w-full min-h-[48px] py-2 rounded-xl text-[13px] font-medium text-start transition-all relative select-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none cursor-pointer ${
       active
         ? isDarkMode
-          ? 'bg-[#1769AA]/20 border border-[#1769AA]/50 text-white font-bold shadow-xs'
-          : 'bg-[#1769AA]/10 border border-[#1769AA]/30 text-rafiqi-primary-dark font-bold shadow-xs'
+          ? 'bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/50 text-white font-bold shadow-xs'
+          : 'bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/30 text-rafiqi-primary-dark font-bold shadow-xs'
         : isDarkMode
           ? 'text-slate-300 hover:bg-[var(--color-midnight-elevated)] hover:text-white border border-transparent hover:border-[var(--color-midnight-border)]'
-          : 'text-slate-700 hover:bg-[#1769AA]/5 hover:text-slate-950 border border-transparent hover:border-[#1769AA]/20'
+          : 'text-slate-700 hover:bg-[var(--color-primary)]/5 hover:text-slate-950 border border-transparent hover:border-[var(--color-primary)]/20'
     }`;
 
   const navIcon = (active: boolean) => 
     `w-[18px] h-[18px] shrink-0 transition-transform group-hover:scale-105 group-focus-visible:scale-105 ${
-      active ? 'text-[#1769AA] dark:text-[#4B9FE1]' : 'text-slate-500 dark:text-slate-400 group-hover:text-[#1769AA] dark:group-hover:text-[#4B9FE1]'
+      active ? 'text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]' : 'text-slate-500 dark:text-slate-400 group-hover:text-[var(--color-primary)] dark:group-hover:text-[var(--color-primary-soft)]'
     }`;
 
   const userInitial = (profile.name || profile.email || 'U').trim().charAt(0).toUpperCase();
@@ -205,7 +205,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={toggleCollapse}
-            className="w-10 h-10 mx-auto rounded-xl bg-gradient-to-tr from-[#0D4778] to-[#1769AA] flex items-center justify-center text-white shadow-xs font-black text-base cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] outline-none"
+            className="w-10 h-10 mx-auto rounded-xl bg-gradient-to-tr from-[var(--color-primary-press)] to-[var(--color-primary)] flex items-center justify-center text-white shadow-xs font-black text-base cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] outline-none"
             title={t('Expand sidebar', 'توسيع القائمة')}
             aria-label={t('Expand sidebar', 'توسيع القائمة')}
           >
@@ -227,7 +227,7 @@ export default function Sidebar({
             onClick={onClose}
             className={`lg:hidden p-1.5 rounded-xl ${
               isDarkMode ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-            } transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none`}
+            } transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none`}
             aria-label={t('Close navigation drawer', 'إغلاق القائمة')}
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -241,7 +241,7 @@ export default function Sidebar({
             onClick={toggleCollapse}
             className={`hidden lg:flex p-1.5 rounded-xl ${
               isDarkMode ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-            } transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none`}
+            } transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none`}
             title={t('Collapse sidebar', 'طي الشريط الجانبي')}
             aria-label={t('Collapse sidebar', 'طي الشريط الجانبي')}
           >
@@ -256,7 +256,7 @@ export default function Sidebar({
           type="button"
           onClick={startNewChat}
           title={getTranslation(profile.language, 'newThread')}
-          className={`w-full min-h-[48px] flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark active:bg-[#09355B] text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[#1769AA]/20 active:scale-[0.98] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none`}
+          className={`w-full min-h-[48px] flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark active:bg-[#09355B] text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[var(--color-primary)]/20 active:scale-[0.98] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none`}
         >
           <Plus className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
           {!isCollapsed && <span>{getTranslation(profile.language, 'newThread')}</span>}
@@ -290,7 +290,7 @@ export default function Sidebar({
           {!isCollapsed && (
             <div className={`text-xs font-bold ${isDarkMode ? 'text-slate-500' : 'text-slate-400'} tracking-wider px-3 pb-1 uppercase flex items-center justify-between`}>
               <span>{t('Official Sections', 'أقسام رفيقي الستة')}</span>
-              <span className="text-xs font-mono text-[#1769AA] dark:text-[#4B9FE1] font-bold">1–6</span>
+              <span className="text-xs font-mono text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] font-bold">1–6</span>
             </div>
           )}
 
@@ -309,7 +309,7 @@ export default function Sidebar({
                   <>
                     <span className="truncate flex-1">{sec.label}</span>
                     {sec.active && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1769AA] dark:bg-[#4B9FE1] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] dark:bg-[var(--color-primary-soft)] shrink-0" />
                     )}
                   </>
                 )}
@@ -384,13 +384,13 @@ export default function Sidebar({
               return (
                 <div key={th.id} className={`group flex items-center gap-1 rounded-xl transition-all ${
                   active 
-                    ? isDarkMode ? 'bg-[#1769AA]/20 border border-[#1769AA]/50' : 'bg-[#1769AA]/10 border border-[#1769AA]/30'
+                    ? isDarkMode ? 'bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/50' : 'bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/30'
                     : isDarkMode ? 'hover:bg-[var(--color-midnight-elevated)] border border-transparent' : 'hover:bg-slate-100 border border-transparent'
                 }`}>
                   <button
                     type="button"
                     onClick={() => switchThread(th.id)}
-                    className="flex flex-col flex-1 items-start justify-center gap-0.5 px-3 min-h-[48px] py-1 text-start overflow-hidden min-w-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none rounded-xl"
+                    className="flex flex-col flex-1 items-start justify-center gap-0.5 px-3 min-h-[48px] py-1 text-start overflow-hidden min-w-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none rounded-xl"
                     aria-current={active ? 'true' : undefined}
                   >
                     <span className={`text-xs font-semibold truncate w-full max-w-[190px] ${isDarkMode ? 'text-slate-200' : 'text-slate-900'}`}>{th.title === 'New Chat' ? t('New Chat', 'محادثة جديدة') : th.title}</span>
@@ -427,8 +427,8 @@ export default function Sidebar({
           isDarkMode ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]' : 'bg-slate-50 border-slate-200'
         } backdrop-blur-md transition-all ${
           currentView === 'profile' || currentView === 'settings' 
-            ? 'border-[#1769AA] shadow-xs'
-            : isDarkMode ? 'hover:border-slate-700' : 'hover:border-[#1769AA]/40'
+            ? 'border-[var(--color-primary)] shadow-xs'
+            : isDarkMode ? 'hover:border-slate-700' : 'hover:border-[var(--color-primary)]/40'
         }`}>
           <button 
             type="button"
@@ -437,12 +437,12 @@ export default function Sidebar({
               setCurrentView('profile');
               window.location.hash = '#profile';
             }} 
-            className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5 flex-1'} min-w-0 min-h-[48px] text-start group cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none rounded-xl`} 
+            className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5 flex-1'} min-w-0 min-h-[48px] text-start group cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none rounded-xl`} 
             title={t('View Profile', 'الملف الشخصي وجواز الإتاحة')}
             aria-label={t('View Profile and Accommodation Passport', 'الملف الشخصي وجواز الإتاحة')}
           >
             <div className="relative shrink-0">
-              <div className="w-[32px] h-[32px] rounded-xl flex items-center justify-center text-white font-black text-xs shrink-0 overflow-hidden shadow-xs bg-gradient-to-br from-[#0D4778] to-[#1769AA] group-hover:scale-105 transition-transform ring-1 ring-[#1769AA]/30">
+              <div className="w-[32px] h-[32px] rounded-xl flex items-center justify-center text-white font-black text-xs shrink-0 overflow-hidden shadow-xs bg-gradient-to-br from-[var(--color-primary-press)] to-[var(--color-primary)] group-hover:scale-105 transition-transform ring-1 ring-[var(--color-primary)]/30">
                 {profile.photoURL ? <img src={profile.photoURL} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : userInitial}
               </div>
               <span className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ${isDarkMode ? 'ring-[#0E2745]' : 'ring-white'}`} aria-hidden="true" />

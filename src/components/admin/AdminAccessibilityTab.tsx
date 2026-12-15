@@ -201,7 +201,7 @@ export default function AdminAccessibilityTab({
         {[
           { label: t('Accessibility Users', 'مستخدمو إمكانية الوصول'), value: a11yAll.length, Icon: Accessibility, cls: 'bg-rose-500/15 text-rose-400 border border-rose-500/30' },
           { label: t('Active in Last 7 Days', 'نشط خلال 7 أيام'), value: a11yActive7, Icon: Activity, cls: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' },
-          { label: t('Active in Last 30 Days', 'نشط خلال 30 يوم'), value: a11yNew30, Icon: CheckCircle2, cls: 'bg-[var(--color-midnight-border)]/40 text-[#4B9FE1] border border-[#4B9FE1]/30' },
+          { label: t('Active in Last 30 Days', 'نشط خلال 30 يوم'), value: a11yNew30, Icon: CheckCircle2, cls: 'bg-[var(--color-midnight-border)]/40 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30' },
         ].map(({ label, value, Icon, cls }) => (
           <div key={label} className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-5 flex items-center gap-4">
             <div className={`p-3 rounded-2xl ${cls}`}>
@@ -295,7 +295,7 @@ export default function AdminAccessibilityTab({
             placeholder={t('Search accessibility users...', 'ابحثي في مستخدمي إمكانية الوصول...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[var(--color-midnight-bg)]/90 border border-[var(--color-midnight-border)]/60 rounded-2xl text-sm font-medium text-white placeholder:text-slate-500 focus:ring-2 focus:ring-rose-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+            className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[var(--color-midnight-bg)]/90 border border-[var(--color-midnight-border)]/60 rounded-2xl text-sm font-medium text-white placeholder:text-slate-500 focus:ring-2 focus:ring-rose-500 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] px-4 py-2.5"
           />
         </div>
         <button

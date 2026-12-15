@@ -67,7 +67,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               // Base colors
               'bg-rafiqi-surface-light dark:bg-rafiqi-surface-dark border text-rafiqi-text-primary dark:text-rafiqi-text-dark-primary placeholder:text-rafiqi-text-secondary dark:placeholder:text-rafiqi-text-dark-secondary',
               // Focus state: high contrast gold
-              'outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-rafiqi-focus focus:border-transparent',
+              'outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-rafiqi-focus focus:border-transparent',
               // Normal vs Error border
               isInvalid
                 ? 'border-rafiqi-error-text-light focus:ring-rafiqi-error-text-light dark:border-rafiqi-error-text-dark dark:focus:ring-rafiqi-error-text-dark'

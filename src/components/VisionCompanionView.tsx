@@ -2001,7 +2001,7 @@ Examine what is visible in front of the camera right now with utmost precision:
       </div>
 
       {voiceFailure && (
-        <div role="alert" data-testid="vision-voice-error" className="mb-3 p-3 rounded-xl bg-[#0D4778]/60 border border-[#1769AA] text-xs text-white leading-relaxed flex items-start justify-between gap-2">
+        <div role="alert" data-testid="vision-voice-error" className="mb-3 p-3 rounded-xl bg-[var(--color-primary-press)]/60 border border-[var(--color-primary)] text-xs text-white leading-relaxed flex items-start justify-between gap-2">
           <span>{voiceFailure}</span>
           <button type="button" onClick={() => setVoiceFailure(null)} className="min-w-[44px] min-h-[44px] font-bold text-[#7DD3FC] cursor-pointer">
             {companionLang === 'ar' ? 'إغلاق' : L('Close')}
@@ -2030,9 +2030,9 @@ Examine what is visible in front of the camera right now with utmost precision:
               data-testid="vision-navigate-back-btn"
               aria-label={t('Back to Dashboard Hub', 'الرجوع للوحة الميزات الرئيسية', 'Retour au tableau de bord')}
               title={t('Back to Dashboard Hub', 'الرجوع للوحة الميزات الرئيسية', 'Retour au tableau de bord')}
-              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA]/60 text-[#B9CDE3] hover:text-white transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)]/60 text-[#B9CDE3] hover:text-white transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
             >
-              <ArrowLeft className="w-4 h-4 rtl:rotate-180 text-[#1769AA]" />
+              <ArrowLeft className="w-4 h-4 rtl:rotate-180 text-[var(--color-primary)]" />
               <span className="text-xs font-bold hidden sm:inline">{t('Back', 'رجوع', 'Retour')}</span>
             </button>
           ) : (
@@ -2080,9 +2080,9 @@ Examine what is visible in front of the camera right now with utmost precision:
               aria-expanded={showSettingsMenu}
               aria-haspopup="true"
               aria-label={t('Settings', 'الإعدادات')}
-              className="min-h-[48px] px-3 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-white hover:border-[#1769AA] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+              className="min-h-[48px] px-3 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-white hover:border-[var(--color-primary)] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
             >
-              <Settings2 className="w-4 h-4 text-[#1769AA]" aria-hidden="true" />
+              <Settings2 className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
               <span>{t('Settings', 'الإعدادات')}</span>
             </button>
             {showSettingsMenu && (
@@ -2107,7 +2107,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               className={`px-3 py-1.5 min-h-[48px] rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 userMode === 'beginner'
                   ? 'bg-sky-500/15 border-sky-400/70 text-sky-300'
-                  : 'bg-[#1769AA]/15 border-[#1769AA]/40 text-[#1769AA]'
+                  : 'bg-[var(--color-primary)]/15 border-[var(--color-primary)]/40 text-[var(--color-primary)]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -2129,7 +2129,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => handleDetailLevelChange('concise')}
                 className={`px-2 py-1 rounded-xl font-bold transition-all ${
-                  detailLevel === 'concise' ? 'bg-[#1769AA] text-white' : 'text-[#B9CDE3] hover:text-white'
+                  detailLevel === 'concise' ? 'bg-[var(--color-primary)] text-white' : 'text-[#B9CDE3] hover:text-white'
                 }`}
                 title={t('Concise descriptions', 'أوصاف موجزة')}
               >
@@ -2139,7 +2139,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => handleDetailLevelChange('standard')}
                 className={`px-2 py-1 rounded-xl font-bold transition-all ${
-                  detailLevel === 'standard' ? 'bg-[#1769AA] text-white' : 'text-[#B9CDE3] hover:text-white'
+                  detailLevel === 'standard' ? 'bg-[var(--color-primary)] text-white' : 'text-[#B9CDE3] hover:text-white'
                 }`}
                 title={t('Standard descriptions', 'أوصاف متوسطة')}
               >
@@ -2149,7 +2149,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => handleDetailLevelChange('detailed')}
                 className={`px-2 py-1 rounded-xl font-bold transition-all ${
-                  detailLevel === 'detailed' ? 'bg-[#1769AA] text-white' : 'text-[#B9CDE3] hover:text-white'
+                  detailLevel === 'detailed' ? 'bg-[var(--color-primary)] text-white' : 'text-[#B9CDE3] hover:text-white'
                 }`}
                 title={t('Detailed comprehensive descriptions', 'أوصاف تفصيلية شاملة')}
               >
@@ -2199,7 +2199,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   type="button"
                   onClick={() => handleSelectLang(lang)}
                   className={`px-2 py-1 rounded-xl font-bold uppercase transition-all ${
-                    companionLang === lang ? 'bg-[#1769AA] text-white' : 'text-[#B9CDE3] hover:text-white'
+                    companionLang === lang ? 'bg-[var(--color-primary)] text-white' : 'text-[#B9CDE3] hover:text-white'
                   }`}
                 >
                   {lang}
@@ -2217,7 +2217,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               data-testid="shortcuts-help-btn"
               aria-label={t('Keyboard Shortcuts Help (?)', 'مساعدة اختصارات لوحة المفاتيح (?)')}
               title={t('Keyboard Shortcuts (?)', 'اختصارات لوحة المفاتيح (?)')}
-              className="min-h-[48px] px-3 flex items-center gap-2 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#1769AA] hover:text-white hover:border-[#1769AA] transition-all cursor-pointer"
+              className="min-h-[48px] px-3 flex items-center gap-2 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)] transition-all cursor-pointer"
             >
               <HelpCircle className="w-4 h-4" />
               <span className="text-xs font-bold">{t('Keyboard shortcuts', 'اختصارات لوحة المفاتيح')}</span>
@@ -2228,9 +2228,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                     type="button"
                     onClick={() => setShowGuide((v) => !v)}
                     aria-expanded={showGuide}
-                    className="w-full min-h-[48px] px-3 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-white hover:border-[#1769AA] text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                    className="w-full min-h-[48px] px-3 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-white hover:border-[var(--color-primary)] text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                   >
-                    <Sparkles className="w-4 h-4 text-[#1769AA]" aria-hidden="true" />
+                    <Sparkles className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
                     {showGuide
                       ? t('Hide the quick 3-step guide', 'إخفاء دليل الخطوات الثلاث السريع')
                       : t('Show the quick 3-step guide', 'إظهار دليل الخطوات الثلاث السريع')}
@@ -2246,15 +2246,15 @@ Examine what is visible in front of the camera right now with utmost precision:
           <div
             role="region"
             aria-label={t('Simple Usage Guide', 'دليل الاستخدام السريع')}
-            className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[var(--color-midnight-primary)]/30 via-[var(--color-midnight-bg)] to-[var(--color-midnight-primary)]/30 border-2 border-[#1769AA]/60 shadow-xl space-y-3.5 text-start"
+            className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[var(--color-midnight-primary)]/30 via-[var(--color-midnight-bg)] to-[var(--color-midnight-primary)]/30 border-2 border-[var(--color-primary)]/60 shadow-xl space-y-3.5 text-start"
           >
-            <div className="flex items-center gap-2 text-sm sm:text-base font-black text-[#1769AA]">
+            <div className="flex items-center gap-2 text-sm sm:text-base font-black text-[var(--color-primary)]">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>{t('Simple 3-Step Assistive Guide', 'دليل الخطوات الثلاث السريع للرؤية')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--color-midnight-bg)]/85 border border-[var(--color-midnight-primary)]/60">
-                <span className="w-7 h-7 rounded-xl bg-[#1769AA] text-white font-black text-xs flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-xl bg-[var(--color-primary)] text-white font-black text-xs flex items-center justify-center shrink-0">
                   1
                 </span>
                 <p className="text-xs sm:text-sm text-[#F5F8FF] leading-relaxed">
@@ -2262,7 +2262,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 </p>
               </div>
               <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--color-midnight-bg)]/85 border border-[var(--color-midnight-primary)]/60">
-                <span className="w-7 h-7 rounded-xl bg-[#1769AA] text-white font-black text-xs flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-xl bg-[var(--color-primary)] text-white font-black text-xs flex items-center justify-center shrink-0">
                   2
                 </span>
                 <p className="text-xs sm:text-sm text-[#F5F8FF] leading-relaxed">
@@ -2270,7 +2270,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 </p>
               </div>
               <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--color-midnight-bg)]/85 border border-[var(--color-midnight-primary)]/60">
-                <span className="w-7 h-7 rounded-xl bg-[#1769AA] text-white font-black text-xs flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-xl bg-[var(--color-primary)] text-white font-black text-xs flex items-center justify-center shrink-0">
                   3
                 </span>
                 <p className="text-xs sm:text-sm text-[#F5F8FF] leading-relaxed">
@@ -2287,7 +2287,7 @@ Examine what is visible in front of the camera right now with utmost precision:
           className="space-y-2.5"
         >
           <div className="hidden items-center justify-between px-1">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#1769AA]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
               <SlidersHorizontal className="w-4 h-4" />
               <span>{t('Select Visual Tool', 'اختر أداة الرؤية المتخصصة', 'Choisir l\'outil visuel')}</span>
             </div>
@@ -2311,21 +2311,21 @@ Examine what is visible in front of the camera right now with utmost precision:
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSwitchTool(tool.id)}
-                  className={`min-h-[56px] min-w-0 p-1 sm:p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+                  className={`min-h-[56px] min-w-0 p-1 sm:p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                     isSelected
-                      ? 'bg-[#1769AA]/15 border-[#1769AA] text-[#F5F8FF] shadow-lg shadow-[#1769AA]/20 ring-1 ring-[#1769AA]'
-                      : 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-white hover:border-[#1769AA]/60 hover:bg-[var(--color-midnight-nav)]'
+                      ? 'bg-[var(--color-primary)]/15 border-[var(--color-primary)] text-[#F5F8FF] shadow-lg shadow-[var(--color-primary)]/20 ring-1 ring-[var(--color-primary)]'
+                      : 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-white hover:border-[var(--color-primary)]/60 hover:bg-[var(--color-midnight-nav)]'
                   }`}
                 >
                   <div className="flex items-center justify-center w-full">
                     <div
                       className={`w-7 h-7 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-[#1769AA] text-white' : 'bg-[var(--color-midnight-nav)] text-[#1769AA]'
+                        isSelected ? 'bg-[var(--color-primary)] text-white' : 'bg-[var(--color-midnight-nav)] text-[var(--color-primary)]'
                       }`}
                     >
                       <ToolIcon className="w-4 h-4" />
                     </div>
-                    <span className="hidden text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--color-midnight-bg)] text-[#1769AA] border border-[var(--color-midnight-primary)]/80">
+                    <span className="hidden text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--color-midnight-bg)] text-[var(--color-primary)] border border-[var(--color-midnight-primary)]/80">
                       {tool.keyboardShortcut}
                     </span>
                   </div>
@@ -2362,10 +2362,10 @@ Examine what is visible in front of the camera right now with utmost precision:
                 aria-label={open ? close : label}
                 onClick={toggle}
                 className={`min-h-[96px] p-3 rounded-2xl border-2 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400 ${
-                  open ? 'bg-[#1769AA] border-[#1769AA] text-white shadow-md' : 'bg-[var(--color-midnight-bg)] border-[#1769AA]/50 text-[#F5F8FF] hover:border-[#1769AA]'
+                  open ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white shadow-md' : 'bg-[var(--color-midnight-bg)] border-[var(--color-primary)]/50 text-[#F5F8FF] hover:border-[var(--color-primary)]'
                 }`}
               >
-                <span className={`w-10 h-10 rounded-full flex items-center justify-center ${open ? 'bg-white/20' : 'bg-[#1769AA]/20'}`}>
+                <span className={`w-10 h-10 rounded-full flex items-center justify-center ${open ? 'bg-white/20' : 'bg-[var(--color-primary)]/20'}`}>
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <span className="text-xs font-bold leading-snug">{open ? close : label}</span>
@@ -2390,12 +2390,12 @@ Examine what is visible in front of the camera right now with utmost precision:
             aria-label={t('Item Finder Search', 'البحث عن غرض محدد')}
             className="p-4 sm:p-5 rounded-3xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] shadow-lg space-y-2 text-start"
           >
-            <label htmlFor="target-item-input" className="block text-xs sm:text-sm font-bold text-[#1769AA]">
+            <label htmlFor="target-item-input" className="block text-xs sm:text-sm font-bold text-[var(--color-primary)]">
               {t('What item are you looking for?', 'ما هو الغرض أو الشيء الذي تبحث عنه الآن؟')}
             </label>
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
               <div className="relative flex-1 min-w-[200px]">
-                <Search className="w-4 h-4 text-[#1769AA] absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[var(--color-primary)] absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="target-item-input"
                   type="text"
@@ -2405,7 +2405,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                     'e.g. Keys, wallet, glasses, phone, medication bottle...',
                     'مثال: المفاتيح، المحفظة، النظارة، الهاتف، علبة الدواء...'
                   )}
-                  className="min-h-[48px] w-full ps-9 pe-4 py-2.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] placeholder:text-[#B9CDE3]/50 px-4 py-2.5"
+                  className="min-h-[48px] w-full ps-9 pe-4 py-2.5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary)] placeholder:text-[#B9CDE3]/50 px-4 py-2.5"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       describeScene(companionLang);
@@ -2417,7 +2417,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => describeScene(companionLang)}
                 disabled={status === 'analyzing'}
-                className="px-5 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer disabled:opacity-50 shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer disabled:opacity-50 shrink-0"
               >
                 {t('Search Scene', 'ابحث في المشهد')}
               </button>
@@ -2564,8 +2564,8 @@ Examine what is visible in front of the camera right now with utmost precision:
             const ToolIcon = activeToolConfig.Icon;
             return (
               <div className="absolute top-3 start-3 z-20 pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--color-midnight-bg)]/85 border border-[#1769AA] text-[#F5F8FF] backdrop-blur-md shadow-md">
-                  <ToolIcon className="w-3.5 h-3.5 text-[#1769AA]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--color-midnight-bg)]/85 border border-[var(--color-primary)] text-[#F5F8FF] backdrop-blur-md shadow-md">
+                  <ToolIcon className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                   <span>
                     {companionLang === 'ar'
                       ? activeToolConfig.titleAr
@@ -2578,10 +2578,10 @@ Examine what is visible in front of the camera right now with utmost precision:
             );
           })()}
           {/* Cyan/Teal Corner Viewfinder Brackets */}
-          <div className="absolute top-5 start-5 w-8 h-8 sm:w-10 sm:h-10 border-s-2 border-t-2 border-[#1769AA] rounded-tl-xl pointer-events-none z-10" />
-          <div className="absolute top-5 end-5 w-8 h-8 sm:w-10 sm:h-10 border-e-2 border-t-2 border-[#1769AA] rounded-tr-xl pointer-events-none z-10" />
-          <div className="absolute bottom-5 start-5 w-8 h-8 sm:w-10 sm:h-10 border-s-2 border-b-2 border-[#1769AA] rounded-bl-xl pointer-events-none z-10" />
-          <div className="absolute bottom-5 end-5 w-8 h-8 sm:w-10 sm:h-10 border-e-2 border-b-2 border-[#1769AA] rounded-br-xl pointer-events-none z-10" />
+          <div className="absolute top-5 start-5 w-8 h-8 sm:w-10 sm:h-10 border-s-2 border-t-2 border-[var(--color-primary)] rounded-tl-xl pointer-events-none z-10" />
+          <div className="absolute top-5 end-5 w-8 h-8 sm:w-10 sm:h-10 border-e-2 border-t-2 border-[var(--color-primary)] rounded-tr-xl pointer-events-none z-10" />
+          <div className="absolute bottom-5 start-5 w-8 h-8 sm:w-10 sm:h-10 border-s-2 border-b-2 border-[var(--color-primary)] rounded-bl-xl pointer-events-none z-10" />
+          <div className="absolute bottom-5 end-5 w-8 h-8 sm:w-10 sm:h-10 border-e-2 border-b-2 border-[var(--color-primary)] rounded-br-xl pointer-events-none z-10" />
 
           {/* Real Video Feed when active */}
           <video
@@ -2597,8 +2597,8 @@ Examine what is visible in front of the camera right now with utmost precision:
           {/* Top Overlays when stream is active */}
           {status === 'ready' && streamRef.current && (
             <div className="absolute top-6 end-6 z-20 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-primary)] text-[#1769AA] backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#1769AA] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-primary)] text-[var(--color-primary)] backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse" />
                 <span>{t('Live Camera', 'بث مباشر')}</span>
               </span>
               <button
@@ -2654,7 +2654,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   disabled={(status as string) === 'analyzing'}
                   data-testid="floating-capture-shutter-btn"
                   aria-label={primaryBtnLabel}
-                  className="pointer-events-auto px-7 sm:px-9 py-3.5 min-h-[58px] rounded-full bg-[#1769AA] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-black text-sm sm:text-base shadow-2xl shadow-[#1769AA]/50 flex items-center justify-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-md outline-none focus-visible:ring-4 focus-visible:ring-white disabled:opacity-50"
+                  className="pointer-events-auto px-7 sm:px-9 py-3.5 min-h-[58px] rounded-full bg-[var(--color-primary)] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-black text-sm sm:text-base shadow-2xl shadow-[var(--color-primary)]/50 flex items-center justify-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-md outline-none focus-visible:ring-4 focus-visible:ring-white disabled:opacity-50"
                 >
                   <ToolIcon className="w-5 h-5 fill-current" />
                   <span>{primaryBtnLabel}</span>
@@ -2667,7 +2667,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   data-testid="floating-upload-btn"
                   aria-label={uploadBtnLabel}
                   title={uploadBtnLabel}
-                  className="pointer-events-auto p-3.5 min-h-[50px] min-w-[50px] rounded-full bg-[var(--color-midnight-bg)]/85 hover:bg-[var(--color-midnight-bg)] text-[#1769AA] hover:text-white border border-[var(--color-midnight-primary)] hover:border-[#1769AA] shadow-xl flex items-center justify-center transition-all cursor-pointer backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="pointer-events-auto p-3.5 min-h-[50px] min-w-[50px] rounded-full bg-[var(--color-midnight-bg)]/85 hover:bg-[var(--color-midnight-bg)] text-[var(--color-primary)] hover:text-white border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] shadow-xl flex items-center justify-center transition-all cursor-pointer backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 >
                   <Upload className="w-5 h-5" />
                 </button>
@@ -2702,7 +2702,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               <div className="relative z-10 flex flex-col items-center justify-center p-6 pt-14 text-center space-y-4 max-w-lg">
                 {status === 'starting-camera' ? (
                   <>
-                    <Loader2 className="w-12 h-12 text-[#1769AA] animate-spin" />
+                    <Loader2 className="w-12 h-12 text-[var(--color-primary)] animate-spin" />
                     <p className="text-[#F5F8FF] font-bold text-sm sm:text-base">
                       {t('Starting camera stream...', 'جاري تشغيل الكاميرا...')}
                     </p>
@@ -2713,14 +2713,14 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => startCamera()}
-                        className="px-4 py-2 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
                       >
                         {t('Retry Camera', 'إعادة محاولة الكاميرا')}
                       </button>
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-4 py-2 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[#1769AA] transition-all cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[var(--color-primary)] transition-all cursor-pointer"
                       >
                         {uploadBtnLabel}
                       </button>
@@ -2744,7 +2744,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => startCamera()}
-                        className="px-5 py-2.5 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
                       >
                         <Camera className="w-4 h-4" />
                         <span>{openCamBtnLabel}</span>
@@ -2752,9 +2752,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[#1769AA] transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[var(--color-primary)] transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <Upload className="w-4 h-4 text-[#1769AA]" />
+                        <Upload className="w-4 h-4 text-[var(--color-primary)]" />
                         <span>{uploadBtnLabel}</span>
                       </button>
                     </div>
@@ -2777,7 +2777,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => startCamera()}
-                        className="px-5 py-2.5 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
                       >
                         <Camera className="w-4 h-4" />
                         <span>{openCamBtnLabel}</span>
@@ -2785,9 +2785,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[#1769AA] transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[var(--color-primary)] transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <Upload className="w-4 h-4 text-[#1769AA]" />
+                        <Upload className="w-4 h-4 text-[var(--color-primary)]" />
                         <span>{uploadBtnLabel}</span>
                       </button>
                     </div>
@@ -2810,7 +2810,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-5 py-2.5 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
                       >
                         <Upload className="w-4 h-4 text-[var(--color-midnight-bg)]" />
                         <span>{uploadBtnLabel}</span>
@@ -2841,7 +2841,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => startCamera()}
-                        className="px-5 py-2.5 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
                       >
                         <Camera className="w-4 h-4" />
                         <span>{openCamBtnLabel}</span>
@@ -2849,9 +2849,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[#1769AA] transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[var(--color-primary)] transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <Upload className="w-4 h-4 text-[#1769AA]" />
+                        <Upload className="w-4 h-4 text-[var(--color-primary)]" />
                         <span>{uploadBtnLabel}</span>
                       </button>
                     </div>
@@ -2874,7 +2874,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => startCamera()}
-                        className="px-5 py-2.5 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer flex items-center gap-2"
                       >
                         <Camera className="w-4 h-4" />
                         <span>{t('Retry Camera', 'إعادة محاولة الكاميرا')}</span>
@@ -2882,16 +2882,16 @@ Examine what is visible in front of the camera right now with utmost precision:
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[#1769AA] transition-all cursor-pointer flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] font-bold text-xs hover:border-[var(--color-primary)] transition-all cursor-pointer flex items-center gap-2"
                       >
-                        <Upload className="w-4 h-4 text-[#1769AA]" />
+                        <Upload className="w-4 h-4 text-[var(--color-primary)]" />
                         <span>{uploadBtnLabel}</span>
                       </button>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="w-16 h-16 rounded-2xl bg-[#0878BD]/25 border-2 border-[#1769AA] flex items-center justify-center text-[#1769AA] shadow-lg shadow-[#1769AA]/20">
+                    <div className="w-16 h-16 rounded-2xl bg-[#0878BD]/25 border-2 border-[var(--color-primary)] flex items-center justify-center text-[var(--color-primary)] shadow-lg shadow-[var(--color-primary)]/20">
                       <ToolIcon className="w-8 h-8" />
                     </div>
 
@@ -2909,7 +2909,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                         type="button"
                         onClick={() => startCamera()}
                         aria-label={openCamBtnLabel}
-                        className="px-6 py-3 min-h-[48px] rounded-xl bg-[#1769AA] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-bold text-sm flex items-center gap-2.5 shadow-xl shadow-[#1769AA]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-white"
+                        className="px-6 py-3 min-h-[48px] rounded-xl bg-[var(--color-primary)] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-bold text-sm flex items-center gap-2.5 shadow-xl shadow-[var(--color-primary)]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-white"
                       >
                         <Camera className="w-5 h-5" />
                         <span>{openCamBtnLabel}</span>
@@ -2919,9 +2919,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         aria-label={uploadBtnLabel}
-                        className="px-5 py-3 min-h-[48px] rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                        className="px-5 py-3 min-h-[48px] rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                       >
-                        <Upload className="w-4 h-4 text-[#1769AA]" />
+                        <Upload className="w-4 h-4 text-[var(--color-primary)]" />
                         <span>{uploadBtnLabel}</span>
                       </button>
 
@@ -2929,9 +2929,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                         type="button"
                         onClick={() => playDemoSample(companionLang, activeTool)}
                         aria-label={t('Test Audio', 'تجربة الصوت')}
-                        className="px-4 py-3 min-h-[48px] rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-[#F5F8FF] font-bold text-xs flex items-center gap-2 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                        className="px-4 py-3 min-h-[48px] rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-[#F5F8FF] font-bold text-xs flex items-center gap-2 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                       >
-                        <Volume2 className="w-4 h-4 text-[#1769AA]" />
+                        <Volume2 className="w-4 h-4 text-[var(--color-primary)]" />
                         <span>{t('Test Audio', 'تجربة الصوت')}</span>
                       </button>
                     </div>
@@ -2944,7 +2944,7 @@ Examine what is visible in front of the camera right now with utmost precision:
           {/* Analyzing Overlay Spinner */}
           {status === 'analyzing' && (
             <div className="absolute inset-0 bg-[var(--color-midnight-bg)]/85 backdrop-blur-xs flex flex-col items-center justify-center z-30 space-y-3 p-4">
-              <Loader2 className="w-12 h-12 text-[#1769AA] animate-spin" />
+              <Loader2 className="w-12 h-12 text-[var(--color-primary)] animate-spin" />
               <p className="text-[#F5F8FF] font-bold text-sm sm:text-base animate-pulse">
                 {announce || t('Analyzing scene in front of you...', 'بحلل اللي قدامك في الكاميرا...')}
               </p>
@@ -2965,7 +2965,7 @@ Examine what is visible in front of the camera right now with utmost precision:
           <button
             type="button"
             onClick={() => speak(companionLang === 'ar' ? SAFETY_DISCLAIMER_AR : L(SAFETY_DISCLAIMER_EN), companionLang)}
-            className="px-3.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[var(--color-midnight-primary)] hover:bg-[#1769AA] text-white hover:text-[var(--color-midnight-bg)] font-bold text-xs whitespace-nowrap cursor-pointer transition-all shrink-0"
+            className="px-3.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[var(--color-midnight-primary)] hover:bg-[var(--color-primary)] text-white hover:text-[var(--color-midnight-bg)] font-bold text-xs whitespace-nowrap cursor-pointer transition-all shrink-0"
             aria-label={companionLang === 'ar' ? 'قراءة تنبيه الأمان بصوت عالٍ' : L('Read safety notice aloud')}
           >
             <Volume2 className="w-4 h-4 sm:hidden" aria-hidden="true" />
@@ -3008,9 +3008,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={isCamStreaming ? stopCamera : () => startCamera()}
                 aria-label={isCamStreaming ? t('Stop Camera', 'إيقاف الكاميرا') : openCamBtnLabel}
-                className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <Camera className={`w-4 h-4 ${isCamStreaming ? 'text-emerald-400' : 'text-[#1769AA]'}`} />
+                <Camera className={`w-4 h-4 ${isCamStreaming ? 'text-emerald-400' : 'text-[var(--color-primary)]'}`} />
                 <span>{isCamStreaming ? t('Stop Camera', 'إيقاف الكاميرا') : openCamBtnLabel}</span>
               </button>
 
@@ -3020,7 +3020,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 onClick={() => describeScene(companionLang)}
                 disabled={status === 'analyzing'}
                 aria-label={primaryBtnLabel}
-                className="px-8 sm:px-10 py-3.5 min-h-[58px] rounded-full bg-[#1769AA] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-black text-sm sm:text-base shadow-xl shadow-[#1769AA]/30 flex items-center justify-center gap-3 transition-all hover:scale-105 active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:pointer-events-none"
+                className="px-8 sm:px-10 py-3.5 min-h-[58px] rounded-full bg-[var(--color-primary)] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-black text-sm sm:text-base shadow-xl shadow-[var(--color-primary)]/30 flex items-center justify-center gap-3 transition-all hover:scale-105 active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:pointer-events-none"
               >
                 <PrimaryToolIcon className="w-5 h-5 fill-current" />
                 <span>{primaryBtnLabel}</span>
@@ -3032,9 +3032,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 aria-label={uploadBtnLabel}
-                className="hidden px-6 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="hidden px-6 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <Upload className="w-4 h-4 text-[#1769AA]" />
+                <Upload className="w-4 h-4 text-[var(--color-primary)]" />
                 <span>{uploadBtnLabel}</span>
               </button>
 
@@ -3047,9 +3047,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                     describeScene(companionLang, undefined, undefined, false, 'currency');
                   }}
                   aria-label={t('Identify Banknote / Cash', 'فحص وقراءة العملة')}
-                  className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 >
-                  <Banknote className="w-4 h-4 text-[#1769AA]" />
+                  <Banknote className="w-4 h-4 text-[var(--color-primary)]" />
                   <span>{t('Cash Reader', 'قارئ العملات')}</span>
                 </button>
               ) : (
@@ -3060,9 +3060,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                     describeScene(companionLang, undefined, undefined, false, 'scene');
                   }}
                   aria-label={t('What is in front of me now? Analyze camera scene', 'ماذا أمامي الآن؟ فحص المشهد')}
-                  className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 >
-                  <Eye className="w-4 h-4 text-[#1769AA]" />
+                  <Eye className="w-4 h-4 text-[var(--color-primary)]" />
                   <span>{t('Scene Assistant', 'المساعد البصري')}</span>
                 </button>
               )}
@@ -3075,9 +3075,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                   describeScene(companionLang, undefined, 'read', false, 'read');
                 }}
                 aria-label={t('Read printed text or signs aloud', 'قراءة النص واللافتات بصوت مسموع')}
-                className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <FileText className="w-4 h-4 text-[#1769AA]" />
+                <FileText className="w-4 h-4 text-[var(--color-primary)]" />
                 <span>{t('Read Text', 'قراءة النص')}</span>
               </button>
 
@@ -3087,9 +3087,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                 onClick={() => { stopCamera(); setPageReaderOpen(true); }}
                 aria-label={t('Guided page scanner: photograph book pages and hear them read', 'تصوير صفحات كتاب بتوجيه صوتي وقراءتها')}
                 data-testid="guided-reader-open"
-                className="px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <FileText className="w-4 h-4 text-[#1769AA]" />
+                <FileText className="w-4 h-4 text-[var(--color-primary)]" />
                 <span>{t('Guided Page Scanner', 'تصوير صفحات بتوجيه صوتي')}</span>
               </button>
 
@@ -3098,9 +3098,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => playDemoSample(companionLang, activeTool)}
                 aria-label={t('Test spoken voice audio sample', 'تجربة الصوت وعينة وصف حية')}
-                className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="hidden px-5 py-3 min-h-[46px] rounded-full bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-midnight-bg)] text-[#F5F8FF] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <Volume2 className="w-4 h-4 text-[#1769AA]" />
+                <Volume2 className="w-4 h-4 text-[var(--color-primary)]" />
                 <span>{t('Test Audio', 'تجربة الصوت')}</span>
               </button>
             </section>
@@ -3119,7 +3119,7 @@ Examine what is visible in front of the camera right now with utmost precision:
         >
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--color-midnight-primary)]/50">
-            <div className="flex items-center gap-2.5 text-[#1769AA]">
+            <div className="flex items-center gap-2.5 text-[var(--color-primary)]">
               <Sparkles className="w-4 h-4" />
               <h2 className="text-base sm:text-lg font-bold text-[#F5F8FF]">
                 {t('Latest Result', 'آخر نتيجة')}
@@ -3136,8 +3136,8 @@ Examine what is visible in front of the camera right now with utmost precision:
                       : observationType === 'uncertain'
                       ? 'bg-sky-500/15 border-sky-400/70 text-sky-300'
                       : observationType === 'previous'
-                      ? 'bg-[#1769AA]/15 border-[#1769AA]/40 text-[#1769AA]'
-                      : 'bg-[#1769AA]/15 border-[#1769AA]/40 text-[#1769AA]'
+                      ? 'bg-[var(--color-primary)]/15 border-[var(--color-primary)]/40 text-[var(--color-primary)]'
+                      : 'bg-[var(--color-primary)]/15 border-[var(--color-primary)]/40 text-[var(--color-primary)]'
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-current" />
@@ -3177,7 +3177,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <Camera className="w-10 h-10 text-[#1769AA]/60" />
+                    <Camera className="w-10 h-10 text-[var(--color-primary)]/60" />
                   )}
                 </div>
 
@@ -3206,7 +3206,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       onClick={() => describeScene(companionLang, lastSnapshot)}
                       disabled={status === 'analyzing'}
                       aria-label={t('Retry analysis on this image', 'إعادة فحص هذه اللقطة')}
-                      className="px-4 py-2.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-[#1769AA] hover:text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 disabled:opacity-50"
+                      className="px-4 py-2.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-[var(--color-primary)] hover:text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 disabled:opacity-50"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>{t('Retry Analysis', 'إعادة الفحص')}</span>
@@ -3222,9 +3222,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                         ? t('Stop speech readout', 'إيقاف الصوت')
                         : t('Listen to description aloud', 'استمع للوصف')
                     }
-                    className="px-5 py-2.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-[#F5F8FF] hover:text-[#1769AA] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                    className="px-5 py-2.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-[#F5F8FF] hover:text-[var(--color-primary)] font-bold text-xs sm:text-sm flex items-center gap-2.5 transition-all shadow-md active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#1769AA] text-white flex items-center justify-center font-bold">
+                    <div className="w-7 h-7 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center font-bold">
                       {isSpeaking ? (
                         <span className="w-2.5 h-2.5 bg-[var(--color-midnight-bg)] rounded-xs" />
                       ) : (
@@ -3239,7 +3239,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                     onClick={openSaveDialog}
                     aria-label={t('Remember this scene as a memory', 'حفظ هذا المشهد في الذاكرة')}
                     title={t('Save to Memory', 'حفظ')}
-                    className="p-2.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-[#1769AA] hover:border-[#1769AA] transition-all cursor-pointer"
+                    className="p-2.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#B9CDE3] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-all cursor-pointer"
                   >
                     <BookmarkPlus className="w-4 h-4" />
                   </button>
@@ -3252,12 +3252,12 @@ Examine what is visible in front of the camera right now with utmost precision:
                   type="button"
                   onClick={compareWithPreviousScene}
                   disabled={isComparingScene || !lastSnapshot}
-                  className="px-4 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-[#F5F8FF] hover:text-[#1769AA] text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-[#F5F8FF] hover:text-[var(--color-primary)] text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isComparingScene ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1769AA]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--color-primary)]" />
                   ) : (
-                    <RefreshCw className="w-3.5 h-3.5 text-[#1769AA]" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                   )}
                   <span>{t('Compare with Previous Scene', 'مقارنة مع المشهد السابق')}</span>
                 </button>
@@ -3267,8 +3267,8 @@ Examine what is visible in front of the camera right now with utmost precision:
                   onClick={() => setShowFollowUp((prev) => !prev)}
                   className={`px-4 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                     showFollowUp
-                      ? 'bg-[#1769AA] text-white border-[#1769AA]'
-                      : 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-primary)] text-[#F5F8FF] hover:border-[#1769AA]'
+                      ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)]'
+                      : 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-primary)] text-[#F5F8FF] hover:border-[var(--color-primary)]'
                   }`}
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
@@ -3280,7 +3280,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               {activeTool === 'read' && lastDescription && (
                 <div className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
                       <FileText className="w-4 h-4" />
                       <span>{t('Extracted Text Content', 'النص المستخرج من الصورة')}</span>
                     </div>
@@ -3293,7 +3293,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                         const msg = companionLang === 'ar' ? 'تم نسخ النص إلى الحافظة.' : L('Text copied to clipboard.');
                         setAnnounce(msg);
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-xs font-bold text-[#F5F8FF] flex items-center gap-1.5 transition-all cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-xs font-bold text-[#F5F8FF] flex items-center gap-1.5 transition-all cursor-pointer"
                     >
                       {copiedText ? (
                         <>
@@ -3302,7 +3302,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5 text-[#1769AA]" />
+                          <Copy className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                           <span>{t('Copy Text', 'نسخ النص')}</span>
                         </>
                       )}
@@ -3322,12 +3322,12 @@ Examine what is visible in front of the camera right now with utmost precision:
                   className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-3 text-start"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/60">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
                       <ScanLine className="w-4 h-4" />
                       <span>{t('Barcode & Product Label Scanner', 'ماسح الباركود وملصق المنتج')}</span>
                     </div>
                     {currentBarcodeResult.barcodeValue && (
-                      <span className="px-3 py-1 rounded-full bg-[#1769AA]/15 border border-[#1769AA] text-[#1769AA] text-xs font-mono font-bold">
+                      <span className="px-3 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-primary)] text-[var(--color-primary)] text-xs font-mono font-bold">
                         {currentBarcodeResult.barcodeFormat || 'Code'}: {currentBarcodeResult.barcodeValue}
                       </span>
                     )}
@@ -3344,14 +3344,14 @@ Examine what is visible in front of the camera right now with utmost precision:
                   )}
                   {currentBarcodeResult.interpretation && (
                     <div className="text-xs text-[#B9CDE3] pt-1">
-                      <span className="text-xs text-[#1769AA] font-bold block">
+                      <span className="text-xs text-[var(--color-primary)] font-bold block">
                         {t('AI Product Interpretation:', 'البيان التقديري للمنتج:')}
                       </span>
                       <p className="text-[#F5F8FF]/90">{currentBarcodeResult.interpretation}</p>
                     </div>
                   )}
                   <div className="p-2.5 rounded-xl bg-[var(--color-midnight-bg)]/60 border border-[var(--color-midnight-primary)]/40 text-xs text-[#B9CDE3] flex items-start gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#1769AA] shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5" />
                     <span>
                       {companionLang === 'ar'
                         ? currentBarcodeResult.databaseDisclaimerAr
@@ -3369,7 +3369,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-3 text-start"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/60">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
                       <Calendar className="w-4 h-4" />
                       <span>{t('Expiry & Production Date Reader', 'فاحص تاريخ الصلاحية والإنتاج')}</span>
                     </div>
@@ -3398,7 +3398,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                     </div>
                     <div className="p-2.5 rounded-xl bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-primary)]/50">
                       <span className="text-[#B9CDE3] block text-xs">{t('Batch / LOT #', 'رقم التشغيلة')}</span>
-                      <span className="font-mono font-bold text-[#1769AA]">
+                      <span className="font-mono font-bold text-[var(--color-primary)]">
                         {currentExpiryResult.batchNumber || t('N/A', 'غير مسجل')}
                       </span>
                     </div>
@@ -3432,11 +3432,11 @@ Examine what is visible in front of the camera right now with utmost precision:
                   className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-3 text-start"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/60">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
                       <Palette className="w-4 h-4" />
                       <span>{t('Color & Pattern Detector', 'كاشف الألوان والأنماط')}</span>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#1769AA]/15 border border-[#1769AA] text-[#1769AA] text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-primary)] text-[var(--color-primary)] text-xs font-bold">
                       {companionLang === 'ar'
                         ? currentColorPatternResult.patternLabelAr
                         : currentColorPatternResult.patternLabelEn}
@@ -3483,12 +3483,12 @@ Examine what is visible in front of the camera right now with utmost precision:
                   className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-3 text-start"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/60">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
                       <Sparkles className="w-4 h-4" />
                       <span>{t('Clothing Assistant & Outfit Matcher', 'مساعد الملابس وتنسيق الإطلالة')}</span>
                     </div>
                     {currentClothingResult.items.length > 0 && (
-                      <span className="px-3 py-1 rounded-full bg-[#1769AA]/15 border border-[#1769AA] text-[#1769AA] text-xs font-bold">
+                      <span className="px-3 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-primary)] text-[var(--color-primary)] text-xs font-bold">
                         {currentClothingResult.items.length} {t('Garments', 'قطع')}
                       </span>
                     )}
@@ -3522,7 +3522,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   )}
                   {currentClothingResult.pairingSuggestionsAr.length > 0 && (
                     <div className="p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-xs space-y-1">
-                      <span className="text-xs text-[#1769AA] font-bold block">
+                      <span className="text-xs text-[var(--color-primary)] font-bold block">
                         {t('Harmonious Outfit Suggestions:', 'اقتراحات التنسيق المتناسق:')}
                       </span>
                       <p className="text-[#F5F8FF]/90">
@@ -3543,16 +3543,16 @@ Examine what is visible in front of the camera right now with utmost precision:
                   className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-3 text-start"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/60">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
                       <FileText className="w-4 h-4" />
                       <span>{t('Structured Document Understanding', 'فهم بنية المستند والبيانات')}</span>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#1769AA]/15 border border-[#1769AA] text-[#1769AA] text-xs font-bold uppercase">
+                    <span className="px-3 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-primary)] text-[var(--color-primary)] text-xs font-bold uppercase">
                       {currentDocumentResult.documentType.replace('_', ' ')}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-xs space-y-1">
-                    <span className="text-xs text-[#1769AA] font-bold block">
+                    <span className="text-xs text-[var(--color-primary)] font-bold block">
                       {t('Spoken Summary:', 'الملخص الصوتي:')}
                     </span>
                     <p className="text-[#F5F8FF] leading-relaxed">
@@ -3591,7 +3591,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       {currentDocumentResult.headings.map((h, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#1769AA] font-bold text-xs"
+                          className="px-2.5 py-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[var(--color-primary)] font-bold text-xs"
                         >
                           {h}
                         </span>
@@ -3616,10 +3616,10 @@ Examine what is visible in front of the camera right now with utmost precision:
                 <div
                   role="region"
                   aria-label={t('Scene Comparison Result', 'نتيجة مقارنة المشهدين')}
-                  className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border-2 border-[#1769AA]/80 space-y-2.5 text-start"
+                  className="p-4 rounded-2xl bg-[var(--color-midnight-bg)] border-2 border-[var(--color-primary)]/80 space-y-2.5 text-start"
                 >
                   <div className="flex items-center justify-between pb-1 border-b border-[var(--color-midnight-primary)]">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
                       <RefreshCw className="w-4 h-4" />
                       <span>{t('Scene Differences Detected', 'الفروق والتغيرات المكتشفة في المشهد')}</span>
                     </div>
@@ -3642,7 +3642,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                         rate: speechRate,
                       })
                     }
-                    className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#1769AA] hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[var(--color-primary)] hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
                     <span>{t('Listen to Comparison', 'استمع للمقارنة')}</span>
@@ -3659,7 +3659,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   className="p-4 sm:p-5 rounded-2xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] space-y-3.5 text-start"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1769AA]">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)]">
                       <MessageSquare className="w-4 h-4" />
                       <span>{t('Ask about this scene', 'محادثة واستفسار عن هذه اللقطة')}</span>
                     </div>
@@ -3685,7 +3685,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                         type="button"
                         onClick={() => handleAskFollowUp(preset)}
                         disabled={isAnsweringFollowUp}
-                        className="px-3 py-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-xs text-[#B9CDE3] hover:text-white transition-all cursor-pointer disabled:opacity-50"
+                        className="px-3 py-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-xs text-[#B9CDE3] hover:text-white transition-all cursor-pointer disabled:opacity-50"
                       >
                         {preset}
                       </button>
@@ -3720,7 +3720,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       value={followUpQuestion}
                       onChange={(e) => setFollowUpQuestion(e.target.value)}
                       placeholder={t('Type your question about this image...', 'اكتب سؤالك عن هذه الصورة...')}
-                      className="min-h-[48px] flex-1 px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA]"
+                      className="min-h-[48px] flex-1 px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary)]"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                           handleAskFollowUp();
@@ -3731,7 +3731,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                       type="button"
                       onClick={() => handleAskFollowUp()}
                       disabled={isAnsweringFollowUp || !followUpQuestion.trim()}
-                      className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                      className="px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[#0878BD] text-[var(--color-midnight-bg)] hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                     >
                       {isAnsweringFollowUp ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -3746,7 +3746,7 @@ Examine what is visible in front of the camera right now with utmost precision:
             </div>
           ) : (
             <div className="p-8 sm:p-12 text-center rounded-2xl bg-white border border-slate-300 shadow-sm dark:bg-[var(--color-midnight-bg)]/50 dark:border-dashed dark:border-[var(--color-midnight-primary)] space-y-2">
-              <Eye className="w-8 h-8 text-[#1769AA] mx-auto opacity-75" />
+              <Eye className="w-8 h-8 text-[var(--color-primary)] mx-auto opacity-75" />
               <h3 className="text-sm sm:text-base font-bold text-[#F5F8FF]">
                 {t('No scene analyzed yet', 'لم يتم إجراء أي تحليل بعد')}
               </h3>
@@ -3767,12 +3767,12 @@ Examine what is visible in front of the camera right now with utmost precision:
           className="p-5 sm:p-6 md:p-7 rounded-3xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] shadow-xl space-y-4 text-start"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[var(--color-midnight-primary)]/50">
-            <div className="flex items-center gap-2 text-[#1769AA]">
+            <div className="flex items-center gap-2 text-[var(--color-primary)]">
               <BookmarkPlus className="w-5 h-5" />
               <h2 className="text-base sm:text-lg font-bold text-[#F5F8FF]">
                 {t('Saved Memories & Places', 'ذاكرة الأماكن والمقتنيات المحفوظة')}
               </h2>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-midnight-bg)] text-[#1769AA] border border-[var(--color-midnight-primary)]">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-midnight-bg)] text-[var(--color-primary)] border border-[var(--color-midnight-primary)]">
                 {filteredMemories.length}
               </span>
             </div>
@@ -3782,9 +3782,9 @@ Examine what is visible in front of the camera right now with utmost precision:
                 type="button"
                 onClick={() => setShowSpatialMemory(true)}
                 data-testid="open-spatial-memory-btn"
-                className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA] text-[#F5F8FF] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)] text-[#F5F8FF] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
               >
-                <Compass className="w-3.5 h-3.5 text-[#1769AA]" />
+                <Compass className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                 <span>{t('Spatial Map', 'المسار المكاني')}</span>
               </button>
 
@@ -3797,14 +3797,14 @@ Examine what is visible in front of the camera right now with utmost precision:
           {/* Search across all saved memories (category filter chips removed per Esraa 49718106) */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-              <Search className="w-3.5 h-3.5 text-[#1769AA] absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[var(--color-primary)] absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={memorySearchQuery}
                 onChange={(e) => setMemorySearchQuery(e.target.value)}
                 placeholder={t('Search saved memories...', 'البحث في الذاكرة...')}
                 aria-label={t('Search saved memories', 'البحث في الذاكرة المحفوظة')}
-                className="min-h-[48px] w-full ps-8 pe-3 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                className="min-h-[48px] w-full ps-8 pe-3 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary)] px-4 py-2.5"
               />
             </div>
 
@@ -3826,12 +3826,12 @@ Examine what is visible in front of the camera right now with utmost precision:
               {filteredMemories.map((mem) => (
                 <div
                   key={mem.id}
-                  className="p-3.5 rounded-2xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[#1769AA]/60 transition-all space-y-2.5 flex flex-col justify-between"
+                  className="p-3.5 rounded-2xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] hover:border-[var(--color-primary)]/60 transition-all space-y-2.5 flex flex-col justify-between"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 truncate">
-                        <span className="w-6 h-6 rounded-xl bg-[#1769AA]/15 text-[#1769AA] flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-xl bg-[var(--color-primary)]/15 text-[var(--color-primary)] flex items-center justify-center shrink-0">
                           {mem.memoryType === 'person' ? (
                             <Users className="w-3.5 h-3.5" />
                           ) : (
@@ -3861,7 +3861,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                         })
                       }
                       aria-label={`${t('Listen to', 'استمع إلى')} ${mem.label}`}
-                      className="px-3 py-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#1769AA] hover:text-white hover:border-[#1769AA] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                      className="px-3 py-1 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                     >
                       <Volume2 className="w-3 h-3" />
                       <span>{t('Listen', 'استمع')}</span>
@@ -3905,7 +3905,7 @@ Examine what is visible in front of the camera right now with utmost precision:
         >
           <div className="w-full max-w-lg bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] rounded-3xl p-6 space-y-4 shadow-2xl text-start">
             <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/50">
-              <div className="flex items-center gap-2 text-[#1769AA]">
+              <div className="flex items-center gap-2 text-[var(--color-primary)]">
                 <HelpCircle className="w-5 h-5" />
                 <h3 id="shortcuts-modal-title" className="text-base sm:text-lg font-bold text-[#F5F8FF]">
                   {t('Keyboard Shortcuts Cheatsheet', 'دليل اختصارات لوحة المفاتيح')}
@@ -3940,7 +3940,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   <span className="text-xs text-[#F5F8FF] font-medium">
                     {companionLang === 'ar' ? shortcut.titleAr : L(shortcut.titleEn)}
                   </span>
-                  <kbd className="px-2 py-1 rounded bg-[var(--color-midnight-nav)] border border-[#1769AA]/40 text-[#1769AA] font-mono text-xs font-bold">
+                  <kbd className="px-2 py-1 rounded bg-[var(--color-midnight-nav)] border border-[var(--color-primary)]/40 text-[var(--color-primary)] font-mono text-xs font-bold">
                     {shortcut.key}
                   </kbd>
                 </div>
@@ -3951,7 +3951,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               <button
                 type="button"
                 onClick={() => setShowShortcutsModal(false)}
-                className="px-5 py-2 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
               >
                 {t('Close', 'إغلاق')}
               </button>
@@ -3970,7 +3970,7 @@ Examine what is visible in front of the camera right now with utmost precision:
         >
           <div className="w-full max-w-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] rounded-3xl p-6 space-y-4 shadow-2xl text-start">
             <div className="flex items-center justify-between pb-2 border-b border-[var(--color-midnight-primary)]/50">
-              <div className="flex items-center gap-2 text-[#1769AA]">
+              <div className="flex items-center gap-2 text-[var(--color-primary)]">
                 <Compass className="w-5 h-5" />
                 <h3 id="spatial-modal-title" className="text-base sm:text-lg font-bold text-[#F5F8FF]">
                   {t('Spatial Memory & Trajectory Navigator', 'خريطة المسار المكاني والذاكرة المكانية')}
@@ -4000,7 +4000,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                   value={spatialQueryInput}
                   onChange={(e) => setSpatialQueryInput(e.target.value)}
                   placeholder={t('e.g. Where did I leave my keys?', 'مثال: أين تركت مفاتيحي أو نظارتي؟')}
-                  className="min-h-[48px] flex-1 px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA]"
+                  className="min-h-[48px] flex-1 px-4 py-2.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary)]"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && profile?.uid) {
                       const res = querySpatialMemory(profile.uid, spatialQueryInput, companionLang === 'ar' ? 'ar' : 'en');
@@ -4020,15 +4020,15 @@ Examine what is visible in front of the camera right now with utmost precision:
                         speak(res.message, companionLang === 'ar' ? 'Arabic' : companionLang === 'fr' ? 'French' : 'English', { rate: speechRate });
                     }
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
                 >
                   {t('Query', 'استعلام')}
                 </button>
               </div>
 
               {spatialQueryResult && (
-                <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[#1769AA]/40 space-y-1.5">
-                  <span className="text-xs font-bold text-[#1769AA]">
+                <div className="p-3.5 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-primary)]/40 space-y-1.5">
+                  <span className="text-xs font-bold text-[var(--color-primary)]">
                     {t('Spatial Engine Answer:', 'إجابة محرك الذاكرة المكانية:')}
                   </span>
                   <p className="text-xs text-[#F5F8FF] leading-relaxed">{spatialQueryResult}</p>
@@ -4068,7 +4068,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               <button
                 type="button"
                 onClick={() => setShowSpatialMemory(false)}
-                className="px-5 py-2 rounded-xl bg-[#1769AA] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[var(--color-primary)] text-white font-bold text-xs hover:bg-[#0878BD] hover:text-white transition-all cursor-pointer"
               >
                 {t('Close', 'إغلاق')}
               </button>
@@ -4094,7 +4094,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 role="tab"
                 aria-selected={!isSavingPerson}
                 onClick={() => setIsSavingPerson(false)}
-                className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none ${
+                className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none ${
                   !isSavingPerson ? 'bg-[#0878BD] text-white shadow' : 'text-[#B9CDE3] hover:text-white'
                 }`}
               >
@@ -4105,7 +4105,7 @@ Examine what is visible in front of the camera right now with utmost precision:
                 role="tab"
                 aria-selected={isSavingPerson}
                 onClick={() => setIsSavingPerson(true)}
-                className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none ${
+                className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:outline-none ${
                   isSavingPerson ? 'bg-[#0878BD] text-white shadow' : 'text-[#B9CDE3] hover:text-white'
                 }`}
               >
@@ -4119,7 +4119,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               onChange={(e) => setLabelInput(e.target.value)}
               placeholder={t('e.g. My study desk, Front door key...', 'مثال: مكتبي، مفاتيح الشقة...')}
               aria-label={companionLang === 'ar' ? (isSavingPerson ? 'اسم الشخص أو الصديق' : 'اسم المكان أو الشيء') : (isSavingPerson ? 'Person or friend name' : 'Object or location label')}
-              className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#1769AA]"
+              className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[var(--color-midnight-nav)] border border-[var(--color-midnight-primary)] text-[#F5F8FF] text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary)]"
               autoFocus
             />
             <div className="flex justify-end gap-2 pt-2">
@@ -4133,7 +4133,7 @@ Examine what is visible in front of the camera right now with utmost precision:
               <button
                 type="button"
                 onClick={saveMemory}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#1769AA] text-white hover:bg-[#0878BD] hover:text-white transition-colors"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-[var(--color-primary)] text-white hover:bg-[#0878BD] hover:text-white transition-colors"
               >
                 {t('Save', 'حفظ')}
               </button>

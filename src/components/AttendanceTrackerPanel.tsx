@@ -101,7 +101,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
     return (
       <div className={`p-6 rounded-3xl border ${cardCls}`} data-testid="attendance-signin-note">
         <div className="flex items-center gap-2 mb-2">
-          <CalendarCheck className="w-5 h-5 text-[#4B9FE1]" aria-hidden="true" />
+          <CalendarCheck className="w-5 h-5 text-[var(--color-primary-soft)]" aria-hidden="true" />
           <h3 className={`text-sm font-black ${textCls}`}>
             {isArabic ? 'متتبع الحضور والغياب' : L('Attendance tracker')}
           </h3>
@@ -120,7 +120,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
       {/* Add subject */}
       <div className={`p-5 rounded-3xl border space-y-3 ${cardCls}`}>
         <div className="flex items-center gap-2">
-          <Plus className="w-5 h-5 text-[#4B9FE1]" aria-hidden="true" />
+          <Plus className="w-5 h-5 text-[var(--color-primary-soft)]" aria-hidden="true" />
           <h3 className={`text-sm font-black ${textCls}`}>
             {isArabic ? 'إضافة مادة' : L('Add a subject')}
           </h3>
@@ -165,7 +165,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
           type="button"
           onClick={addSubject}
           disabled={busy || !newName.trim()}
-          className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
         >
           {isArabic ? 'أضف المادة' : L('Add subject')}
         </button>

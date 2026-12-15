@@ -207,7 +207,7 @@ export default function ChatContextPanel({
             </div>
             <div className="w-full bg-[var(--color-midnight-bg)] rounded-full h-2 overflow-hidden border border-[var(--color-midnight-border)]/50">
               <div 
-                className="h-full bg-gradient-to-r from-[var(--color-midnight-border)] via-[#1769AA] to-[#0A96A5] rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[var(--color-midnight-border)] via-[var(--color-primary)] to-[#0A96A5] rounded-full transition-all duration-500"
                 style={{ width: `${Math.max(curriculumMastery, 2)}%` }}
               />
             </div>

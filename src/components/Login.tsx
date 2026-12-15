@@ -341,7 +341,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
 
   return (
     <div
-      className="min-h-screen bg-slate-50 dark:bg-[var(--color-midnight-bg)] text-slate-900 dark:text-[#F8FAFC] flex flex-col items-center justify-between p-3 sm:p-6 font-sans relative selection:bg-[#1769AA]/50 selection:text-white"
+      className="min-h-screen bg-slate-50 dark:bg-[var(--color-midnight-bg)] text-slate-900 dark:text-[#F8FAFC] flex flex-col items-center justify-between p-3 sm:p-6 font-sans relative selection:bg-[var(--color-primary)]/50 selection:text-white"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Chosen full-page sign-in artwork behind everything, with a readability scrim.
@@ -372,24 +372,24 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
             <button
               type="button"
               onClick={onBackToWelcome}
-              className="flex items-center gap-2 group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] rounded-xl p-1"
+              className="flex items-center gap-2 group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-xl p-1"
               title={t('Return to Welcome Screen', 'الرجوع لشاشة الترحيب')}
             >
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#1769AA] to-[#4B9FE1] flex items-center justify-center shadow-md shadow-[#4B9FE1]/20 text-white font-black text-base sm:text-lg group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-primary-soft)] flex items-center justify-center shadow-md shadow-[var(--color-primary-soft)]/20 text-white font-black text-base sm:text-lg group-hover:scale-105 transition-transform shrink-0">
                 R
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-base sm:text-xl font-black text-white drop-shadow-md tracking-tight">
                   {isRtl ? 'رفيقى' : L('Rafiqi')}
                 </span>
-                <span className="px-1.5 py-0.5 rounded-md bg-[#1769AA]/15 text-[#0D4778] dark:text-[#4B9FE1] font-bold text-xs uppercase">
+                <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-primary)]/15 text-[var(--color-primary-press)] dark:text-[var(--color-primary-soft)] font-bold text-xs uppercase">
                   A11y
                 </span>
               </div>
             </button>
           ) : (
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#1769AA] to-[#4B9FE1] flex items-center justify-center shadow-md shadow-[#4B9FE1]/20 text-white font-black text-base sm:text-lg shrink-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-primary-soft)] flex items-center justify-center shadow-md shadow-[var(--color-primary-soft)]/20 text-white font-black text-base sm:text-lg shrink-0">
                 R
               </div>
               <div className="flex flex-col">
@@ -397,11 +397,11 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                   <span className="text-base sm:text-xl font-black text-white drop-shadow-md tracking-tight">
                     {isRtl ? 'رفيقى' : L('Rafiqi')}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-[#1769AA]/15 text-[#0D4778] dark:text-[#4B9FE1] font-bold text-xs uppercase">
+                  <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-primary)]/15 text-[var(--color-primary-press)] dark:text-[var(--color-primary-soft)] font-bold text-xs uppercase">
                     A11y
                   </span>
                 </div>
-                <span className="text-xs sm:text-xs font-bold text-sky-200 dark:text-[#4B9FE1] leading-tight drop-shadow-sm">
+                <span className="text-xs sm:text-xs font-bold text-sky-200 dark:text-[var(--color-primary-soft)] leading-tight drop-shadow-sm">
                   {t('Your phone sees the world for you.', 'موبايلك يشوفلك الدنيا.')}
                 </span>
               </div>
@@ -426,9 +426,9 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               type="button"
               onClick={() => setLang('ar')}
               aria-pressed={lang === 'ar'}
-              className={`min-h-[40px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:min-h-0 sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+              className={`min-h-[40px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:min-h-0 sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                 lang === 'ar'
-                  ? 'bg-[#1769AA] text-white shadow-xs'
+                  ? 'bg-[var(--color-primary)] text-white shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -438,9 +438,9 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               type="button"
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
-              className={`min-h-[40px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:min-h-0 sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+              className={`min-h-[40px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:min-h-0 sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                 lang === 'en'
-                  ? 'bg-[#1769AA] text-white shadow-xs'
+                  ? 'bg-[var(--color-primary)] text-white shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -450,9 +450,9 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               type="button"
               onClick={() => setLang('fr')}
               aria-pressed={lang === 'fr'}
-              className={`min-h-[40px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:min-h-0 sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+              className={`min-h-[40px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:min-h-0 sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                 lang === 'fr'
-                  ? 'bg-[#1769AA] text-white shadow-xs'
+                  ? 'bg-[var(--color-primary)] text-white shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -481,9 +481,9 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 aria-selected={mode === 'email-login'}
                 aria-controls="panel-login"
                 onClick={() => { setMode('email-login'); setError(null); }}
-                className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+                className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                   mode === 'email-login'
-                    ? 'bg-white dark:bg-[#1769AA] text-slate-900 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[var(--color-primary)] text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -496,9 +496,9 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 aria-selected={mode === 'email-register'}
                 aria-controls="panel-register"
                 onClick={() => { setMode('email-register'); setError(null); }}
-                className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
+                className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
                   mode === 'email-register'
-                    ? 'bg-white dark:bg-[#1769AA] text-slate-900 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[var(--color-primary)] text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -535,7 +535,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="button"
                 onClick={() => { setMode('email-login'); setResetSuccess(false); setError(null); }}
-                className="block text-[#1769AA] dark:text-[#4B9FE1] hover:underline pt-2 font-black cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="block text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] hover:underline pt-2 font-black cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
                 {t('Return to Sign In', 'العودة لتسجيل الدخول')}
               </button>
@@ -559,7 +559,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-all focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] px-4 py-2.5"
                   />
                 </div>
               </div>
@@ -574,7 +574,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] py-3 px-6 bg-[#1769AA] hover:bg-[#0D4778] active:bg-[#0D4778] text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all shadow-md shadow-[#1769AA]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                className="w-full min-h-[48px] py-3 px-6 bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] active:bg-[var(--color-primary-press)] text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all shadow-md shadow-[var(--color-primary)]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)]"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : t('Send Reset Link', 'إرسال رابط الاستعادة')}
               </button>
@@ -582,7 +582,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="button"
                 onClick={() => { setMode('email-login'); setError(null); }}
-                className="w-full text-center text-xs text-slate-500 dark:text-[#94A3B8] hover:text-[#1769AA] dark:hover:text-[#4B9FE1] font-bold py-1 cursor-pointer outline-none focus-visible:underline"
+                className="w-full text-center text-xs text-slate-500 dark:text-[#94A3B8] hover:text-[var(--color-primary)] dark:hover:text-[var(--color-primary-soft)] font-bold py-1 cursor-pointer outline-none focus-visible:underline"
               >
                 {t('Back to Sign In', 'العودة لتسجيل الدخول')}
               </button>
@@ -611,7 +611,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-all focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] px-4 py-2.5"
                   />
                 </div>
               </div>
@@ -633,14 +633,14 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     placeholder={t('Enter password (min 8 chars)', 'أدخل كلمة المرور (8 خانات على الأقل)')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-11 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-11 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-all focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] px-4 py-2.5"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? t('Hide password', 'إخفاء كلمة المرور') : t('Show password', 'إظهار كلمة المرور')}
                     aria-pressed={showPassword}
-                    className="absolute inset-y-0 end-0 pe-3.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer outline-none focus-visible:text-[#1769AA]"
+                    className="absolute inset-y-0 end-0 pe-3.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer outline-none focus-visible:text-[var(--color-primary)]"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -665,7 +665,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                       placeholder={t('Re-enter your password', 'أعد إدخال كلمة المرور للتأكيد')}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-11 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                      className="min-h-[48px] w-full bg-slate-50 dark:bg-[var(--color-midnight-bg)] border border-slate-300 dark:border-[var(--color-midnight-border)] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-11 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-all focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] px-4 py-2.5"
                     />
                   </div>
                 </div>
@@ -680,7 +680,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                       checked={rememberMe}
                       aria-label={t('Remember me on this device', 'تذكر تسجيل دخولي على هذا الجهاز')}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded text-[#1769AA] focus:ring-[#1769AA] accent-[#1769AA] cursor-pointer"
+                      className="w-4 h-4 rounded text-[var(--color-primary)] focus:ring-[var(--color-primary)] accent-[var(--color-primary)] cursor-pointer"
                     />
                     <span>{t('Remember me', 'تذكرني')}</span>
                   </label>
@@ -688,7 +688,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                   <button
                     type="button"
                     onClick={() => { setMode('reset-password'); setError(null); }}
-                    className="text-[#1769AA] dark:text-[#4B9FE1] hover:underline font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
+                    className="text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] hover:underline font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
                   >
                     {t('Forgot password?', 'نسيت كلمة المرور؟')}
                   </button>
@@ -707,7 +707,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] py-3 px-5 bg-[#1769AA] hover:bg-[#0D4778] active:bg-[#0D4778] text-white font-black text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-[#1769AA]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="w-full min-h-[48px] py-3 px-5 bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] active:bg-[var(--color-primary-press)] text-white font-black text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-[var(--color-primary)]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -732,7 +732,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 type="button"
                 onClick={handleGoogleAuth}
                 disabled={loading}
-                className="w-full min-h-[48px] py-2.5 px-4 rounded-xl border border-slate-200 dark:border-[var(--color-midnight-border)] bg-slate-50 dark:bg-[var(--color-midnight-bg)] hover:bg-slate-100 dark:hover:bg-[var(--color-midnight-elevated)]/60 text-slate-800 dark:text-[#F8FAFC] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="w-full min-h-[48px] py-2.5 px-4 rounded-xl border border-slate-200 dark:border-[var(--color-midnight-border)] bg-slate-50 dark:bg-[var(--color-midnight-bg)] hover:bg-slate-100 dark:hover:bg-[var(--color-midnight-elevated)]/60 text-slate-800 dark:text-[#F8FAFC] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
                 <Chrome className="w-4 h-4 text-emerald-500 shrink-0" aria-hidden="true" />
                 <span>{t('Continue with Google', 'المتابعة باستخدام جوجل')}</span>
@@ -758,7 +758,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="button"
                 onClick={onBackToWelcome}
-                className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#94A3B8] hover:text-[#1769AA] dark:hover:text-[#4B9FE1] font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#94A3B8] hover:text-[var(--color-primary)] dark:hover:text-[var(--color-primary-soft)] font-bold transition-colors cursor-pointer outline-none focus-visible:underline"
               >
                 <ArrowLeft className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
                 <span>{t('Return to Welcome Screen', 'العودة لشاشة الترحيب')}</span>
@@ -772,7 +772,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
       {/* ── FOOTER: Universal Accessibility Assurance ── */}
       <footer className="max-w-5xl mx-auto w-full z-10 py-2 text-center px-2">
         <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[var(--color-midnight-surface)]/80 border border-slate-200 dark:border-[var(--color-midnight-border)] text-xs sm:text-xs text-slate-500 dark:text-[#94A3B8] shadow-xs max-w-full">
-          <Accessibility className="w-3.5 h-3.5 text-[#1769AA] shrink-0" aria-hidden="true" />
+          <Accessibility className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
           <span className="truncate sm:whitespace-normal">
             {t(
               'Rafiqi Universal Access: built toward WCAG 2.2 AA conformance and screen-reader ready.',

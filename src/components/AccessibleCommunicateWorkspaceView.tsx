@@ -365,7 +365,7 @@ ${incomingMessageText}`;
     <div
       className={`w-full min-w-0 max-w-full overflow-x-hidden min-h-screen flex flex-col ${
         isDarkMode ? 'bg-[var(--color-midnight-bg)] text-[#F8FAFC]' : 'tool-light bg-[#F5F9FD] text-[var(--color-midnight-bg)]'
-      } font-sans selection:bg-[#1769AA]/30`}
+      } font-sans selection:bg-[var(--color-primary)]/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* Screen reader live announcements */}
@@ -384,7 +384,7 @@ ${incomingMessageText}`;
             type="button"
             onClick={onNavigateBack}
             aria-label={localize(profile.language, 'Back to Move & Explore', 'الرجوع للقسم السابق')}
-            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-[#94A3B8] hover:text-white hover:border-[#1769AA] transition-all cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-[#94A3B8] hover:text-white hover:border-[var(--color-primary)] transition-all cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
           >
             <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
           </button>
@@ -400,7 +400,7 @@ ${incomingMessageText}`;
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="hidden text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-[#1769AA]/20 text-[#4B9FE1] border border-[#1769AA]/40">
+              <span className="hidden text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-[var(--color-primary)]/20 text-[var(--color-primary-soft)] border border-[var(--color-primary)]/40">
                 {localize(profile.language, 'Section 5 · Communication', 'القسم 5 · التواصل والتعبير')}
               </span>
               {session.state === 'connected' && (
@@ -454,7 +454,7 @@ ${incomingMessageText}`;
         className="px-4 sm:px-6 py-2.5 bg-[var(--color-midnight-bg)] border-b border-[var(--color-midnight-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs"
       >
         <div className="flex items-center gap-2.5 text-[#94A3B8]">
-          <ShieldCheck className="w-4 h-4 text-[#4B9FE1] shrink-0" />
+          <ShieldCheck className="w-4 h-4 text-[var(--color-primary-soft)] shrink-0" />
           <ClampedNotice isAr={isAr}>
           <p className="leading-relaxed">
             <strong className="text-[#F8FAFC]">
@@ -471,7 +471,7 @@ ${incomingMessageText}`;
         <button
           type="button"
           onClick={() => setShowPrivacyModal(true)}
-          className="text-[#4B9FE1] hover:underline font-bold text-xs shrink-0 cursor-pointer"
+          className="text-[var(--color-primary-soft)] hover:underline font-bold text-xs shrink-0 cursor-pointer"
         >
           {localize(profile.language, 'Read Privacy Rules', 'قراءة قواعد الخصوصية')}
         </button>
@@ -498,12 +498,12 @@ ${incomingMessageText}`;
               }}
               className={`relative min-w-0 w-full h-full flex flex-col items-center justify-center gap-1 px-2.5 py-2.5 min-h-[96px] text-center rounded-2xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
                 isSelected
-                  ? 'bg-[#1769AA] text-white shadow-md border-[#1769AA]'
-                  : 'bg-[var(--color-midnight-surface)] text-[#F8FAFC] border-[var(--color-midnight-border)] hover:border-[#1769AA]'
+                  ? 'bg-[var(--color-primary)] text-white shadow-md border-[var(--color-primary)]'
+                  : 'bg-[var(--color-midnight-surface)] text-[#F8FAFC] border-[var(--color-midnight-border)] hover:border-[var(--color-primary)]'
               }`}
             >
               <span className="relative shrink-0">
-                <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${isSelected ? 'bg-white/20 text-white' : 'bg-[#1769AA]/15 text-[#4B9FE1]'}`}>
+                <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${isSelected ? 'bg-white/20 text-white' : 'bg-[var(--color-primary)]/15 text-[var(--color-primary-soft)]'}`}>
                   <IconComponent className="w-4 h-4" aria-hidden="true" />
                 </span>
               </span>
@@ -543,7 +543,7 @@ ${incomingMessageText}`;
             <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+                  <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                     <Users className="w-6 h-6" />
                   </div>
                   <div>
@@ -618,11 +618,11 @@ ${incomingMessageText}`;
                         onClick={() => setSelectedProvider('trusted_contact')}
                         className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all cursor-pointer ${
                           selectedProvider === 'trusted_contact'
-                            ? 'bg-[#1769AA]/20 border-[#1769AA] text-white shadow-md'
+                            ? 'bg-[var(--color-primary)]/20 border-[var(--color-primary)] text-white shadow-md'
                             : 'bg-[var(--color-midnight-elevated)] border-[var(--color-midnight-border)] text-[#94A3B8]'
                         }`}
                       >
-                        <Users className="w-5 h-5 text-[#4B9FE1]" />
+                        <Users className="w-5 h-5 text-[var(--color-primary-soft)]" />
                         <div>
                           <h4 className="text-xs font-bold">{localize(profile.language, 'Trusted Contact (Family / Guide)', 'مرافق موثوق (الأسرة / صديق)')}</h4>
                           <p className="text-xs text-[#94A3B8]">{localize(profile.language, 'Direct connection with a known person', 'اتصال مباشر بشخص تعرفه ومعتمد في حسابك')}</p>
@@ -647,7 +647,7 @@ ${incomingMessageText}`;
                     type="button"
                     onClick={handleStartAssistanceRequest}
                     disabled={session.state === 'connecting'}
-                    className="w-full min-h-[48px] py-3 px-5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 cursor-pointer disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                    className="w-full min-h-[48px] py-3 px-5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 cursor-pointer disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
                   >
                     <Video className="w-5 h-5" />
                     <span>
@@ -669,7 +669,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div>
@@ -698,7 +698,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
@@ -717,7 +717,7 @@ ${incomingMessageText}`;
 
               {/* Anti-Fabrication Notice */}
               <div className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] flex items-center gap-3 text-xs text-[#94A3B8]">
-                <ShieldCheck className="w-5 h-5 text-[#4B9FE1] shrink-0" />
+                <ShieldCheck className="w-5 h-5 text-[var(--color-primary-soft)] shrink-0" />
                 <p>{formResult?.safetyAntiFabricationRuleAr}</p>
               </div>
 
@@ -752,7 +752,7 @@ ${incomingMessageText}`;
                           <p className="text-xs text-[#94A3B8]">{field.instructionAr}</p>
                         </div>
 
-                        <div className="text-xs text-[#4B9FE1] font-bold">
+                        <div className="text-xs text-[var(--color-primary-soft)] font-bold">
                           {field.isFilled ? 'تم إدخاله سابقاً' : 'بانتظار إدخالك الشخصي'}
                         </div>
                       </div>
@@ -770,7 +770,7 @@ ${incomingMessageText}`;
                             : L('Required fields reviewed. Remember: no form is submitted without your explicit confirmation.')
                         );
                       }}
-                      className="px-5 py-3 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                      className="px-5 py-3 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
                     >
                       <Check className="w-4 h-4" />
                       <span>{localize(profile.language, 'Confirm and Prepare Submission Review', 'تأكيد المراجعة واعتماد الاستمارة')}</span>
@@ -789,7 +789,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                   <Volume2 className="w-6 h-6" />
                 </div>
                 <div>
@@ -808,7 +808,7 @@ ${incomingMessageText}`;
 
               {/* What actually happens to the recording */}
               <div className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-xs text-[#94A3B8] flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#4B9FE1] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-[var(--color-primary-soft)] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   {localize(
                     profile.language,
@@ -822,7 +822,7 @@ ${incomingMessageText}`;
               <div className="space-y-2">
                 <label
                   htmlFor="voice-note-upload"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold cursor-pointer transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-sm font-bold cursor-pointer transition-all"
                 >
                   <Mic className="w-4 h-4" />
                   <span>
@@ -911,7 +911,7 @@ ${incomingMessageText}`;
                       <button
                         type="button"
                         onClick={() => speakText(voiceTranscript)}
-                        className="px-3 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
+                        className="px-3 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>{localize(profile.language, 'Read the text aloud', 'اقرأ النص بصوت عالي')}</span>
@@ -941,7 +941,7 @@ ${incomingMessageText}`;
 
                   {voiceSummary && (
                     <div className="p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-1.5">
-                      <h5 className="text-xs font-bold text-[#4B9FE1] flex items-center gap-1.5">
+                      <h5 className="text-xs font-bold text-[var(--color-primary-soft)] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>{localize(profile.language, 'Summary of the note', 'ملخص الرسالة')}</span>
                       </h5>
@@ -975,7 +975,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 shrink-0 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+                <div className="w-12 h-12 shrink-0 rounded-2xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                   <ImageIcon className="w-6 h-6" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -994,7 +994,7 @@ ${incomingMessageText}`;
 
               {/* What leaves the device */}
               <div className="p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-xs text-[#94A3B8] flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#4B9FE1] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-[var(--color-primary-soft)] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   {localize(
                     profile.language,
@@ -1006,13 +1006,13 @@ ${incomingMessageText}`;
 
               {/* Image picker + real description */}
               <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-3">
-                <h4 className="text-xs font-bold text-[#4B9FE1] flex items-center gap-1.5">
+                <h4 className="text-xs font-bold text-[var(--color-primary-soft)] flex items-center gap-1.5">
                   <Eye className="w-4 h-4" />
                   <span>{localize(profile.language, 'Describe a photo from a chat', 'وصف صورة من محادثة')}</span>
                 </h4>
                 <ImagePickButtons id="social-image-upload" isAr={isAr} onChange={handleSocialImagePicked} />
                 {socialPreview && (
-                  <img src={socialPreview} alt={localize(profile.language, 'The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />
+                  <img src={socialPreview} alt={localize(profile.language, 'The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[var(--color-primary)]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />
                 )}
                 {socialStatus === 'working' && (
                   <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
@@ -1029,7 +1029,7 @@ ${incomingMessageText}`;
                     <p className="text-xs text-[#94A3B8]">
                       {localize(profile.language, 'AI descriptions can be wrong. Do not rely on this for anything important.', 'وصف الذكاء الاصطناعي ممكن يغلط. ماتعتمدش عليه في حاجة مهمة.')}
                     </p>
-                    <ListenButton isAr={isAr} onSpeak={() => speakText(socialDescription)} className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-[#4B9FE1] hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen to Description', 'استمع للوصف')} />
+                    <ListenButton isAr={isAr} onSpeak={() => speakText(socialDescription)} className="px-3.5 py-1.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-[var(--color-primary-soft)] hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen to Description', 'استمع للوصف')} />
                   <FollowUpAsk key={socialPreview || 'x'} isAr={isAr} imageDataUrl={socialPreview} contextText={socialDescription} />
                   </>
                 )}
@@ -1038,7 +1038,7 @@ ${incomingMessageText}`;
               {/* Reply Drafter */}
               <div className="p-5 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] space-y-4">
                 <h4 className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
-                  <Send className="w-4 h-4 text-[#4B9FE1]" />
+                  <Send className="w-4 h-4 text-[var(--color-primary-soft)]" />
                   <span>{localize(profile.language, 'Draft a reply', 'صياغة رد')}</span>
                 </h4>
                 <textarea
@@ -1047,7 +1047,7 @@ ${incomingMessageText}`;
                   rows={3}
                   placeholder={localize(profile.language, 'Paste the message you received', 'الصق الرسالة اللي وصلتك')}
                   aria-label={localize(profile.language, 'Message you received', 'الرسالة اللي وصلتك')}
-                  className="w-full p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                  className="w-full p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 />
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs text-[#94A3B8]">{localize(profile.language, 'Tone:', 'نبرة الرد:')}</span>
@@ -1059,7 +1059,7 @@ ${incomingMessageText}`;
                       onClick={() => handleDraftReply(t)}
                       className={`flex-1 min-h-[48px] px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer disabled:opacity-70 ${
                         replyTone === t && replyText
-                          ? 'bg-[#1769AA] text-white shadow-sm'
+                          ? 'bg-[var(--color-primary)] text-white shadow-sm'
                           : 'bg-[var(--color-midnight-surface)] text-[#94A3B8] border border-[var(--color-midnight-border)]'
                       }`}
                     >
@@ -1089,7 +1089,7 @@ ${incomingMessageText}`;
                       onChange={(e) => setReplyText(e.target.value)}
                       rows={4}
                       aria-label={localize(profile.language, 'Draft reply, you can edit it', 'مسودة الرد، تقدر تعدلها')}
-                      className="w-full p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                      className="w-full p-4 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                     />
                     <div className="p-3.5 rounded-xl bg-sky-950/20 border border-sky-400/70 text-sky-300 text-xs flex items-center gap-2.5">
                       <ShieldCheck className="w-4 h-4 shrink-0 text-sky-400" />
@@ -1107,12 +1107,12 @@ ${incomingMessageText}`;
                             toast.error(localize(profile.language, 'Copy did not work on this device.', 'النسخ مش شغال على الجهاز ده.'));
                           }
                         }}
-                        className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md"
+                        className="px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md"
                       >
                         {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                         <span>{isCopied ? localize(profile.language, 'Copied!', 'تم النسخ!') : localize(profile.language, 'Copy the reply', 'انسخ الرد')}</span>
                       </button>
-                      <ListenButton isAr={isAr} onSpeak={() => speakText(replyText)} className="px-4 py-2.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-[#4B9FE1] hover:text-white text-xs font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Draft', 'استمع للمسودة')} />
+                      <ListenButton isAr={isAr} onSpeak={() => speakText(replyText)} className="px-4 py-2.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] text-[var(--color-primary-soft)] hover:text-white text-xs font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Draft', 'استمع للمسودة')} />
                     </div>
                   </div>
                 )}
@@ -1128,7 +1128,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="p-6 rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-4 text-start shadow-xl">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                   <Banknote className="w-6 h-6" />
                 </div>
                 <div>
@@ -1167,7 +1167,7 @@ ${incomingMessageText}`;
                   value={paymentOcrText}
                   onChange={(e) => setPaymentOcrText(e.target.value)}
                   rows={2}
-                  className="min-h-[48px] w-full p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+                  className="min-h-[48px] w-full p-4 rounded-2xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] px-4 py-2.5"
                 />
                 <button
                   type="button"
@@ -1176,7 +1176,7 @@ ${incomingMessageText}`;
                     setPaymentResult(res);
                     speakText(res.spokenGuidanceAr);
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
+                  className="px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>{localize(profile.language, 'Analyze Payment Guidance', 'تحليل إرشادات الدفع')}</span>
@@ -1189,7 +1189,7 @@ ${incomingMessageText}`;
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="p-3.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)]">
                       <span className="text-xs font-bold text-[#94A3B8] uppercase">{localize(profile.language, 'Service Provider', 'جهة الخدمة')}</span>
-                      <p className="text-sm font-bold text-[#4B9FE1] mt-0.5">
+                      <p className="text-sm font-bold text-[var(--color-primary-soft)] mt-0.5">
                         {paymentResult.paymentProviderDetected?.toUpperCase() || 'إشعار عام'}
                       </p>
                     </div>
@@ -1214,7 +1214,7 @@ ${incomingMessageText}`;
                     <p className="text-xs text-[#94A3B8] leading-relaxed">{paymentResult.guidanceTextAr}</p>
                   </div>
 
-                  <ListenButton isAr={isAr} onSpeak={() => speakText(paymentResult.spokenGuidanceAr)} className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Payment Guidance', 'استمع لتعليمات الدفع')} />
+                  <ListenButton isAr={isAr} onSpeak={() => speakText(paymentResult.spokenGuidanceAr)} className="px-4 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Payment Guidance', 'استمع لتعليمات الدفع')} />
                 </div>
               )}
             </div>
@@ -1232,7 +1232,7 @@ ${incomingMessageText}`;
         >
           <div className="max-w-lg w-full rounded-3xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] p-6 space-y-5 text-start shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1]">
+              <div className="w-10 h-10 rounded-xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)]">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
@@ -1265,7 +1265,7 @@ ${incomingMessageText}`;
             <button
               type="button"
               onClick={() => setShowPrivacyModal(false)}
-              className="w-full py-3 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-xs cursor-pointer shadow-md transition-all focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+              className="w-full py-3 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white font-bold text-xs cursor-pointer shadow-md transition-all focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
             >
               {localize(profile.language, 'Close and Understand', 'فهمت وأوافق على المتابعة')}
             </button>

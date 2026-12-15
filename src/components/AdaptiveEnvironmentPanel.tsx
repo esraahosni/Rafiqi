@@ -213,7 +213,7 @@ export const AdaptiveEnvironmentPanel: React.FC<AdaptiveEnvironmentPanelProps> =
             type="button"
             onClick={checkLighting}
             disabled={lightState === 'checking'}
-            className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-50 text-white text-sm font-bold flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] disabled:opacity-50 text-white text-sm font-bold flex items-center justify-center transition-colors cursor-pointer"
           >
             {isArabic ? 'افحص الإضاءة الآن' : L('Check lighting now')}
           </button>
@@ -250,7 +250,7 @@ export const AdaptiveEnvironmentPanel: React.FC<AdaptiveEnvironmentPanelProps> =
             type="button"
             onClick={checkNoise}
             disabled={noiseState === 'checking'}
-            className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-50 text-white text-sm font-bold flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] disabled:opacity-50 text-white text-sm font-bold flex items-center justify-center transition-colors cursor-pointer"
           >
             {isArabic ? 'افحص الضوضاء الآن' : L('Check noise now')}
           </button>
@@ -261,7 +261,7 @@ export const AdaptiveEnvironmentPanel: React.FC<AdaptiveEnvironmentPanelProps> =
       {recommendations && (
         <div
           className={`p-4 rounded-2xl border space-y-3 ${
-            isDarkMode ? 'bg-[var(--color-midnight-bg)] border-[#1769AA]/40' : 'bg-sky-50 border-sky-200'
+            isDarkMode ? 'bg-[var(--color-midnight-bg)] border-[var(--color-primary)]/40' : 'bg-sky-50 border-sky-200'
           }`}
           data-testid="adaptive-recommendations"
         >

@@ -394,7 +394,7 @@ export default function AdminDatabaseHub({
 
         <div className="flex items-center gap-2 text-xs font-mono text-slate-400 shrink-0 flex-wrap">
           <span className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-border)]/60">
-            <Clock className="w-3 h-3 text-[#4B9FE1]" /> {t('Uptime: Live', 'التشغيل: مباشر')}
+            <Clock className="w-3 h-3 text-[var(--color-primary-soft)]" /> {t('Uptime: Live', 'التشغيل: مباشر')}
           </span>
           <span className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-border)]/60">
             <Lock className="w-3 h-3 text-emerald-400" /> SSL TLSv1.3
@@ -599,7 +599,7 @@ export default function AdminDatabaseHub({
                 title={t('Click to view cluster tier specifications or compare with Blaze Plan', 'اضغطي لعرض مواصفات الفئة أو المقارنة مع خطة Blaze')}
               >
                 <span className="flex items-center gap-1.5">
-                  <span className={`w-2 h-2 rounded-full ${selectedClusterTier === 'spark' ? 'bg-emerald-400 animate-pulse' : 'bg-[#4B9FE1]'}`} />
+                  <span className={`w-2 h-2 rounded-full ${selectedClusterTier === 'spark' ? 'bg-emerald-400 animate-pulse' : 'bg-[var(--color-primary-soft)]'}`} />
                   <span>
                     {selectedClusterTier === 'spark'
                       ? t('Firebase Spark Plan (1 GiB / 50k Reads / 20k Writes)', 'خطة Firebase Spark (1 جيجا / 50 ألف قراءة / 20 ألف كتابة)')
@@ -665,17 +665,17 @@ export default function AdminDatabaseHub({
                   }}
                   className={`w-full text-left p-3 rounded-xl border transition-all flex flex-col gap-1.5 cursor-pointer ${
                     selectedClusterTier === 'blaze'
-                      ? 'bg-[var(--color-midnight-border)]/30 border-[#4B9FE1]/40 text-white'
+                      ? 'bg-[var(--color-midnight-border)]/30 border-[var(--color-primary-soft)]/40 text-white'
                       : 'bg-[var(--color-midnight-bg)]/70 hover:bg-[var(--color-midnight-bg)] border-[var(--color-midnight-border)]/60 text-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs flex items-center gap-1.5">
-                      <Zap className="w-3.5 h-3.5 text-[#4B9FE1]" />
+                      <Zap className="w-3.5 h-3.5 text-[var(--color-primary-soft)]" />
                       {t('Firebase Blaze Plan (Pay-as-you-go)', 'خطة Firebase Blaze (دفع حسب الاستخدام)')}
                     </span>
                     {selectedClusterTier === 'blaze' ? (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] border border-[#4B9FE1]/30">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[var(--color-midnight-border)]/60 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30">
                         {t('Viewing', 'قيد العرض')}
                       </span>
                     ) : (
@@ -689,7 +689,7 @@ export default function AdminDatabaseHub({
                     <div>{t('• Uncapped reads & writes ($0.06 / 100k reads)', '• قراءات وكتابات بلا حد ($0.06 / 100 ألف قراءة)')}</div>
                     <div>{t('• 1,000,000 concurrent client connections', '• 1,000,000 اتصال متزامن')}</div>
                   </div>
-                  <div className="text-xs text-[#4B9FE1] font-semibold mt-0.5">
+                  <div className="text-xs text-[var(--color-primary-soft)] font-semibold mt-0.5">
                     {t('⚡ Production auto-scale: No daily request throttles.', '⚡ توسّع تلقائي للإنتاج: بلا خنق يومي للطلبات.')}
                   </div>
                 </button>
@@ -858,7 +858,7 @@ export default function AdminDatabaseHub({
 
         <div className="pt-3 border-t border-[var(--color-midnight-border)]/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
           <div className="flex items-center gap-2">
-            <Info className="w-3.5 h-3.5 text-[#4B9FE1] shrink-0" />
+            <Info className="w-3.5 h-3.5 text-[var(--color-primary-soft)] shrink-0" />
             <span>
               <strong className="text-white">{t('Threshold Policy:', 'سياسة الحدود:')}</strong> {t('Alerts automatically fire if storage exceeds 80%, active pool exceeds 60%, or latency exceeds 400ms.', 'التنبيهات بتشتغل تلقائياً لو التخزين عدّى 80% أو الاتصالات عدّت 60% أو زمن الاستجابة عدّى 400 م.ث.')}
             </span>
@@ -917,8 +917,8 @@ export default function AdminDatabaseHub({
             <span className="text-2xl font-black text-white font-mono">1</span>
             <span className="text-xs text-slate-400 ml-1.5 font-mono">{t('/ 100 total', '/ 100 إجمالي')}</span>
           </div>
-          <div className="text-xs text-[#4B9FE1] flex items-center gap-1 font-bold">
-            <span className="w-2 h-2 rounded-full bg-[#4B9FE1] animate-pulse" />
+          <div className="text-xs text-[var(--color-primary-soft)] flex items-center gap-1 font-bold">
+            <span className="w-2 h-2 rounded-full bg-[var(--color-primary-soft)] animate-pulse" />
             {t('Firestore Client Sync (99 idle)', 'مزامنة عميل Firestore (99 خامل)')}
           </div>
         </div>
@@ -1152,7 +1152,7 @@ export default function AdminDatabaseHub({
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 text-slate-300">
-              🤖 AI Gemini: <strong className="text-[#4B9FE1] font-mono">{httpMetrics.byCategory.gemini}</strong>
+              🤖 AI Gemini: <strong className="text-[var(--color-primary-soft)] font-mono">{httpMetrics.byCategory.gemini}</strong>
             </span>
             <span className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 text-slate-300">
               🛡️ Audits: <strong className="text-indigo-400 font-mono">{httpMetrics.byCategory.telemetry}</strong>
@@ -1319,9 +1319,9 @@ export default function AdminDatabaseHub({
           <button
             type="button"
             onClick={exportAllCsv}
-            className="flex flex-col items-start p-4 bg-[var(--color-midnight-bg)]/80 hover:bg-slate-800/80 border border-[var(--color-midnight-border)]/60 hover:border-[#4B9FE1]/40 rounded-xl transition-all group text-left cursor-pointer"
+            className="flex flex-col items-start p-4 bg-[var(--color-midnight-bg)]/80 hover:bg-slate-800/80 border border-[var(--color-midnight-border)]/60 hover:border-[var(--color-primary-soft)]/40 rounded-xl transition-all group text-left cursor-pointer"
           >
-            <FileJson className="w-5 h-5 text-[#4B9FE1] group-hover:scale-110 transition-transform mb-2" />
+            <FileJson className="w-5 h-5 text-[var(--color-primary-soft)] group-hover:scale-110 transition-transform mb-2" />
             <span className="text-xs font-black uppercase text-white tracking-wider">{t('Export Database CSV', 'تصدير قاعدة البيانات CSV')}</span>
             <span className="text-xs text-slate-400 mt-1">{t('Excel-compatible UTF-8 spreadsheet of user accounts', 'جدول إكسل UTF-8 لحسابات المستخدمين')}</span>
           </button>
@@ -1357,7 +1357,7 @@ export default function AdminDatabaseHub({
       <section className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-6 md:p-8 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-midnight-border)]/60 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-[var(--color-midnight-border)]/40 text-[#4B9FE1] border border-[#4B9FE1]/30">
+            <div className="p-2.5 rounded-2xl bg-[var(--color-midnight-border)]/40 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30">
               <Search className="w-5 h-5" />
             </div>
             <div>
@@ -1376,7 +1376,7 @@ export default function AdminDatabaseHub({
               placeholder={t('Search UID, email, name...', 'ابحثي بـ UID أو الإيميل أو الاسم...')}
               value={dbSearchTerm}
               onChange={(e) => setDbSearchTerm(e.target.value)}
-              className="min-h-[48px] w-full pl-9 pr-8 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-sm text-white placeholder:text-slate-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] transition-all font-mono px-4 py-2.5"
+              className="min-h-[48px] w-full pl-9 pr-8 py-2.5 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-xl text-sm text-white placeholder:text-slate-500 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] transition-all font-mono px-4 py-2.5"
             />
             {dbSearchTerm && (
               <button
@@ -1395,7 +1395,7 @@ export default function AdminDatabaseHub({
           <div className="bg-[var(--color-midnight-bg)]/80 border border-[var(--color-midnight-border)]/60 rounded-2xl p-2 max-h-[560px] overflow-y-auto custom-scrollbar divide-y divide-slate-800/40 space-y-1">
             <div className="px-2 py-1 text-xs font-black uppercase tracking-wider text-slate-500 flex items-center justify-between">
               <span>{t('User Accounts', 'حسابات المستخدمين')} ({inspectedUsersList.length})</span>
-              <span className="font-mono text-[#4B9FE1]">{t('Live Sync', 'مزامنة مباشرة')}</span>
+              <span className="font-mono text-[var(--color-primary-soft)]">{t('Live Sync', 'مزامنة مباشرة')}</span>
             </div>
             {inspectedUsersList.map((u) => {
               const isSelected = inspectedDoc?.uid === u.uid;
@@ -1410,7 +1410,7 @@ export default function AdminDatabaseHub({
                   }}
                   className={`w-full text-left p-3 rounded-xl text-xs transition-all flex items-center justify-between gap-2 cursor-pointer ${
                     isSelected
-                      ? 'bg-[var(--color-midnight-border)]/40 border border-[#4B9FE1]/40 text-white shadow-lg'
+                      ? 'bg-[var(--color-midnight-border)]/40 border border-[var(--color-primary-soft)]/40 text-white shadow-lg'
                       : 'hover:bg-[var(--color-midnight-bg)] border border-transparent text-slate-300'
                   }`}
                 >
@@ -1426,7 +1426,7 @@ export default function AdminDatabaseHub({
                       {isArabic && (!u.role || u.role === 'Student') ? 'طالب' : (u.role || 'Student')}
                     </span>
                     {chatsCount > 0 && (
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#4B9FE1] bg-[var(--color-midnight-border)]/30 border border-[#4B9FE1]/30 px-1.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--color-primary-soft)] bg-[var(--color-midnight-border)]/30 border border-[var(--color-primary-soft)]/30 px-1.5 py-0.5 rounded-full">
                         <MessageSquare className="w-2.5 h-2.5" />
                         {chatsCount} {isArabic ? 'محادثة' : (chatsCount === 1 ? 'chat' : 'chats')}
                       </span>
@@ -1448,7 +1448,7 @@ export default function AdminDatabaseHub({
               <div className="flex flex-col h-full">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-midnight-border)]/60 pb-3 mb-3">
                   <div className="min-w-0">
-                    <div className="font-mono text-xs text-[#4B9FE1] font-bold truncate flex items-center gap-1.5">
+                    <div className="font-mono text-xs text-[var(--color-primary-soft)] font-bold truncate flex items-center gap-1.5">
                       <span>users/{inspectedDoc.uid}</span>
                     </div>
                     <div className="text-xs text-slate-400 truncate">
@@ -1463,7 +1463,7 @@ export default function AdminDatabaseHub({
                         onClick={() => setInspectedDocTab('chats')}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                           inspectedDocTab === 'chats'
-                            ? 'bg-[#1769AA] text-white shadow-sm'
+                            ? 'bg-[var(--color-primary)] text-white shadow-sm'
                             : 'text-slate-400 hover:text-white'
                         }`}
                       >
@@ -1475,7 +1475,7 @@ export default function AdminDatabaseHub({
                         onClick={() => setInspectedDocTab('json')}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                           inspectedDocTab === 'json'
-                            ? 'bg-[#1769AA] text-white shadow-sm'
+                            ? 'bg-[var(--color-primary)] text-white shadow-sm'
                             : 'text-slate-400 hover:text-white'
                         }`}
                       >
@@ -1496,7 +1496,7 @@ export default function AdminDatabaseHub({
                     <button
                       type="button"
                       onClick={() => handleDownloadUserJson(inspectedDoc)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[var(--color-midnight-border)]/30 hover:bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] border border-[#4B9FE1]/30 text-xs font-bold rounded-xl transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[var(--color-midnight-border)]/30 hover:bg-[var(--color-midnight-border)]/60 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30 text-xs font-bold rounded-xl transition-all cursor-pointer"
                       title={t('Download User JSON File', 'تنزيل ملف JSON للمستخدم')}
                     >
                       <Download className="w-3 h-3" /> JSON
@@ -1523,7 +1523,7 @@ export default function AdminDatabaseHub({
                                 key={thread.id || tIdx}
                                 className={`rounded-2xl border transition-all overflow-hidden ${
                                   isThreadOpen
-                                    ? 'bg-[var(--color-midnight-bg)]/95 border-[#4B9FE1]/40'
+                                    ? 'bg-[var(--color-midnight-bg)]/95 border-[var(--color-primary-soft)]/40'
                                     : 'bg-[var(--color-midnight-bg)]/40 hover:bg-[var(--color-midnight-bg)]/70 border-[var(--color-midnight-border)]/60'
                                 }`}
                               >
@@ -1534,7 +1534,7 @@ export default function AdminDatabaseHub({
                                 >
                                   <div className="min-w-0 flex-1">
                                     <div className="font-bold text-white text-xs flex items-center gap-2">
-                                      <MessageSquare className="w-3.5 h-3.5 text-[#4B9FE1] shrink-0" />
+                                      <MessageSquare className="w-3.5 h-3.5 text-[var(--color-primary-soft)] shrink-0" />
                                       <span className="truncate">{thread.title || (isArabic ? `جلسة #${tIdx + 1}` : `Session #${tIdx + 1}`)}</span>
                                     </div>
                                     {thread.lastMessageSnippet && (
@@ -1545,7 +1545,7 @@ export default function AdminDatabaseHub({
                                     <div className="flex items-center gap-3 text-xs text-slate-500 font-mono mt-2">
                                       <span>{t('Updated:', 'آخر تحديث:')} {thread.updatedAt ? new Date(thread.updatedAt).toLocaleDateString() : t('Recent', 'حديثاً')}</span>
                                       {thread.messages && (
-                                        <span className="text-[#4B9FE1]">{thread.messages.length} {t('messages', 'رسالة')}</span>
+                                        <span className="text-[var(--color-primary-soft)]">{thread.messages.length} {t('messages', 'رسالة')}</span>
                                       )}
                                     </div>
                                   </div>
@@ -1598,7 +1598,7 @@ export default function AdminDatabaseHub({
                       <div className="space-y-3">
                         <div className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center justify-between">
                           <span>{t('Global Chat History', 'سجل المحادثة العام')} ({inspectedDoc.chatHistory.length} {t('messages', 'رسالة')})</span>
-                          <span className="text-[#4B9FE1] font-mono">{t('Active Thread', 'المحادثة النشطة')}</span>
+                          <span className="text-[var(--color-primary-soft)] font-mono">{t('Active Thread', 'المحادثة النشطة')}</span>
                         </div>
                         <div className="space-y-2 max-h-96 overflow-y-auto custom-scrollbar p-1">
                           {inspectedDoc.chatHistory.map((msg: any, mIdx: number) => {
@@ -1638,7 +1638,7 @@ export default function AdminDatabaseHub({
                         <button
                           type="button"
                           onClick={() => setInspectedDocTab('json')}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-midnight-bg)] hover:bg-slate-800 text-[#4B9FE1] text-xs font-bold rounded-xl border border-[var(--color-midnight-border)]/50 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-midnight-bg)] hover:bg-slate-800 text-[var(--color-primary-soft)] text-xs font-bold rounded-xl border border-[var(--color-midnight-border)]/50 transition-colors cursor-pointer"
                         >
                           <FileJson className="w-3.5 h-3.5" /> {t('View Raw Document JSON', 'عرض JSON الخام للمستند')}
                         </button>

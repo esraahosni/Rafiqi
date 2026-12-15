@@ -58,7 +58,7 @@ export default function ChatErgonomicsBar({
           type="button"
           onClick={handleDecreaseFont}
           disabled={currentIndex === 0}
-          className="p-1 rounded-xl text-slate-400 hover:text-[#4B9FE1] disabled:opacity-30 disabled:hover:text-slate-400 transition-colors"
+          className="p-1 rounded-xl text-slate-400 hover:text-[var(--color-primary-soft)] disabled:opacity-30 disabled:hover:text-slate-400 transition-colors"
           title={localize(language, 'Decrease font size (A-)', 'تصغير حجم الخط (A-)')}
           aria-label="Decrease font size"
         >
@@ -66,7 +66,7 @@ export default function ChatErgonomicsBar({
         </button>
 
         <span
-          className="px-1.5 text-xs font-bold text-[#4B9FE1] font-mono select-none"
+          className="px-1.5 text-xs font-bold text-[var(--color-primary-soft)] font-mono select-none"
           title={localize(language, scaleLabels[fontScale].en, scaleLabels[fontScale].ar)}
         >
           {fontScale === 'sm' ? '85%' : fontScale === 'base' ? '100%' : fontScale === 'lg' ? '115%' : '130%'}
@@ -76,7 +76,7 @@ export default function ChatErgonomicsBar({
           type="button"
           onClick={handleIncreaseFont}
           disabled={currentIndex === SCALE_ORDER.length - 1}
-          className="p-1 rounded-xl text-slate-400 hover:text-[#4B9FE1] disabled:opacity-30 disabled:hover:text-slate-400 transition-colors"
+          className="p-1 rounded-xl text-slate-400 hover:text-[var(--color-primary-soft)] disabled:opacity-30 disabled:hover:text-slate-400 transition-colors"
           title={localize(language, 'Increase font size (A+)', 'تكبير حجم الخط (A+)')}
           aria-label="Increase font size"
         >
@@ -90,8 +90,8 @@ export default function ChatErgonomicsBar({
         onClick={onToggleEyeComfort}
         className={`flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold transition-all border ${
           isEyeComfort
-            ? 'bg-[var(--color-midnight-elevated)]/60 border-[#38BDF8]/60 text-[#4B9FE1] shadow-md shadow-[var(--color-midnight-elevated)]/20'
-            : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]/50 text-slate-400 hover:text-[#4B9FE1] hover:border-[#38BDF8]/40'
+            ? 'bg-[var(--color-midnight-elevated)]/60 border-[#38BDF8]/60 text-[var(--color-primary-soft)] shadow-md shadow-[var(--color-midnight-elevated)]/20'
+            : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]/50 text-slate-400 hover:text-[var(--color-primary-soft)] hover:border-[#38BDF8]/40'
         }`}
         title={localize(
           language,
@@ -99,7 +99,7 @@ export default function ChatErgonomicsBar({
           isEyeComfort ? 'تعطيل وضع القراءة الدافئ' : 'تفعيل وضع القراءة الدافئ المريح للعين (تقليل الضوء الأزرق)'
         )}
       >
-        <Eye className={`w-3.5 h-3.5 ${isEyeComfort ? 'text-[#4B9FE1] fill-[#38BDF8]/20' : 'text-slate-400'}`} />
+        <Eye className={`w-3.5 h-3.5 ${isEyeComfort ? 'text-[var(--color-primary-soft)] fill-[#38BDF8]/20' : 'text-slate-400'}`} />
         <span className="hidden md:inline text-xs">
           {isEyeComfort
             ? localize(language, 'Warm Hue', 'قراءة دافئة')
@@ -111,7 +111,7 @@ export default function ChatErgonomicsBar({
       <button
         type="button"
         onClick={onOpenSearch}
-        className="p-1.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)]/50 text-slate-400 hover:text-[#4B9FE1] hover:border-[#38BDF8]/40 transition-colors"
+        className="p-1.5 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)]/50 text-slate-400 hover:text-[var(--color-primary-soft)] hover:border-[#38BDF8]/40 transition-colors"
         title={localize(language, 'Search within this chat session', 'بحث داخل هذه المحادثة')}
         aria-label="Search within chat"
       >
@@ -124,14 +124,14 @@ export default function ChatErgonomicsBar({
         onClick={onOpenBookmarks}
         className={`flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold transition-all border ${
           bookmarksCount > 0
-            ? 'bg-[var(--color-midnight-elevated)]/40 border-[#38BDF8]/40 text-[#4B9FE1] hover:bg-[var(--color-midnight-elevated)]/60'
-            : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]/50 text-slate-400 hover:text-[#4B9FE1]'
+            ? 'bg-[var(--color-midnight-elevated)]/40 border-[#38BDF8]/40 text-[var(--color-primary-soft)] hover:bg-[var(--color-midnight-elevated)]/60'
+            : 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)]/50 text-slate-400 hover:text-[var(--color-primary-soft)]'
         }`}
         title={localize(language, 'Open saved key takeaways', 'فتح بنك الأفكار والإجابات المحفوظة')}
       >
-        <Bookmark className={`w-3.5 h-3.5 ${bookmarksCount > 0 ? 'fill-[#38BDF8] text-[#4B9FE1]' : 'text-slate-400'}`} />
+        <Bookmark className={`w-3.5 h-3.5 ${bookmarksCount > 0 ? 'fill-[#38BDF8] text-[var(--color-primary-soft)]' : 'text-slate-400'}`} />
         {bookmarksCount > 0 && (
-          <span className="text-xs font-mono px-1 py-0.2 rounded-full bg-[#38BDF8]/20 text-[#4B9FE1]">
+          <span className="text-xs font-mono px-1 py-0.2 rounded-full bg-[#38BDF8]/20 text-[var(--color-primary-soft)]">
             {bookmarksCount}
           </span>
         )}

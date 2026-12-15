@@ -113,10 +113,10 @@ export default function AdminUserDetailModal({
                 <img
                   src={user.photoURL}
                   alt={user.name || t('User Avatar', 'صورة المستخدم')}
-                  className="w-14 h-14 rounded-2xl object-cover border-2 border-[#4B9FE1]/40 shadow-lg group-hover:scale-105 transition-transform bg-slate-800"
+                  className="w-14 h-14 rounded-2xl object-cover border-2 border-[var(--color-primary-soft)]/40 shadow-lg group-hover:scale-105 transition-transform bg-slate-800"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-2xl bg-[var(--color-midnight-border)]/60 text-[#4B9FE1] font-black text-xl flex items-center justify-center border border-[#4B9FE1]/40">
+                <div className="w-14 h-14 rounded-2xl bg-[var(--color-midnight-border)]/60 text-[var(--color-primary-soft)] font-black text-xl flex items-center justify-center border border-[var(--color-primary-soft)]/40">
                   {(user.name || user.email || '?').charAt(0).toUpperCase()}
                 </div>
               )}
@@ -139,7 +139,7 @@ export default function AdminUserDetailModal({
                 <button
                   type="button"
                   onClick={() => copyToClipboard(user.uid, isArabic ? `تم نسخ معرّف Firebase: ${user.uid}` : `Firebase UID copied: ${user.uid}`)}
-                  className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 hover:text-[#4B9FE1] bg-slate-800/80 px-2 py-0.5 rounded transition-colors"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 hover:text-[var(--color-primary-soft)] bg-slate-800/80 px-2 py-0.5 rounded transition-colors"
                   title={t('Copy Firebase UID', 'نسخ معرّف Firebase')}
                 >
                   <span>UID: {user.uid.slice(0, 12)}…</span>
@@ -171,7 +171,7 @@ export default function AdminUserDetailModal({
               key={id}
               onClick={() => setModalTab(id as any)}
               className={`flex items-center gap-1.5 py-3.5 px-3.5 text-xs font-black uppercase tracking-wider border-b-2 transition-all ${
-                modalTab === id ? 'border-[#4B9FE1] text-[#4B9FE1]' : 'border-transparent text-slate-400 hover:text-white'
+                modalTab === id ? 'border-[var(--color-primary-soft)] text-[var(--color-primary-soft)]' : 'border-transparent text-slate-400 hover:text-white'
               }`}
             >
               <Icon className="w-3.5 h-3.5" /> {label}
@@ -208,7 +208,7 @@ export default function AdminUserDetailModal({
                 {user.photoURL && (
                   <button
                     onClick={() => onOpenPhotoLightbox(user.photoURL!, user)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-midnight-bg)]/90 hover:bg-slate-800 text-[#4B9FE1] border border-[#4B9FE1]/30 rounded-xl text-xs font-bold transition-all shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-midnight-bg)]/90 hover:bg-slate-800 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30 rounded-xl text-xs font-bold transition-all shrink-0"
                   >
                     <Eye className="w-3.5 h-3.5" /> {t('View Photo', 'عرض الصورة')}
                   </button>
@@ -219,7 +219,7 @@ export default function AdminUserDetailModal({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-[var(--color-midnight-bg)] p-4 rounded-2xl border border-[var(--color-midnight-border)]/60">
                   <div className="text-xs font-bold text-slate-400 uppercase">{t('Points', 'النقاط')}</div>
-                  <div className="text-xl font-black text-[#4B9FE1] mt-1 font-mono">{user.points || 0}</div>
+                  <div className="text-xl font-black text-[var(--color-primary-soft)] mt-1 font-mono">{user.points || 0}</div>
                 </div>
                 <div className="bg-[var(--color-midnight-bg)] p-4 rounded-2xl border border-[var(--color-midnight-border)]/60">
                   <div className="text-xs font-bold text-slate-400 uppercase">{t('Cognitive Score', 'الدرجة المعرفية')}</div>
@@ -281,7 +281,7 @@ export default function AdminUserDetailModal({
                   {user.lastIp && (
                     <div>
                       <span className="text-slate-400">{t('Last IP:', 'آخر IP:')}</span>{' '}
-                      <span className="font-mono text-[#4B9FE1] font-bold text-xs bg-[var(--color-midnight-bg)] px-2 py-0.5 rounded border border-[var(--color-midnight-border)]/60">
+                      <span className="font-mono text-[var(--color-primary-soft)] font-bold text-xs bg-[var(--color-midnight-bg)] px-2 py-0.5 rounded border border-[var(--color-midnight-border)]/60">
                         {user.lastIp}
                       </span>
                     </div>
@@ -301,7 +301,7 @@ export default function AdminUserDetailModal({
                     <div><span className="text-slate-400">{t('Active Mode:', 'الوضع النشط:')}</span> <span className="font-bold text-sky-400">{user.accessibilityMode}</span></div>
                   )}
                   {user.organization && (
-                    <div><span className="text-slate-400">{t('Organization:', 'المؤسسة:')}</span> <span className="font-bold text-[#4B9FE1]">{user.organization}</span></div>
+                    <div><span className="text-slate-400">{t('Organization:', 'المؤسسة:')}</span> <span className="font-bold text-[var(--color-primary-soft)]">{user.organization}</span></div>
                   )}
                 </div>
               </div>
@@ -347,7 +347,7 @@ export default function AdminUserDetailModal({
                       <button
                         onClick={() => onUpdatePoints(user, 50)}
                         disabled={busyUid === user.uid}
-                        className="px-3.5 py-1.5 bg-[#1769AA] text-white text-xs font-bold rounded-xl hover:bg-[#4B9FE1] transition-colors disabled:opacity-50"
+                        className="px-3.5 py-1.5 bg-[var(--color-primary)] text-white text-xs font-bold rounded-xl hover:bg-[var(--color-primary-soft)] transition-colors disabled:opacity-50"
                       >
                         {t('+50 Points', '+50 نقطة')}
                       </button>
@@ -362,7 +362,7 @@ export default function AdminUserDetailModal({
                         value={user.level || 'Intermediate'}
                         onChange={(e) => onUpdateCognitiveLevel(user, e.target.value as CognitiveLevel)}
                         disabled={busyUid === user.uid}
-                        className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] cursor-pointer"
+                        className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] cursor-pointer"
                       >
                         <option value="Basic">{t('Level: Basic', 'المستوى: أساسي')}</option>
                         <option value="Intermediate">{t('Level: Intermediate', 'المستوى: متوسط')}</option>
@@ -374,7 +374,7 @@ export default function AdminUserDetailModal({
                     value={user.country && user.country !== 'Unknown' && user.country !== 'N/A' ? user.country : ''}
                     onChange={(e) => onUpdateCountry(user, e.target.value)}
                     disabled={busyUid === user.uid}
-                    className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] cursor-pointer"
+                    className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/50 text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] cursor-pointer"
                     title={t("Set or update user's country", 'تحديد أو تحديث بلد المستخدم')}
                   >
                     <option value="" disabled>{t('Set Country...', 'حددي البلد...')}</option>
@@ -407,7 +407,7 @@ export default function AdminUserDetailModal({
                   </p>
                 </div>
                 {loadingLogins && (
-                  <div className="flex items-center gap-2 text-xs text-[#4B9FE1]">
+                  <div className="flex items-center gap-2 text-xs text-[var(--color-primary-soft)]">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>{t('Fetching logs…', 'جاري تحميل السجلات…')}</span>
                   </div>
@@ -466,7 +466,7 @@ export default function AdminUserDetailModal({
               ) : (
                 <div className="p-6 bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)]/60 rounded-2xl space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-[var(--color-midnight-border)]/30 text-[#4B9FE1] border border-[#4B9FE1]/20">
+                    <div className="p-2.5 rounded-xl bg-[var(--color-midnight-border)]/30 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/20">
                       <Globe className="w-5 h-5" />
                     </div>
                     <div>

@@ -121,7 +121,7 @@ export default function ProactiveSuggestionCard({
     badgeText: isAr ? 'مراجعة تثبيت' : L('Retention Review'),
     icon: RotateCcw,
     iconColor: 'text-sky-400',
-    actionBtn: 'from-[#1769AA] to-[#1769AA] hover:from-[#0D4778] hover:to-[#0D4778] text-white shadow-sky-500/20',
+    actionBtn: 'from-[var(--color-primary)] to-[var(--color-primary)] hover:from-[var(--color-primary-press)] hover:to-[var(--color-primary-press)] text-white shadow-sky-500/20',
   };
 
   if (typeKey === 'repeated_struggle' || typeKey === 'cognitive_strain' || typeKey === 'prerequisite_link') {
@@ -155,7 +155,7 @@ export default function ProactiveSuggestionCard({
       badgeText: isAr ? 'استراتيجية عالية الفاعلية' : L('Optimal Strategy'),
       icon: Zap,
       iconColor: 'text-[#38BDF8]',
-      actionBtn: 'from-[#1769AA] to-[#1769AA] hover:from-[#0D4778] hover:to-[#0D4778] text-white shadow-[#38BDF8]/20',
+      actionBtn: 'from-[var(--color-primary)] to-[var(--color-primary)] hover:from-[var(--color-primary-press)] hover:to-[var(--color-primary-press)] text-white shadow-[#38BDF8]/20',
     };
   }
 

@@ -114,7 +114,7 @@ export const ReadingSupportPanel: React.FC<ReadingSupportPanelProps> = ({
             aria-pressed={tool === t.id}
             className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
               tool === t.id
-                ? 'bg-[#1769AA] text-white'
+                ? 'bg-[var(--color-primary)] text-white'
                 : isDarkMode
                   ? 'bg-stone-800 text-stone-300 hover:bg-stone-700'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
@@ -167,7 +167,7 @@ export const ReadingSupportPanel: React.FC<ReadingSupportPanelProps> = ({
                   <React.Fragment key={si}>
                     <span className={si % 2 === 0 ? 'font-black' : ''}>{syl}</span>
                     {si < chunk.syllables.length - 1 && (
-                      <span className="text-[#4B9FE1] font-black">·</span>
+                      <span className="text-[var(--color-primary-soft)] font-black">·</span>
                     )}
                   </React.Fragment>
                 ))}

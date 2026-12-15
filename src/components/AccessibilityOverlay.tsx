@@ -709,7 +709,7 @@ export default function AccessibilityOverlay({
         onClick={() => toggleControlsHidden(false)}
         title="Show accessibility controls"
         aria-label="Show accessibility controls"
-        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:bg-[var(--color-midnight-surface)]/90 text-[#1769AA] dark:text-[#4B9FE1] shadow-md border border-[#CBD5E1] dark:border-[var(--color-midnight-border)] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[var(--color-midnight-border)] active:scale-95 pointer-events-auto transition-all"
+        className="fixed bottom-3 start-3 md:bottom-20 md:start-24 z-50 w-12 h-12 rounded-full bg-white/95 dark:bg-[var(--color-midnight-surface)]/90 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] shadow-md border border-[#CBD5E1] dark:border-[var(--color-midnight-border)] backdrop-blur-md flex items-center justify-center hover:bg-[#EAF1FA] dark:hover:bg-[var(--color-midnight-border)] active:scale-95 pointer-events-auto transition-all"
       >
         <Eye className="w-5 h-5" />
       </button>

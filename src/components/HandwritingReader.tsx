@@ -75,7 +75,7 @@ export default function HandwritingReader({ isAr }: { isAr: boolean }) {
               </div>
               <ImagePickButtons id="handwriting-upload" isAr={isAr} onChange={handleHandwritingPicked} />
               {hwPreview && (
-                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />
+                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[var(--color-primary)]/40 shadow-md bg-white dark:bg-[var(--color-midnight-surface)] p-1" />
               )}
               {hwStatus === 'working' && (
                 <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
@@ -101,7 +101,7 @@ export default function HandwritingReader({ isAr }: { isAr: boolean }) {
                         : <span key={idx}>{part}</span>
                     )}
                   </p>
-                  <ListenButton isAr={isAr} onSpeak={() => speakText(hwText)} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen to Transcript', 'استمع للنص كاملاً')} />
+                  <ListenButton isAr={isAr} onSpeak={() => speakText(hwText)} className="px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen to Transcript', 'استمع للنص كاملاً')} />
                   <FollowUpAsk key={hwPreview || 'x'} isAr={isAr} imageDataUrl={hwPreview} contextText={hwText} />
                 </div>
               )}

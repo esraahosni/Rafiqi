@@ -24,7 +24,7 @@ export default function ChatQuickActions({
   const actions = [
     {
       id: 'doc',
-      icon: <FileText className="w-3.5 h-3.5 text-[#4B9FE1]" />,
+      icon: <FileText className="w-3.5 h-3.5 text-[var(--color-primary-soft)]" />,
       label: localize(profile.language, 'Analyze Document', 'تحليل مستند / PDF'),
       onClick: onUploadDocument,
     },
@@ -63,7 +63,7 @@ export default function ChatQuickActions({
     },
     {
       id: 'takeaways',
-      icon: <Lightbulb className="w-3.5 h-3.5 text-[#4B9FE1]" />,
+      icon: <Lightbulb className="w-3.5 h-3.5 text-[var(--color-primary-soft)]" />,
       label: localize(profile.language, 'Key Takeaways', 'الخلاصة وأهم النقاط'),
       onClick: () => {
         const prompt = isArabic

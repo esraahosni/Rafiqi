@@ -115,7 +115,7 @@ export const SpatialMemoryTrajectoryView: React.FC<SpatialMemoryTrajectoryViewPr
                   onClick={() => handleSelect(cand)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border ${
                     isChosen
-                      ? 'bg-[#1769AA] text-white border-[#38BDF8] shadow-md shadow-[#38BDF8]/20'
+                      ? 'bg-[var(--color-primary)] text-white border-[#38BDF8] shadow-md shadow-[#38BDF8]/20'
                       : 'bg-[#181d36] text-slate-300 border-[#4A1224]/50 hover:border-slate-500'
                   }`}
                 >
@@ -182,14 +182,14 @@ export const SpatialMemoryTrajectoryView: React.FC<SpatialMemoryTrajectoryViewPr
                   placeholder={isAr ? 'الغرفة (مثال: غرفة المعيشة)' : L('Room (e.g. Living Room)')}
                   value={correctedRoom}
                   onChange={(e) => setCorrectedRoom(e.target.value)}
-                  className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224]/50 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#38BDF8]"
+                  className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224]/50 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[#38BDF8]"
                 />
                 <input
                   type="text"
                   placeholder={isAr ? 'السطح (مثال: ترابيزة القهوة)' : L('Surface (e.g. Coffee Table)')}
                   value={correctedSurface}
                   onChange={(e) => setCorrectedSurface(e.target.value)}
-                  className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224]/50 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#38BDF8]"
+                  className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224]/50 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[#38BDF8]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-1">
@@ -202,7 +202,7 @@ export const SpatialMemoryTrajectoryView: React.FC<SpatialMemoryTrajectoryViewPr
                 <button
                   onClick={handleSaveCorrection}
                   disabled={!correctedRoom.trim() || !correctedSurface.trim()}
-                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-[#1769AA] text-white hover:bg-[#38BDF8] disabled:opacity-50 transition-all"
+                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-[var(--color-primary)] text-white hover:bg-[#38BDF8] disabled:opacity-50 transition-all"
                 >
                   {isAr ? 'حفظ التصحيح' : L('Save Correction')}
                 </button>

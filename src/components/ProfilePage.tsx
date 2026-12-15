@@ -249,28 +249,28 @@ export default function ProfilePage({
         nameAr: 'أسس علوم الحاسب والبرمجة',
         percentage: getAvgAccuracy(['variables_types', 'control_flow', 'functions']),
         hasData: hasRecords(['variables_types', 'control_flow', 'functions']),
-        gradient: 'from-[#1769AA] to-[#4B9FE1]',
+        gradient: 'from-[var(--color-primary)] to-[var(--color-primary-soft)]',
       },
       {
         nameEn: 'Data Structures & Algorithms',
         nameAr: 'هياكل البيانات والخوارزميات',
         percentage: getAvgAccuracy(['memory_addresses', 'data_structures', 'binary_trees', 'algorithmic_complexity']),
         hasData: hasRecords(['memory_addresses', 'data_structures', 'binary_trees', 'algorithmic_complexity']),
-        gradient: 'from-[#1769B0] to-[#1769AA]',
+        gradient: 'from-[#1769B0] to-[var(--color-primary)]',
       },
       {
         nameEn: 'Web Development',
         nameAr: 'تطوير تطبيقات الويب والواجهات',
         percentage: getAvgAccuracy(['web_development', 'http_protocols', 'dom_manipulation']),
         hasData: hasRecords(['web_development', 'http_protocols', 'dom_manipulation']),
-        gradient: 'from-[#1769AA] to-[#4B9FE1]',
+        gradient: 'from-[var(--color-primary)] to-[var(--color-primary-soft)]',
       },
       {
         nameEn: 'Database Systems',
         nameAr: 'أنظمة قواعد البيانات وإدارتها',
         percentage: getAvgAccuracy(['database_systems', 'sql_queries', 'normalization']),
         hasData: hasRecords(['database_systems', 'sql_queries', 'normalization']),
-        gradient: 'from-[#1769AA] to-[#4B9FE1]',
+        gradient: 'from-[var(--color-primary)] to-[var(--color-primary-soft)]',
       },
     ];
   }, [masteryRecords]);
@@ -426,7 +426,7 @@ export default function ProfilePage({
     >
       {/* Ambient Deep Navy Glowing Backdrops */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] bg-[#1769AA]/10 rounded-full blur-[140px]" />
+        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] bg-[var(--color-primary)]/10 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 -right-32 w-[520px] h-[520px] bg-[#1769B0]/10 rounded-full blur-[140px]" />
       </div>
 
@@ -441,9 +441,9 @@ export default function ProfilePage({
               <button
                 type="button"
                 onClick={onNavigateBack}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] hover:border-[#4B9FE1]/50 text-xs font-semibold text-[#F4F7FB] hover:bg-[var(--color-midnight-bg)] transition-all cursor-pointer shadow-xs active:scale-95"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] hover:border-[var(--color-primary-soft)]/50 text-xs font-semibold text-[#F4F7FB] hover:bg-[var(--color-midnight-bg)] transition-all cursor-pointer shadow-xs active:scale-95"
               >
-                <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180 text-[#4B9FE1]" />
+                <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180 text-[var(--color-primary-soft)]" />
                 <span>{localize(profile.language, 'Back to Hub', 'العودة للمركز الرئيسي')}</span>
               </button>
             )}
@@ -455,7 +455,7 @@ export default function ProfilePage({
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="p-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] hover:border-[#4B9FE1]/50 text-[#B8C7D9] hover:text-sky-400 transition-all cursor-pointer shadow-xs"
+                className="p-2 rounded-xl bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] hover:border-[var(--color-primary-soft)]/50 text-[#B8C7D9] hover:text-sky-400 transition-all cursor-pointer shadow-xs"
                 title={isDarkMode ? 'التبديل للوضع النهاري' : 'التبديل للوضع الليلي'}
               >
                 {isDarkMode ? <Sun className="w-4 h-4 text-sky-400" /> : <Moon className="w-4 h-4" />}
@@ -474,7 +474,7 @@ export default function ProfilePage({
                   });
                   setIsEditing(true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#1769AA] hover:bg-[#4B9FE1] text-[var(--color-midnight-bg)] font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#1769AA]/20 cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] text-[var(--color-midnight-bg)] font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[var(--color-primary)]/20 cursor-pointer active:scale-95"
               >
                 <Edit3 className="w-3.5 h-3.5" /> 
                 <span>{localize(profile.language, 'Edit Profile', 'تعديل الملف')}</span>
@@ -493,7 +493,7 @@ export default function ProfilePage({
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-5 py-2 bg-[#1769AA] hover:bg-[#4B9FE1] text-[var(--color-midnight-bg)] rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#1769AA]/20 active:scale-95 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
+                  className="px-5 py-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] text-[var(--color-midnight-bg)] rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[var(--color-primary)]/20 active:scale-95 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />} 
                   <span>{saving ? localize(profile.language, 'Saving...', 'جاري الحفظ...') : localize(profile.language, 'Save Changes', 'حفظ التعديلات')}</span>
@@ -523,8 +523,8 @@ export default function ProfilePage({
         <div className="grid grid-cols-2 gap-3">
           
           {/* Card 1: Academic Level */}
-          <div className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[#4B9FE1]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-start">
-            <div className="w-12 h-12 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1] shrink-0">
+          <div className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[var(--color-primary-soft)]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-start">
+            <div className="w-12 h-12 rounded-xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)] shrink-0">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div className="min-w-0 flex-1">
@@ -538,8 +538,8 @@ export default function ProfilePage({
           </div>
 
           {/* Card 4: Study Sessions */}
-          <div className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[#4B9FE1]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-start">
-            <div className="w-12 h-12 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-[#4B9FE1] shrink-0">
+          <div className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[var(--color-primary-soft)]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-start">
+            <div className="w-12 h-12 rounded-xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 flex items-center justify-center text-[var(--color-primary-soft)] shrink-0">
               <Clock className="w-6 h-6" />
             </div>
             <div className="min-w-0 flex-1">
@@ -558,10 +558,10 @@ export default function ProfilePage({
 
         {/* ── EDIT FORM MODAL / DRAWER (WHEN IS_EDITING IS TRUE) ── */}
         {isEditing && (
-          <div className="bg-[var(--color-midnight-bg)] border border-[#4B9FE1]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in duration-200">
+          <div className="bg-[var(--color-midnight-bg)] border border-[var(--color-primary-soft)]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in duration-200">
             <div className="flex items-center justify-between border-b border-[var(--color-midnight-border)] pb-4">
               <h3 className="text-base font-bold text-[#F4F7FB] flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-[#4B9FE1]" />
+                <Edit3 className="w-4 h-4 text-[var(--color-primary-soft)]" />
                 <span>{localize(profile.language, 'Edit Academic Information', 'تعديل البيانات الأكاديمية')}</span>
               </h3>
               <button 
@@ -575,7 +575,7 @@ export default function ProfilePage({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-start">
               <div>
-                <label htmlFor="profile-full-name" className="text-xs font-bold text-[#4B9FE1] block mb-1.5">
+                <label htmlFor="profile-full-name" className="text-xs font-bold text-[var(--color-primary-soft)] block mb-1.5">
                   {localize(profile.language, 'Full Name', 'الاسم الكامل')}
                 </label>
                 <input 
@@ -585,19 +585,19 @@ export default function ProfilePage({
                   value={editedProfile.name || ''}
                   onChange={(e) => handleChange('name', e.target.value)}
                   placeholder={studentDisplayName}
-                  className="min-h-[48px] w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1]"
+                  className="min-h-[48px] w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="profile-education-level" className="text-xs font-bold text-[#4B9FE1] block mb-1.5">
+                <label htmlFor="profile-education-level" className="text-xs font-bold text-[var(--color-primary-soft)] block mb-1.5">
                   {localize(profile.language, 'Education Level', 'المرحلة الدراسية')}
                 </label>
                 <select 
                   id="profile-education-level"
                   value={editedProfile.educationLevel || ''}
                   onChange={(e) => handleChange('educationLevel', e.target.value as EducationLevel)}
-                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] cursor-pointer"
+                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] cursor-pointer"
                 >
                   <option value="">{localize(profile.language, 'Not set', 'غير محدد')}</option>
                   <option value="University">University Level (مرحلة جامعية)</option>
@@ -608,14 +608,14 @@ export default function ProfilePage({
               </div>
 
               <div>
-                <label htmlFor="profile-university" className="text-xs font-bold text-[#4B9FE1] block mb-1.5">
+                <label htmlFor="profile-university" className="text-xs font-bold text-[var(--color-primary-soft)] block mb-1.5">
                   {localize(profile.language, 'University', 'الجامعة')}
                 </label>
                 <select 
                   id="profile-university"
                   value={editedProfile.university || displayUniversity}
                   onChange={(e) => handleChange('university', e.target.value)}
-                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] cursor-pointer"
+                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] cursor-pointer"
                 >
                   {EGYPTIAN_UNIVERSITIES.map(u => (
                     <option key={u} value={u}>{u}</option>
@@ -624,14 +624,14 @@ export default function ProfilePage({
               </div>
 
               <div>
-                <label htmlFor="profile-faculty" className="text-xs font-bold text-[#4B9FE1] block mb-1.5">
+                <label htmlFor="profile-faculty" className="text-xs font-bold text-[var(--color-primary-soft)] block mb-1.5">
                   {localize(profile.language, 'Faculty / Major', 'الكلية أو التخصص')}
                 </label>
                 <select 
                   id="profile-faculty"
                   value={editedProfile.faculty || displayFaculty}
                   onChange={(e) => handleChange('faculty', e.target.value)}
-                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] cursor-pointer"
+                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] cursor-pointer"
                 >
                   {POPULAR_FACULTIES.map(f => (
                     <option key={f} value={f}>{f}</option>
@@ -640,14 +640,14 @@ export default function ProfilePage({
               </div>
 
               <div>
-                <label htmlFor="profile-language" className="text-xs font-bold text-[#4B9FE1] block mb-1.5">
+                <label htmlFor="profile-language" className="text-xs font-bold text-[var(--color-primary-soft)] block mb-1.5">
                   {localize(profile.language, 'Platform Language', 'لغة المنصة')}
                 </label>
                 <select 
                   id="profile-language"
                   value={editedProfile.language || 'Arabic'}
                   onChange={(e) => handleChange('language', e.target.value as LanguagePreference)}
-                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] cursor-pointer"
+                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] cursor-pointer"
                 >
                   {LANGUAGE_OPTIONS.map(opt => (
                     <option key={opt.id} value={opt.id}>{opt.flag} {isAr ? opt.nameAr : L(opt.nameEn)}</option>
@@ -656,14 +656,14 @@ export default function ProfilePage({
               </div>
 
               <div>
-                <label htmlFor="profile-access-mode" className="text-xs font-bold text-[#4B9FE1] block mb-1.5">
+                <label htmlFor="profile-access-mode" className="text-xs font-bold text-[var(--color-primary-soft)] block mb-1.5">
                   {localize(profile.language, 'Accessibility Accommodations', 'نمط الإتاحة')}
                 </label>
                 <select 
                   id="profile-access-mode"
                   value={editedProfile.accessibilityMode || 'None'}
                   onChange={(e) => handleChange('accessibilityMode', e.target.value as AccessibilityMode)}
-                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-[#4B9FE1] cursor-pointer"
+                  className="w-full bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:border-[var(--color-primary-soft)] cursor-pointer"
                 >
                   <option value="None">{localize(profile.language, 'Standard (Standard AI)', 'قياسي (عام)')}</option>
                   <option value="Visual">{localize(profile.language, 'Visual Companion (Audio & Camera)', 'بصري (كاميرا وصوت)')}</option>
@@ -685,7 +685,7 @@ export default function ProfilePage({
             <div className="bg-[var(--color-midnight-bg)] border border-[var(--color-midnight-border)] rounded-[28px] p-6 sm:p-8 flex flex-col items-center text-center shadow-lg relative">
               
               {/* Circular Avatar with Monogram & Verified Badge */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[#1769AA] to-[#4B9FE1] flex items-center justify-center relative shadow-lg shadow-[#1769AA]/25 border-2 border-[var(--color-midnight-border)] group overflow-hidden">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-primary-soft)] flex items-center justify-center relative shadow-lg shadow-[var(--color-primary)]/25 border-2 border-[var(--color-midnight-border)] group overflow-hidden">
                 {profile.photoURL ? (
                   <img 
                     src={profile.photoURL} 
@@ -702,7 +702,7 @@ export default function ProfilePage({
                 {/* Edit Photo Overlay in Edit Mode */}
                 {isEditing && (
                   <label className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity text-white">
-                    <Camera className="w-5 h-5 text-[#4B9FE1] mb-1" />
+                    <Camera className="w-5 h-5 text-[var(--color-primary-soft)] mb-1" />
                     <span className="text-xs font-bold">{localize(profile.language, 'Change', 'تغيير')}</span>
                     <input id="profile-photo-upload" type="file" accept="image/*" className="hidden" aria-label={localize(profile.language, 'Upload profile photo', 'رفع صورة الملف الشخصي')} onChange={handlePhotoUpload} />
                   </label>
@@ -780,9 +780,9 @@ export default function ProfilePage({
                 <button
                   type="button"
                   onClick={() => setShowPassportModal(true)}
-                  className="w-full py-3 px-4 rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[#102C4D] border border-[var(--color-midnight-border)] hover:border-[#4B9FE1]/40 text-[#4B9FE1] text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs active:scale-95"
+                  className="w-full py-3 px-4 rounded-xl bg-[var(--color-midnight-bg)] hover:bg-[#102C4D] border border-[var(--color-midnight-border)] hover:border-[var(--color-primary-soft)]/40 text-[var(--color-primary-soft)] text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs active:scale-95"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#4B9FE1]" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--color-primary-soft)]" />
                   <span>{localize(profile.language, 'Universal Accommodation Passport', 'جواز السفر الميسر الشامل')}</span>
                 </button>
               </div>
@@ -800,7 +800,7 @@ export default function ProfilePage({
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[var(--color-midnight-border)]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 text-[#4B9FE1]">
+                  <div className="p-2 rounded-xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 text-[var(--color-primary-soft)]">
                     <BarChart2 className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-[#F4F7FB]">
@@ -849,7 +849,7 @@ export default function ProfilePage({
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[var(--color-midnight-border)]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 text-[#4B9FE1]">
+                  <div className="p-2 rounded-xl bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/40 text-[var(--color-primary-soft)]">
                     <Clock className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-[#F4F7FB]">
@@ -871,7 +871,7 @@ export default function ProfilePage({
                     <button
                       type="button"
                       onClick={() => setShowClearConfirm(true)}
-                      className="min-h-[36px] px-2.5 rounded-xl border border-[var(--color-midnight-border)] text-[#B8C7D9] hover:text-[#F4F7FB] hover:border-rose-400/60 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
+                      className="min-h-[36px] px-2.5 rounded-xl border border-[var(--color-midnight-border)] text-[#B8C7D9] hover:text-[#F4F7FB] hover:border-rose-400/60 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)]"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{localize(profile.language, 'Clear history', 'مسح السجل')}</span>
@@ -902,7 +902,7 @@ export default function ProfilePage({
                       type="button"
                       onClick={handleClearActivity}
                       disabled={clearingActivity}
-                      className="min-h-[48px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
+                      className="min-h-[48px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)]"
                     >
                       {clearingActivity ? (
                         <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -919,7 +919,7 @@ export default function ProfilePage({
                       type="button"
                       onClick={() => setShowClearConfirm(false)}
                       disabled={clearingActivity}
-                      className="min-h-[48px] px-4 rounded-xl border border-[var(--color-midnight-border)] text-[#F4F7FB] hover:border-[#4B9FE1]/60 text-xs font-bold cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
+                      className="min-h-[48px] px-4 rounded-xl border border-[var(--color-midnight-border)] text-[#F4F7FB] hover:border-[var(--color-primary-soft)]/60 text-xs font-bold cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)]"
                     >
                       {localize(profile.language, 'Cancel', 'إلغاء')}
                     </button>
@@ -964,11 +964,11 @@ export default function ProfilePage({
                           </td>
                           <td className="py-3.5 px-3 text-end whitespace-nowrap">
                             {act.resultType === 'completed' ? (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1769AA]/25 text-[#4B9FE1] border border-[#1769AA]/40">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--color-primary)]/25 text-[var(--color-primary-soft)] border border-[var(--color-primary)]/40">
                                 {act.result}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1769AA]/20 text-[#4B9FE1] border border-[#1769AA]/30">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--color-primary)]/20 text-[var(--color-primary-soft)] border border-[var(--color-primary)]/30">
                                 {act.result}
                               </span>
                             )}

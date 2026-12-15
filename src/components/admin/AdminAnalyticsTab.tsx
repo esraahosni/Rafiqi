@@ -45,7 +45,7 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
     <div className="space-y-6 animate-in fade-in duration-200">
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: t('Total Registered Users', 'إجمالي المستخدمين المسجلين'), value: users.length, Icon: Users, cls: 'bg-[var(--color-midnight-border)]/40 text-[#4B9FE1] border border-[#4B9FE1]/30' },
+          { label: t('Total Registered Users', 'إجمالي المستخدمين المسجلين'), value: users.length, Icon: Users, cls: 'bg-[var(--color-midnight-border)]/40 text-[var(--color-primary-soft)] border border-[var(--color-primary-soft)]/30' },
           { label: t('Active in Last 24h', 'نشط خلال 24 ساعة'), value: users.filter(u => daysSinceActive(u) <= 1).length, Icon: Sparkles, cls: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' },
           { label: t('Active in Last 7 Days', 'نشط خلال 7 أيام'), value: users.filter(u => daysSinceActive(u) <= 7).length, Icon: Activity, cls: 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/30' },
           { label: t('Accessibility Users', 'مستخدمو إمكانية الوصول'), value: a11yCount, Icon: Heart, cls: 'bg-rose-500/15 text-rose-400 border border-rose-500/30' },
@@ -66,7 +66,7 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
         {/* Cognitive Stage Breakdown */}
         <div className="backdrop-blur-xl bg-[var(--color-midnight-bg)]/70 border border-[var(--color-midnight-border)]/60 shadow-2xl rounded-3xl p-6">
           <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
-            <Brain className="w-4 h-4 text-[#4B9FE1]" /> {t('Cognitive Stages', 'المستويات الدراسية')}
+            <Brain className="w-4 h-4 text-[var(--color-primary-soft)]" /> {t('Cognitive Stages', 'المستويات الدراسية')}
           </h3>
           <div className="space-y-3.5">
             {(['Basic', 'Intermediate', 'Advanced', 'Not set'] as (CognitiveLevel | 'Not set')[]).map(lvl => {
@@ -80,7 +80,7 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
                     <span className="text-slate-400 font-mono">{count} ({pct}%)</span>
                   </div>
                   <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#1769AA] rounded-full transition-all" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-[var(--color-primary)] rounded-full transition-all" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );

@@ -330,7 +330,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <button
               type="button"
               onClick={handleScrollToSections}
-              className="min-h-[48px] px-5 py-2.5 bg-[#1769AA] hover:bg-[#0D4778] active:bg-[#09355B] text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm shadow-[#1769AA]/20 inline-flex items-center gap-2 cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+              className="min-h-[48px] px-5 py-2.5 bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] active:bg-[#09355B] text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm shadow-[var(--color-primary)]/20 inline-flex items-center gap-2 cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-primary)]"
               aria-label={t('Explore Your Tools', 'استكشف أدواتك')}
             >
               <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -353,9 +353,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               placeholder={t('Search any tool', 'ابحث عن أي أداة')}
               className={`w-full min-h-[48px] text-sm font-medium ps-9 pe-10 py-2 rounded-xl border ${
                 isDarkMode 
-                  ? 'bg-[#0E2745] border-[var(--color-midnight-border)] text-white placeholder-slate-400 focus:border-[#1769AA]' 
-                  : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#1769AA]'
-              } transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/30`}
+                  ? 'bg-[#0E2745] border-[var(--color-midnight-border)] text-white placeholder-slate-400 focus:border-[var(--color-primary)]' 
+                  : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[var(--color-primary)]'
+              } transition-all outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30`}
               aria-label={t('Global Tool Search', 'البحث في الأدوات والخدمات')}
             />
             {searchQuery && (
@@ -399,7 +399,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-slate-900 dark:text-white truncate">{item.title}</span>
-                        <span className="text-xs font-semibold px-2 py-0.2 rounded-full bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1] shrink-0">
+                        <span className="text-xs font-semibold px-2 py-0.2 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] shrink-0">
                           {item.sectionTitle}
                         </span>
                       </div>
@@ -427,7 +427,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         <div className="flex items-center justify-between px-1">
           <div>
             <h2 className="text-sm font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#1769AA] dark:text-[#4B9FE1]" aria-hidden="true" />
+              <Layers className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" aria-hidden="true" />
               <span>{t('The Six Official Product Sections', 'أقسام رفيقي الستة الرسمية')}</span>
             </h2>
             <p className="hidden text-xs text-slate-500 dark:text-[#94A3B8] mt-0.5">
@@ -458,26 +458,26 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 }}
                 className={`group p-3.5 rounded-xl border text-start transition-all cursor-pointer flex flex-col gap-2.5 shadow-xs ${
                   isDarkMode 
-                    ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] hover:border-[#1769AA]' 
-                    : 'bg-white border-slate-300 shadow-sm hover:border-[#1769AA]'
-                } hover:-translate-y-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]`}
+                    ? 'bg-[var(--color-midnight-surface)] border-[var(--color-midnight-border)] hover:border-[var(--color-primary)]' 
+                    : 'bg-white border-slate-300 shadow-sm hover:border-[var(--color-primary)]'
+                } hover:-translate-y-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]`}
                 aria-label={`${isAr ? sec.titleAr : L(sec.titleEn)} — ${sec.features.length} ${isAr ? 'أدوات' : L('tools')}`}
               >
                 <div className="flex items-center gap-2.5">
                   <div className="relative shrink-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1] group-hover:bg-[#1769AA] group-hover:text-white flex items-center justify-center transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] group-hover:bg-[var(--color-primary)] group-hover:text-white flex items-center justify-center transition-colors">
                       <SecIcon className="w-5 h-5" aria-hidden="true" />
                     </div>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#1769AA] dark:group-hover:text-[#4B9FE1] transition-colors break-words">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[var(--color-primary)] dark:group-hover:text-[var(--color-primary-soft)] transition-colors break-words">
                       {isAr ? sec.titleAr : L(sec.titleEn)}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-[#94A3B8] leading-relaxed line-clamp-2 mt-0.5">
                       {isAr ? sec.shortExplanationAr : L(sec.shortExplanationEn)}
                     </p>
                   </div>
-                  <span className="shrink-0 self-start text-xs font-bold px-2 py-0.5 rounded-full bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]">
+                  <span className="shrink-0 self-start text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
                     {(isFrenchActive() && !isAr ? `${sec.features.length} outils` : t(`${sec.features.length} tools`, `${sec.features.length} أدوات`))}
                   </span>
                 </div>
@@ -498,13 +498,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                             onNavigate?.(f.targetView === 'communicate' ? 'communication' : f.targetView, f.targetTab);
                           }}
                           onKeyDown={(e) => e.stopPropagation()}
-                          className={`min-h-[48px] px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-colors ${
+                          className={`min-h-[48px] px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-colors ${
                             isDarkMode
-                              ? 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-border)] text-slate-200 hover:border-[#1769AA]'
-                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-[#1769AA]'
+                              ? 'bg-[var(--color-midnight-bg)] border-[var(--color-midnight-border)] text-slate-200 hover:border-[var(--color-primary)]'
+                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-[var(--color-primary)]'
                           }`}
                         >
-                          <FIcon className="w-3.5 h-3.5 shrink-0 text-[#1769AA] dark:text-[#4B9FE1]" aria-hidden="true" />
+                          <FIcon className="w-3.5 h-3.5 shrink-0 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" aria-hidden="true" />
                           <span>{label}</span>
                         </button>
                       );
@@ -523,7 +523,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       >
         <div className="flex items-center justify-between px-1">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="w-3.5 h-3.5 text-[#1769AA] dark:text-[#4B9FE1]" aria-hidden="true" />
+            <Clock className="w-3.5 h-3.5 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]" aria-hidden="true" />
             <span>{t('Recent Activity', 'النشاط الأخير')}</span>
           </h2>
           {consolidatedRecentActivity.length > 0 && (
@@ -544,7 +544,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#1769AA]/10 text-[#1769AA] dark:text-[#4B9FE1]">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary-soft)]">
                       {item.categoryLabel}
                     </span>
                   </div>
@@ -558,7 +558,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <button
                   type="button"
                   onClick={item.action}
-                  className="text-xs font-bold text-[#1769AA] dark:text-[#4B9FE1] hover:underline flex items-center justify-between pt-1 cursor-pointer outline-none focus-visible:underline"
+                  className="text-xs font-bold text-[var(--color-primary)] dark:text-[var(--color-primary-soft)] hover:underline flex items-center justify-between pt-1 cursor-pointer outline-none focus-visible:underline"
                 >
                   <span>{item.actionLabel}</span>
                   <ArrowRight className={`w-3.5 h-3.5 ${isAr ? 'rotate-180' : ''}`} />
@@ -586,7 +586,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <button
               type="button"
               onClick={() => onSelectSection('read_learn')}
-              className="px-3.5 py-1.5 rounded-xl bg-[#1769AA] text-white text-xs font-bold hover:bg-[#0D4778] transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
+              className="px-3.5 py-1.5 rounded-xl bg-[var(--color-primary)] text-white text-xs font-bold hover:bg-[var(--color-primary-press)] transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
             >
               <span>{t('Explore Read & Learn', 'استكشف قسم القراءة والتعلّم')}</span>
               <ArrowRight className={`w-3.5 h-3.5 ${isAr ? 'rotate-180' : ''}`} />

@@ -65,13 +65,13 @@ export default function FollowUpAsk({
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') ask(); }}
-          className="w-full min-h-[48px] min-w-0 p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+          className="w-full min-h-[48px] min-w-0 p-2.5 rounded-xl bg-[var(--color-midnight-elevated)] border border-[var(--color-midnight-border)] text-sm text-[#F8FAFC] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] px-4 py-2.5"
         />
         <button
           type="button"
           onClick={ask}
           disabled={busy || !question.trim()}
-          className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-50 text-white text-sm font-bold cursor-pointer flex items-center justify-center"
+          className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary-press)] disabled:opacity-50 text-white text-sm font-bold cursor-pointer flex items-center justify-center"
         >
           {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : loc('Ask', 'اسأل')}
         </button>
@@ -82,7 +82,7 @@ export default function FollowUpAsk({
           <div key={i} className="p-3 rounded-xl bg-[var(--color-midnight-surface)] border border-[var(--color-midnight-border)] space-y-1">
             <p className="text-xs text-[#94A3B8]">{t.q}</p>
             <p className="text-sm text-[#F8FAFC] whitespace-pre-wrap">{t.a}</p>
-            <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(t.a, isAr ? 'ar-SA' : 'en-US'); }} className="text-xs font-bold text-[#4B9FE1] hover:text-white flex items-center gap-1 cursor-pointer" iconClassName="w-3.5 h-3.5" label={loc('Listen', 'استمع')} />
+            <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(t.a, isAr ? 'ar-SA' : 'en-US'); }} className="text-xs font-bold text-[var(--color-primary-soft)] hover:text-white flex items-center gap-1 cursor-pointer" iconClassName="w-3.5 h-3.5" label={loc('Listen', 'استمع')} />
           </div>
         ))}
       </div>

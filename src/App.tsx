@@ -1523,7 +1523,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div
-        className={`app-navy flex w-full h-[100dvh] ${isDarkMode ? 'bg-[var(--color-midnight-bg)] text-stone-100' : 'bg-[#F5F9FD] text-stone-900'} font-sans overflow-hidden selection:bg-[#1769AA]/25 transition-all duration-300 ${
+        className={`app-navy flex w-full h-[100dvh] ${isDarkMode ? 'bg-[var(--color-midnight-bg)] text-stone-100' : 'bg-[#F5F9FD] text-stone-900'} font-sans overflow-hidden selection:bg-[var(--color-primary)]/25 transition-all duration-300 ${
           profile?.accessibilityMode === 'Visual' ? 'text-lg contrast-125' : ''
         }`}
         dir={direction}
@@ -1651,7 +1651,7 @@ export default function App() {
               sibling chip row is gone from EVERY page, التخصيص included. Sibling pages
               live only as chips on the home hub section cards (HomeDashboard). */}
 
-          <main id="main-content" tabIndex={-1} className="flex-1 relative overflow-hidden flex flex-col md:flex-row focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]">
+          <main id="main-content" tabIndex={-1} className="flex-1 relative overflow-hidden flex flex-col md:flex-row focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]">
             <Suspense
               fallback={
                 <div role="status" aria-live="polite" className="flex-1 flex items-center justify-center bg-[var(--color-midnight-bg)] text-teal-400">
