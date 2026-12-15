@@ -1562,7 +1562,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
   };
 
   return (
-    <div className={`rf-field-page tool-auto flex-1 flex flex-col text-white overflow-hidden relative selection:bg-[#1769AA]/25 selection:text-white ${isEmbedded ? 'h-full' : 'h-[var(--app-h,100dvh)]'}`}>
+    <div className={`rf-field-page tool-auto flex-1 flex flex-col text-main relative selection:bg-[#1769AA]/25 selection:text-white ${isEmbedded ? '' : ''}`}>
 
       {/* File Preview Modal */}
       <AnimatePresence>
@@ -1691,38 +1691,9 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
       </AnimatePresence>
 
       {/* A. Compact module toolbar (the app shell's GlobalHeader owns navigation chrome) */}
-      <header className="bg-white dark:surface-page border-b border-slate-200 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] h-12 px-3 sm:px-6 flex justify-between items-center z-10 shrink-0 transition-colors">
-        <div className="flex items-center gap-3">
-          {/* Back to Hub Button */}
-          <button
-            type="button"
-            onClick={handleBackToHub}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl surface-control hover:bg-[#1769AA]/20 border border-[#24476F] hover:border-[#1769AA] text-main text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus:outline-none cursor-pointer"
-            aria-label={localize(profile.language, 'Back to Hub', 'رجوع للرئيسية')}
-            title={localize(profile.language, 'Back to Hub', 'رجوع للرئيسية')}
-          >
-            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-            <span className="hidden xs:inline">{localize(profile.language, 'Back to Hub', 'رجوع للرئيسية')}</span>
-          </button>
-
-          {/* AI Tutor Title & Short Description */}
-          <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-2">
-              <Bot className="w-4 h-4 text-accent shrink-0" />
-              <h1 className="font-bold text-sm sm:text-base text-accent dark:text-[#4B9FE1] leading-none truncate">
-                {localize(profile.language, 'AI Tutor', 'المعلم الذكي')}
-              </h1>
-              <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-[#1769AA]/20 text-accent dark:text-[#4B9FE1] border border-[#1769AA]/40 shrink-0">
-                Rafiqi
-              </span>
-            </div>
-            <p className="text-xs text-faint hidden sm:block truncate mt-0.5">
-              {localize(profile.language, 'Calm, adaptive study copilot', 'رفيق دراسي ذكي ومخصص وبدون مشتتات')}
-            </p>
-          </div>
-        </div>
-
-        {/* Header Right Actions */}
+      {/* The global bar carries the title and the way back; this row keeps only the
+          chat's own actions, without a surface or a border of its own. */}
+      <header className="px-3 sm:px-6 py-1 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2">
           <ToolSwitcherSlot />
           {/* Search Toggle */}
