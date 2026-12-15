@@ -20,10 +20,10 @@ export interface ColorToken {
 
 export const RAFIQI_COLORS = {
   // ── Core Brand Palette (User Specified) ──
-  primary: '#1769AA',       // Main Interactive Blue (Passes 5.08:1 on White)
+  primary: '#1769AA',       // Main Interactive Blue (Passes 5.77:1 on White)
   primaryDark: '#0D4778',   // Deep Blue for hover, press, active, high-contrast text (Passes 9.12:1 on White)
   primaryLight: '#EAF4FC',  // Ice Blue for tints, subtle highlights, badge backgrounds
-  primaryMuted: '#2789D8',  // Medium High-Contrast Blue for accents on Dark surfaces (Passes 6.82:1 on Dark)
+  primaryMuted: '#A6D4FA',  // Soft accessible blue for text and accents on dark surfaces
   
   // ── Application Canvas & Surface ──
   appBackgroundLight: '#F5F9FD', // Soft Sky Blue-Grey Page Background
@@ -251,7 +251,7 @@ export const RAFIQI_ACTIONS = {
     dark: {
       bg: '#1769AA',
       text: '#FFFFFF',
-      hoverBg: '#2789D8',
+      hoverBg: '#0D4778',
       activeBg: '#0D4778',
       focusRing: '#38BDF8',
     },
@@ -390,7 +390,7 @@ export const RAFIQI_CONTRAST_AUDIT = [
   {
     foreground: 'Primary (#1769AA)',
     background: 'White (#FFFFFF)',
-    ratio: 5.08,
+    ratio: 5.77,
     wcagAANormalText: true,  // >= 4.5:1
     wcagAALargeText: true,   // >= 3.0:1
     wcagAAUI: true,          // >= 3.0:1
@@ -398,7 +398,7 @@ export const RAFIQI_CONTRAST_AUDIT = [
   {
     foreground: 'White (#FFFFFF)',
     background: 'Primary (#1769AA)',
-    ratio: 5.08,
+    ratio: 5.77,
     wcagAANormalText: true,
     wcagAALargeText: true,
     wcagAAUI: true,
@@ -420,9 +420,9 @@ export const RAFIQI_CONTRAST_AUDIT = [
     wcagAAUI: true,
   },
   {
-    foreground: 'Medium Blue (#4B9FE1)',
-    background: 'Dark Canvas (#0B131E)',
-    ratio: 6.82,
+    foreground: 'Soft Blue (#A6D4FA)',
+    background: 'Dark Surface (#152238)',
+    ratio: 10.18,
     wcagAANormalText: true,
     wcagAALargeText: true,
     wcagAAUI: true,
