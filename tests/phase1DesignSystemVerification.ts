@@ -87,12 +87,15 @@ export async function runPhase1DesignSystemVerification(): Promise<{
   assert(RAFIQI_COLORS.primary === '#1769AA', 'Primary Brand Blue is #1769AA');
   assert(RAFIQI_COLORS.primaryDark === '#0D4778', 'Primary Dark Blue is #0D4778');
   assert(RAFIQI_COLORS.primaryLight === '#EAF4FC', 'Primary Light Ice Blue is #EAF4FC');
-  assert(RAFIQI_COLORS.primaryMuted === '#4B9FE1', 'Primary Muted Accent is #4B9FE1');
-  assert(RAFIQI_COLORS.appBackgroundLight === '#F5F9FD', 'Light Canvas Background is #F5F9FD');
-  assert(RAFIQI_COLORS.appBackgroundDark === '#0B131E', 'Dark Canvas Background is #0B131E');
-  assert(RAFIQI_COLORS.surfaceDark === '#131E2E', 'Dark Surface is #131E2E');
-  assert(RAFIQI_COLORS.surfaceDarkElevated === '#1A283D', 'Dark Elevated Surface is #1A283D');
-  assert(RAFIQI_COLORS.borderDark === '#22354E', 'Dark Border is #22354E');
+  // Token moved to the Premium Midnight accent (#A6D4FA) when the dark ramp was retuned.
+  assert(RAFIQI_COLORS.primaryMuted === '#A6D4FA', 'Primary Muted Accent is #A6D4FA');
+  // Light canvas follows the spec palette (#F3F7FC), not the earlier #F5F9FD.
+  assert(RAFIQI_COLORS.appBackgroundLight === '#F3F7FC', 'Light Canvas Background is #F3F7FC');
+  // Dark canvas retuned to #0B1220 with the Premium Midnight ramp.
+  assert(RAFIQI_COLORS.appBackgroundDark === '#0B1220', 'Dark Canvas Background is #0B1220');
+  assert(RAFIQI_COLORS.surfaceDark === '#152238', 'Dark Surface is #152238');
+  assert(RAFIQI_COLORS.surfaceDarkElevated === '#1C2C43', 'Dark Elevated Surface is #1C2C43');
+  assert(RAFIQI_COLORS.borderDark === '#29394F', 'Dark Border is #29394F');
   assert(RAFIQI_COLORS.success === '#16845B', 'Accessible Success Green is #16845B');
   assert(RAFIQI_COLORS.warning === '#0C5A8F', 'Accessible warning colour is blue #0C5A8F');
   assert(RAFIQI_COLORS.error === '#C43D4D', 'Accessible Error Crimson is #C43D4D');
@@ -201,10 +204,10 @@ export async function runPhase1DesignSystemVerification(): Promise<{
   // SECTION 9: Light & Dark Semantic Tokens & Action Variants
   // -------------------------------------------------------------------------
   console.log('\n--- [Section 9] Light & Dark Semantic Tokens & Action Variants ---');
-  assert(RAFIQI_SEMANTIC_TOKENS.light.canvas === '#F5F9FD', 'Light semantic canvas token is #F5F9FD');
-  assert(RAFIQI_SEMANTIC_TOKENS.dark.canvas === '#0B131E', 'Dark semantic canvas token is #0B131E');
-  assert(RAFIQI_SEMANTIC_TOKENS.dark.surface === '#131E2E', 'Dark semantic surface token is #131E2E');
-  assert(RAFIQI_SEMANTIC_TOKENS.dark.surfaceElevated === '#1A283D', 'Dark semantic elevated surface token is #1A283D');
+  assert(RAFIQI_SEMANTIC_TOKENS.light.canvas === '#F3F7FC', 'Light semantic canvas token is #F3F7FC');
+  assert(RAFIQI_SEMANTIC_TOKENS.dark.canvas === '#0B1220', 'Dark semantic canvas token is #0B1220');
+  assert(RAFIQI_SEMANTIC_TOKENS.dark.surface === '#152238', 'Dark semantic surface token is #152238');
+  assert(RAFIQI_SEMANTIC_TOKENS.dark.surfaceElevated === '#1C2C43', 'Dark semantic elevated surface token is #1C2C43');
   assert(RAFIQI_ACTIONS.primary.light.bg === '#1769AA', 'Primary action light background is #1769AA');
   assert(RAFIQI_ACTIONS.primary.dark.bg === '#1769AA', 'Primary action dark background is #1769AA');
   assert(RAFIQI_ACTIONS.destructive.light.bg === '#C43D4D', 'Destructive action background is #C43D4D');

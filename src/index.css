@@ -591,16 +591,22 @@ html.high-contrast button:focus-visible {
 /* --- Global Light Mode Theme Overrides ---------------------------------
    When .dark is not present on :root, invert dark literal surfaces to clean light surfaces */
 :root:not(.dark) {
-  --color-bg-main: #F4F6F9;
+  /* Authoritative light palette. Every light-mode surface and text colour in
+     this file derives from these values; do not hard-code new ones. */
+  --color-bg-main: #F3F7FC;
   --color-bg-card: #FFFFFF;
-  --color-text-main: #0F172A;
-  --color-text-muted: #475569;
+  --color-text-main: #0B1220;
+  --color-text-muted: #4A5A70;
+  --color-text-faint: #64748B;
+  --color-border: #CBD5E1;
+  --color-brand: #1769AA;
+  --color-surface-soft: #E8F2FB;
 }
 
 :root:not(.dark) body,
 :root:not(.dark) #root {
-  background-color: #F8FAFC !important;
-  color: #0F172A !important;
+  background-color: var(--color-bg-main) !important;
+  color: var(--color-text-main) !important;
 }
 
 :root:not(.dark) .bg-\[\#0A0C14\],
@@ -630,9 +636,9 @@ html.high-contrast button:focus-visible {
 :root:not(.dark) .border-slate-800\/80,
 /* Light Mode Comprehensive Global Theme Adapters */
 :root:not(.dark) {
-  --color-bg-main: #FAF8F5;
+  --color-bg-main: #F3F7FC;
   --color-bg-card: #FFFFFF;
-  --color-text-main: #0F172A;
+  --color-text-main: #0B1220;
   color-scheme: light;
 }
 
@@ -659,6 +665,29 @@ html.high-contrast button:focus-visible {
 :root:not(.dark) h3.text-white,
 :root:not(.dark) h4.text-white {
   color: #0F172A !important;
+}
+
+/* Light mode is implemented as a surface adapter keyed off `html.dark`, while
+   components choose their text colour from their own isDarkMode prop. Any place
+   those two disagree leaves dark-mode text on a light surface. Text must follow
+   the same source of truth as the surface: neutralise white text unless the
+   element carries a filled background of its own (brand buttons stay white). */
+:root:not(.dark) [class*="text-white"]:not([class*="bg-"]),
+:root:not(.dark) [class*="text-white"]:not([class*="bg-"]) * {
+  color: #0B1220 !important;
+}
+:root:not(.dark) [class*="hover:text-white"]:not([class*="bg-"]):hover {
+  color: #0B1220 !important;
+}
+/* Secondary and faint text follow the palette rather than a stale literal. */
+:root:not(.dark) .text-slate-300,
+:root:not(.dark) .text-slate-400,
+:root:not(.dark) .text-slate-500 {
+  color: var(--color-text-muted) !important;
+}
+:root:not(.dark) .text-slate-100,
+:root:not(.dark) .text-slate-200 {
+  color: var(--color-text-main) !important;
 }
 
 :root:not(.dark) .obsidian-card,

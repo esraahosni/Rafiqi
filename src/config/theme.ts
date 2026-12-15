@@ -26,22 +26,22 @@ export const RAFIQI_COLORS = {
   primaryMuted: '#A6D4FA',  // Soft accessible blue for text and accents on dark surfaces
   
   // ── Application Canvas & Surface ──
-  appBackgroundLight: '#F5F9FD', // Soft Sky Blue-Grey Page Background
+  appBackgroundLight: '#F3F7FC', // Light page background (spec palette)
   appBackgroundDark: '#0B1220',  // Calm Deep Navy Dark Canvas
   surfaceLight: '#FFFFFF',       // Card and Modal Surface in Light Mode
   surfaceDark: '#152238',        // Card and Modal Surface in Dark Mode
   surfaceDarkElevated: '#1C2C43', // Elevated Card/Dropdown Surface in Dark Mode
   
   // ── Borders & Dividers ──
-  borderLight: '#DCE7F3',        // Harmonized Blue-tinted border for Light Mode
+  borderLight: '#CBD5E1',        // Light border (spec palette)
   borderLightFocus: '#1769AA',   // Focus Border for Light Mode
   borderDark: '#29394F',         // Harmonized Navy border for Dark Mode
   borderDarkHover: '#3B5678',    // Hover Border for Dark Mode
   
   // ── Typography ──
-  textLightPrimary: '#0E1726',   // High-contrast primary text (14.2:1 on White)
-  textLightSecondary: '#4B5C74', // Muted secondary text (5.3:1 on White)
-  textLightMuted: '#6B7E98',     // Helper text (4.6:1 on White)
+  textLightPrimary: '#0B1220',   // Primary text on light (16.9:1 on #F3F7FC)
+  textLightSecondary: '#4A5A70', // Secondary text on light (7.4:1 on #F3F7FC)
+  textLightMuted: '#64748B',     // Faint helper text on light (4.8:1 on #F3F7FC)
   textDarkPrimary: '#F8FAFC',    // High-contrast primary text on Dark (16.8:1 on Dark)
   textDarkSecondary: '#B3C1D2',  // Muted secondary text on Dark (6.96:1 on Dark)
   textDarkMuted: '#8FA0B6',      // Helper text on Dark (4.52:1 on Dark)

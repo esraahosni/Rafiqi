@@ -35,7 +35,8 @@ export async function runUnifiedBlueThemeVerification(): Promise<{ passed: numbe
   assert(RAFIQI_COLORS.primary === '#1769AA', 'Primary must be #1769AA');
   assert(RAFIQI_COLORS.primaryDark === '#0D4778', 'Primary Dark must be #0D4778');
   assert(RAFIQI_COLORS.primaryLight === '#EAF4FC', 'Primary Light must be #EAF4FC');
-  assert(RAFIQI_COLORS.appBackgroundLight === '#F5F9FD', 'App Background Light must be #F5F9FD');
+  // Light canvas follows the spec palette (#F3F7FC), not the earlier #F5F9FD.
+  assert(RAFIQI_COLORS.appBackgroundLight === '#F3F7FC', 'App Background Light must be #F3F7FC');
   assert(RAFIQI_COLORS.success === '#16845B', 'Success must be #16845B');
   assert(RAFIQI_COLORS.warning === '#0C5A8F', 'Warning must be blue #0C5A8F');
   assert(RAFIQI_COLORS.error === '#C43D4D', 'Error must be #C43D4D');
