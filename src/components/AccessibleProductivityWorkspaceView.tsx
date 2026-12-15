@@ -60,6 +60,7 @@ import { speak, cancelSpeech } from '../lib/tts';
 import { toast } from './Toast';
 import { Breadcrumbs } from './ui/Breadcrumbs';
 import { downloadNativeDocx } from '../lib/docxExport';
+import { SafetyNote } from './ui/SafetyNote';
 import {
   VoiceBlockType,
   VoiceDocumentBlock,
@@ -1292,15 +1293,16 @@ export default function AccessibleProductivityWorkspaceView({
                 )}
               </div>
 
-              {/* Strict Security Disclaimer */}
-              <div
-                role="note"
-                aria-label={localize(profile.language, 'Privacy notice', 'إشعار الخصوصية والأمان')}
-                className="p-3.5 rounded-xl surface-raised border border-[#24476F] text-xs text-sub flex items-start gap-2.5"
-              >
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <p className="leading-relaxed">{generatedDraft ? generatedDraft.disclaimer : (isAr ? EMAIL_SECURITY_DISCLAIMER_AR : EMAIL_SECURITY_DISCLAIMER_EN)}</p>
-              </div>
+              {/* Strict Security Disclaimer — one shared notice strip */}
+              <SafetyNote
+                isAr={isAr}
+                summary={localize(
+                  profile.language,
+                  'This draft is a starting point; review it before you send anything.',
+                  'المسودة نقطة بداية — راجعها قبل ما تبعت أي حاجة.'
+                )}
+                details={generatedDraft ? generatedDraft.disclaimer : (isAr ? EMAIL_SECURITY_DISCLAIMER_AR : EMAIL_SECURITY_DISCLAIMER_EN)}
+              />
             </div>
           </section>
         )}

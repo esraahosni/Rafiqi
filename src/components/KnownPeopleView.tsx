@@ -6,6 +6,7 @@ import { speak } from '../lib/tts';
 import { toast } from './Toast';
 import { generateAdaptiveResponse } from '../services/gemini';
 
+import { SafetyNote } from './ui/SafetyNote';
 interface KnownPerson {
   id: string;
   name: string;
@@ -176,11 +177,19 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
         <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
           <ShieldCheck className="w-16 h-16 text-accent" aria-hidden="true" />
           <h1 className="text-3xl font-black">{isArabic ? 'التعرف على الأشخاص المعروفين' : L('Known people recognition')}</h1>
-          <p className="text-xl leading-relaxed" role="note">
-            {isArabic
-              ? 'الميزة دي اختيارية تماما. صور أصحابك بتتسجل على جهازك بس، ومش بتتخزن عندنا. لما تسأل "مين ده؟" الصور بتتبعت لخدمة الذكاء الاصطناعي للمقارنة لحظيا. تقدر تمسح كل حاجة في أي وقت بزرار واحد. لازم توافقة كل شخص تسجل صورته.'
-              : L('This feature is fully optional. Photos of your people are stored on this device only, not on our servers. When you ask "who is this?", photos are sent to the AI service for a one-time comparison. You can erase everything anytime with one button. Every person you save must agree.')}
-          </p>
+          <SafetyNote
+            isAr={isArabic}
+            summary={
+              isArabic
+                ? 'الميزة اختيارية، والصور بتتسجل على جهازك بس.'
+                : L('Optional. Photos stay on this device only.')
+            }
+            details={
+              isArabic
+                ? 'الميزة دي اختيارية تماما. صور أصحابك بتتسجل على جهازك بس، ومش بتتخزن عندنا. لما تسأل "مين ده؟" الصور بتتبعت لخدمة الذكاء الاصطناعي للمقارنة لحظيا. تقدر تمسح كل حاجة في أي وقت بزرار واحد. لازم توافقة كل شخص تسجل صورته.'
+                : L('This feature is fully optional. Photos of your people are stored on this device only, not on our servers. When you ask "who is this?", photos are sent to the AI service for a one-time comparison. You can erase everything anytime with one button. Every person you save must agree.')
+            }
+          />
           <button
             type="button"
             onClick={giveConsent}
