@@ -638,8 +638,8 @@ html.high-contrast button:focus-visible {
 .rf-btn-primary { background-color: var(--color-accent, #1769AA); color: #fff; }
 .rf-btn-primary:hover:not(:disabled) { background-color: var(--color-accent-strong, #0D4778); }
 .rf-btn-secondary {
-  background-color: var(--surface-control, #F1F5F9);
-  color: var(--color-text-main, #0B1220);
+  background-color: var(--surface-raised, #F8FAFC);
+  color: var(--color-accent-text, #1769AA);
   border-color: var(--color-border, #CBD5E1);
 }
 .rf-btn-secondary:hover:not(:disabled) { border-color: var(--color-accent, #1769AA); }
