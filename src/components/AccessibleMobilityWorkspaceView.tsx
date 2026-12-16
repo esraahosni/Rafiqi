@@ -569,7 +569,7 @@ export default function AccessibleMobilityWorkspaceView({
             aria-label={localize(profile.language, 'Navigation and GPS Integration', 'الملاحة وتكامل الخرائط')}
             className="space-y-4"
           >
-            <div className="surface-control border border-[#24476F] rounded-2xl p-4 shadow-lg space-y-4">
+            <div className="rf-card p-4 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-main flex items-center gap-2">

@@ -477,7 +477,7 @@ ${incomingMessageText}`;
               </p>
               </ClampedNotice>
             </div>
-            <div className="p-6 rounded-3xl surface-control border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
@@ -604,7 +604,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'handwriting' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl surface-control border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
                   <FileText className="w-6 h-6" />
@@ -633,7 +633,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'form_reader' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl surface-control border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
                   <CheckCircle2 className="w-6 h-6" />
@@ -724,7 +724,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'voice_notes' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl surface-control border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
                   <Volume2 className="w-6 h-6" />
@@ -910,7 +910,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'social_assistant' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl surface-control border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
                   <ImageIcon className="w-6 h-6" />
@@ -1072,7 +1072,7 @@ ${incomingMessageText}`;
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTool === 'payment_guidance' && (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl surface-control border border-[#24476F] space-y-4 text-start shadow-xl">
+            <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
                   <Banknote className="w-6 h-6" />

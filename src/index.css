@@ -617,6 +617,27 @@ html.high-contrast button:focus-visible {
    `text-main` kept being overridden by a hard-coded white left in the same
    element. Unlayered wins, so the token is the one that paints.
    One class works in both themes; the value comes from the token ramp above. */
+/* ── Cards: one surface, one border, from the reference page ──────────────────
+   The tool cards were painting themselves with whatever surface class was nearest
+   (surface-control on Productivity and Communicate, surface-page on Mobility,
+   surface-raised elsewhere), each with its own border colour and shadow, so a grid
+   of the same kind of tile had three different looks. .rf-card is the reference
+   page's card: the card token, a 1px token border, 16px radius, one shadow. */
+.rf-card {
+  background-color: var(--surface-card, #FFFFFF);
+  border: 1px solid var(--color-border, #CBD5E1);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.rf-card-btn {
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.rf-card-btn:hover { border-color: var(--color-accent, #1769AA); }
+.rf-card-btn:focus-visible { outline: 2px solid var(--color-accent, #1769AA); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rf-card-btn { transition: none; } }
+
 /* ── Control boundaries (WCAG 1.4.11) ────────────────────────────────────────
    The boundary of a text field, select or textarea has to reach 3:1 against the
    surface it sits on. Measured on this app: slate-200 = 1.23:1, slate-300 = 1.48:1,
