@@ -264,11 +264,11 @@ export default function Sidebar({
     `group flex items-center ${isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'} w-full min-h-[48px] py-2 rounded-xl text-[13px] font-medium text-start transition-all relative select-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:outline-none cursor-pointer ${
       active
         ? isDarkMode
-          ? 'bg-[#1769AA]/20 border border-[#1769AA]/50 text-white font-bold shadow-xs'
-          : 'bg-[#1769AA]/10 border border-[#1769AA]/30 text-rafiqi-primary-dark font-bold shadow-xs'
+          ? 'bg-rafiqi-primary/20 border border-rafiqi-primary/50 text-white font-bold shadow-xs'
+          : 'bg-rafiqi-primary/10 border border-rafiqi-primary/30 text-rafiqi-primary-dark font-bold shadow-xs'
         : isDarkMode
           ? 'text-sub hover:surface-raised hover:text-white border border-transparent hover:border-[#24476F]'
-          : 'text-slate-700 hover:bg-[#1769AA]/5 hover:text-slate-950 border border-transparent hover:border-[#1769AA]/20'
+          : 'text-slate-700 hover:bg-rafiqi-primary/5 hover:text-slate-950 border border-transparent hover:border-rafiqi-primary/20'
     }`;
 
   const navIcon = (active: boolean) => 
@@ -403,7 +403,7 @@ export default function Sidebar({
                   <>
                     <span className="truncate flex-1">{sec.label}</span>
                     {sec.active && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1769AA] dark:bg-[#4B9FE1] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-rafiqi-primary dark:bg-[#4B9FE1] shrink-0" />
                     )}
                   </>
                 )}
@@ -474,7 +474,7 @@ export default function Sidebar({
               return (
                 <div key={th.id} className={`group flex items-center gap-1 rounded-xl transition-all ${
                   active 
-                    ? isDarkMode ? 'bg-[#1769AA]/20 border border-[#1769AA]/50' : 'bg-[#1769AA]/10 border border-[#1769AA]/30'
+                    ? isDarkMode ? 'bg-rafiqi-primary/20 border border-rafiqi-primary/50' : 'bg-rafiqi-primary/10 border border-rafiqi-primary/30'
                     : isDarkMode ? 'hover:surface-raised border border-transparent' : 'hover:bg-slate-100 border border-transparent'
                 }`}>
                   <button
@@ -527,8 +527,8 @@ export default function Sidebar({
         {/* Profile Card & Settings Quick Trigger */}
         <div className={`flex items-center ${isCollapsed ? 'justify-center p-1' : 'gap-2.5 px-2.5'} w-full min-h-[48px] py-1 rounded-2xl border-0 bg-transparent transition-all ${
           currentView === 'profile' || currentView === 'settings' 
-            ? 'border-[#1769AA] shadow-xs'
-            : isDarkMode ? 'hover:border-slate-700' : 'hover:border-[#1769AA]/40'
+            ? 'border-rafiqi-primary shadow-xs'
+            : isDarkMode ? 'hover:border-slate-700' : 'hover:border-rafiqi-primary/40'
         }`}>
           <button 
             type="button"

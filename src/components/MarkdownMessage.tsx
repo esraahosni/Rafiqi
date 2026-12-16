@@ -61,7 +61,7 @@ function MarkdownImage({ src, alt, ...props }: { src?: string; alt?: string; [ke
               <button
                 type="button"
                 onClick={handleManualRetry}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1769AA]/20 hover:bg-[#0D4778]/30 text-accent border border-[#1769AA]/40 rounded-xl font-bold text-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rafiqi-primary/20 hover:bg-rafiqi-primary-dark/30 text-accent border border-rafiqi-primary/40 rounded-xl font-bold text-xs transition-all cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>{L('Retry Generation')}</span>
@@ -208,7 +208,7 @@ export default function MarkdownMessage({
               strong: ({ node, ...p }: any) => <strong className="font-black text-main" {...p} />,
               em: ({ node, ...p }: any) => <em className="italic text-sub" {...p} />,
               hr: ({ node, ...p }: any) => <hr className="my-4 border-[rgba(72,139,190,0.22)]" {...p} />,
-              blockquote: ({ node, ...p }: any) => <blockquote className="border-s-4 border-[#1769AA] surface-page/80 px-4 py-3 rounded-e-2xl italic text-main my-4 border border-[rgba(72,139,190,0.22)]" {...p} />,
+              blockquote: ({ node, ...p }: any) => <blockquote className="border-s-4 border-rafiqi-primary surface-page/80 px-4 py-3 rounded-e-2xl italic text-main my-4 border border-[rgba(72,139,190,0.22)]" {...p} />,
               pre: ({ node, ...p }: any) => <pre className="bg-[#071B33] text-main border border-[rgba(72,139,190,0.22)] rounded-2xl p-4 overflow-x-auto text-xs my-4 custom-scrollbar" {...p} />,
               code: ({ node, className, children, ...p }: any) => {
                 const isBlock = (className && className.includes('language-')) || String(children).includes('\n');

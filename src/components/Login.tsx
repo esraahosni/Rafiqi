@@ -472,7 +472,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
 
   return (
     <div
-      className="min-h-screen bg-slate-50 dark:surface-page text-slate-900 dark:text-[#F8FAFC] flex flex-col items-center justify-between p-3 sm:p-6 font-sans relative selection:bg-[#1769AA]/50 selection:text-white"
+      className="min-h-screen bg-slate-50 dark:surface-page text-slate-900 dark:text-[#F8FAFC] flex flex-col items-center justify-between p-3 sm:p-6 font-sans relative selection:bg-rafiqi-primary/50 selection:text-white"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* WCAG 2.4.1 Skip to main content link. The app has one; this screen did not,
@@ -522,7 +522,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 <span className="text-base sm:text-xl font-black text-white drop-shadow-md tracking-tight">
                   {isRtl ? 'رفيقى' : L('Rafiqi')}
                 </span>
-                <span lang="en" className="px-1.5 py-0.5 rounded-md bg-[#1769AA]/15 text-[#0D4778] dark:text-[#4B9FE1] font-bold text-xs uppercase">
+                <span lang="en" className="px-1.5 py-0.5 rounded-md bg-rafiqi-primary/15 text-[#0D4778] dark:text-[#4B9FE1] font-bold text-xs uppercase">
                   A11y
                 </span>
               </div>
@@ -573,7 +573,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               lang="ar"
               className={`min-h-[44px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                 lang === 'ar'
-                  ? 'bg-[#1769AA] text-white shadow-xs'
+                  ? 'bg-rafiqi-primary text-white shadow-xs'
                   : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -586,7 +586,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               lang="en"
               className={`min-h-[44px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                 lang === 'en'
-                  ? 'bg-[#1769AA] text-white shadow-xs'
+                  ? 'bg-rafiqi-primary text-white shadow-xs'
                   : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -599,7 +599,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               lang="fr"
               className={`min-h-[44px] flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-all sm:flex-none sm:px-2.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                 lang === 'fr'
-                  ? 'bg-[#1769AA] text-white shadow-xs'
+                  ? 'bg-rafiqi-primary text-white shadow-xs'
                   : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -619,7 +619,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
           <div
             role="status"
             aria-live="polite"
-            className="mb-3 w-full bg-[#0D4778] border border-[#4B9FE1] rounded-2xl px-3.5 py-2.5 text-white text-xs sm:text-sm font-bold text-start leading-relaxed"
+            className="mb-3 w-full bg-rafiqi-primary-dark border border-[#4B9FE1] rounded-2xl px-3.5 py-2.5 text-white text-xs sm:text-sm font-bold text-start leading-relaxed"
           >
             {t(
               `Sign in to open ${pendingTitle}. You will go there as soon as you sign in.`,
@@ -646,7 +646,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 onClick={() => { setMode('email-login'); setError(null); }}
                 className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   mode === 'email-login'
-                    ? 'bg-white dark:bg-[#1769AA] text-slate-900 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-rafiqi-primary text-slate-900 dark:text-white shadow-xs'
                     : 'text-sub dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -661,7 +661,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                 onClick={() => { setMode('email-register'); setError(null); }}
                 className={`min-h-[48px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   mode === 'email-register'
-                    ? 'bg-white dark:bg-[#1769AA] text-slate-900 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-rafiqi-primary text-slate-900 dark:text-white shadow-xs'
                     : 'text-sub dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -738,7 +738,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     aria-invalid={fieldErrors.email ? true : undefined}
                     aria-errormessage={fieldErrors.email ? 'reset-email-error' : undefined}
                     aria-describedby={fieldErrors.email ? 'reset-email-error' : undefined}
-                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-rafiqi-primary px-4 py-2.5"
                   />
                 </div>
                 {fieldErrors.email && (
@@ -807,7 +807,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                     aria-invalid={fieldErrors.email ? true : undefined}
                     aria-errormessage={fieldErrors.email ? 'auth-email-error' : undefined}
                     aria-describedby={fieldErrors.email ? 'auth-email-error' : undefined}
-                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA] px-4 py-2.5"
+                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-10 pe-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-rafiqi-primary px-4 py-2.5"
                   />
                 </div>
                 {fieldErrors.email && (
@@ -847,7 +847,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                         ? 'auth-password-hint'
                         : undefined
                     }
-                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA]"
+                    className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-rafiqi-primary"
                   />
                   <button
                     type="button"
@@ -896,7 +896,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
                       aria-invalid={fieldErrors.confirmPassword ? true : undefined}
                       aria-errormessage={fieldErrors.confirmPassword ? 'auth-confirm-error' : undefined}
                       aria-describedby={fieldErrors.confirmPassword ? 'auth-confirm-error' : undefined}
-                      className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-[#1769AA]"
+                      className="min-h-[48px] w-full bg-slate-50 dark:surface-page border border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-[#F8FAFC] placeholder-slate-400 text-sm sm:text-sm font-medium rounded-xl py-2.5 ps-9 pe-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all focus:ring-2 focus:ring-[#1769AA] focus:border-rafiqi-primary"
                     />
                   </div>
                   {fieldErrors.confirmPassword && (

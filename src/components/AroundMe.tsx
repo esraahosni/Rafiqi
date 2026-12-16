@@ -128,7 +128,7 @@ export default function AroundMe({ isAr, onResult }: { isAr: boolean; onResult?:
         type="button"
         onClick={run}
         disabled={status === 'working'}
-        className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
+        className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
       >
         {status === 'working' ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Compass className="w-4 h-4" />}
         <span>{loc("Tell me what's around me", 'قولّي إيه اللي حواليا')}</span>
@@ -149,7 +149,7 @@ export default function AroundMe({ isAr, onResult }: { isAr: boolean; onResult?:
         </ul>
       )}
       {summary && (
-        <ListenButton isAr={isAr} onSpeak={() => speakText(summary)} className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع')} />
+        <ListenButton isAr={isAr} onSpeak={() => speakText(summary)} className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع')} />
       )}
     </section>
   );

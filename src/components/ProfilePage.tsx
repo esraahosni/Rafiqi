@@ -431,11 +431,11 @@ export default function ProfilePage({
     >
       {/* Ambient Deep Navy Glowing Backdrops */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] bg-[#1769AA]/10 rounded-full blur-[140px]" />
+        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] bg-rafiqi-primary/10 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 -right-32 w-[520px] h-[520px] bg-[#1769B0]/10 rounded-full blur-[140px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto space-y-6 pb-20">
+      <div className="max-w-7xl mx-auto space-y-6 pb-6">
 
         {/* ── TOP ACTION BAR (Exact Reference Match) ── */}
         <div className="flex flex-row items-center justify-between gap-2">
@@ -479,7 +479,7 @@ export default function ProfilePage({
                   });
                   setIsEditing(true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#1769AA] hover:bg-[#4B9FE1] text-[#0A2342] font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#1769AA]/20 cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-rafiqi-primary hover:bg-[#4B9FE1] text-[#0A2342] font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#1769AA]/20 cursor-pointer active:scale-95"
               >
                 <Edit3 className="w-3.5 h-3.5" /> 
                 <span>{localize(profile.language, 'Edit Profile', 'تعديل الملف')}</span>
@@ -498,7 +498,7 @@ export default function ProfilePage({
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-5 py-2 bg-[#1769AA] hover:bg-[#4B9FE1] text-[#0A2342] rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#1769AA]/20 active:scale-95 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
+                  className="px-5 py-2 bg-rafiqi-primary hover:bg-[#4B9FE1] text-[#0A2342] rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#1769AA]/20 active:scale-95 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />} 
                   <span>{saving ? localize(profile.language, 'Saving...', 'جاري الحفظ...') : localize(profile.language, 'Save Changes', 'حفظ التعديلات')}</span>
@@ -529,7 +529,7 @@ export default function ProfilePage({
           
           {/* Card 1: Academic Level */}
           <div className="surface-card border border-[#16395E] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[#4B9FE1]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-start">
-            <div className="w-12 h-12 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent shrink-0">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div className="min-w-0 flex-1">
@@ -544,7 +544,7 @@ export default function ProfilePage({
 
           {/* Card 4: Study Sessions */}
           <div className="surface-card border border-[#16395E] rounded-2xl p-4 sm:p-5 shadow-sm hover:border-[#4B9FE1]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-start">
-            <div className="w-12 h-12 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent shrink-0">
               <Clock className="w-6 h-6" />
             </div>
             <div className="min-w-0 flex-1">
@@ -805,7 +805,7 @@ export default function ProfilePage({
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[#16395E]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 text-accent">
+                  <div className="p-2 rounded-xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 text-accent">
                     <BarChart2 className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-main">
@@ -854,7 +854,7 @@ export default function ProfilePage({
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[#16395E]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 text-accent">
+                  <div className="p-2 rounded-xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 text-accent">
                     <Clock className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-main">
@@ -969,11 +969,11 @@ export default function ProfilePage({
                           </td>
                           <td className="py-3.5 px-3 text-end whitespace-nowrap">
                             {act.resultType === 'completed' ? (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1769AA]/25 text-accent border border-[#1769AA]/40">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rafiqi-primary/25 text-accent border border-rafiqi-primary/40">
                                 {act.result}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1769AA]/20 text-accent border border-[#1769AA]/30">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rafiqi-primary/20 text-accent border border-rafiqi-primary/30">
                                 {act.result}
                               </span>
                             )}

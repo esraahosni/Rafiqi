@@ -115,7 +115,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
         </div>
 
         {/* Add reminder */}
-        <section aria-label={isArabic ? 'إضافة تذكير' : L('Add a reminder')} className="rounded-3xl bg-white shadow-sm dark:bg-slate-900 border-2 border-[#1769AA] p-5 space-y-4">
+        <section aria-label={isArabic ? 'إضافة تذكير' : L('Add a reminder')} className="rounded-3xl bg-white shadow-sm dark:bg-slate-900 border-2 border-rafiqi-primary p-5 space-y-4">
           <h2 className="text-2xl font-black flex items-center gap-2">
             <Plus className="w-7 h-7" aria-hidden="true" />
             {isArabic ? 'تذكير جديد' : L('New reminder')}
@@ -129,7 +129,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
                 aria-checked={kind === k.id}
                 onClick={() => setKind(k.id)}
                 className={`min-h-[72px] rounded-2xl text-base font-bold px-1 text-center leading-tight flex flex-col items-center justify-center gap-1 border-2 ${
-                  kind === k.id ? 'bg-[#1769AA] border-[#4B9FE1] text-white' : 'bg-white border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-white'
+                  kind === k.id ? 'bg-rafiqi-primary border-[#4B9FE1] text-white' : 'bg-white border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-white'
                 }`}
               >
                 {k.icon}
@@ -159,7 +159,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
           <button
             type="button"
             onClick={add}
-            className="w-full min-h-[80px] rounded-3xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-2xl font-black active:scale-[0.98]"
+            className="w-full min-h-[80px] rounded-3xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-2xl font-black active:scale-[0.98]"
           >
             {isArabic ? 'سجل التذكير' : L('Save reminder')}
           </button>

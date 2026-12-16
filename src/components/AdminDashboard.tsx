@@ -697,7 +697,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
 
         <div className="basis-full md:basis-0 flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-3 rounded-2xl shrink-0 bg-[#1769AA]/15 border border-white/10 shadow-inner">
+            <div className="p-3 rounded-2xl shrink-0 bg-rafiqi-primary/15 border border-white/10 shadow-inner">
               {adminView === 'database' ? (
                 <Database className="w-6 h-6 text-emerald-400" />
               ) : adminView === 'security' ? (
@@ -746,7 +746,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
               <button
                 onClick={() => setAdminView('directory')}
                 className={`flex items-center justify-center gap-1.5 min-h-[48px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wide sm:tracking-wider transition-all min-w-0 ${
-                  adminView === 'directory' ? 'bg-[#1769AA] text-white shadow-md font-extrabold' : 'text-sub hover:text-white hover:bg-slate-800/60 border border-slate-600'
+                  adminView === 'directory' ? 'bg-rafiqi-primary text-white shadow-md font-extrabold' : 'text-sub hover:text-white hover:bg-slate-800/60 border border-slate-600'
                 }`}
               >
                 <Users className="w-3.5 h-3.5" /> {t('Directory', 'الدليل')}
@@ -907,7 +907,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
                               src={a.photoURL}
                               alt={a.name || t('Super Admin Avatar', 'صورة مشرف عام')}
                               onError={() => setFailedAvatarUrls(prev => ({ ...prev, [a.photoURL!]: true }))}
-                              className="w-10 h-10 rounded-2xl object-cover border border-sky-400/70 hover:border-[#1769AA] transition-all shadow-md bg-slate-800"
+                              className="w-10 h-10 rounded-2xl object-cover border border-sky-400/70 hover:border-rafiqi-primary transition-all shadow-md bg-slate-800"
                             />
                           ) : (
                             <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 font-black text-sm bg-sky-500/20 text-sky-300 border border-sky-400/70">
@@ -958,8 +958,8 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
 
               {/* Users summary cards (all non-super-admin accounts are shown as ordinary Users) */}
               <section className="grid grid-cols-2 gap-4">
-                <div className="flex items-center gap-3 p-4 sm:p-5 rounded-3xl border min-w-0 backdrop-blur-xl bg-[#16395E]/40 border-[#1769AA]/50 ring-2 ring-[#1769AA]/20 shadow-xl">
-                  <div className="p-3 rounded-2xl bg-[#16395E]/60 text-accent border border-[#1769AA]/30 shrink-0">
+                <div className="flex items-center gap-3 p-4 sm:p-5 rounded-3xl border min-w-0 backdrop-blur-xl bg-[#16395E]/40 border-rafiqi-primary/50 ring-2 ring-[#1769AA]/20 shadow-xl">
+                  <div className="p-3 rounded-2xl bg-[#16395E]/60 text-accent border border-rafiqi-primary/30 shrink-0">
                     <Users className="w-6 h-6" />
                   </div>
                   <div className="min-w-0">
@@ -968,7 +968,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-4 sm:p-5 rounded-3xl border min-w-0 backdrop-blur-xl bg-[#082344]/70 border-[#16395E]/60">
-                  <div className="p-3 rounded-2xl bg-[#16395E]/60 text-accent border border-[#1769AA]/30 shrink-0">
+                  <div className="p-3 rounded-2xl bg-[#16395E]/60 text-accent border border-rafiqi-primary/30 shrink-0">
                     <UserIcon className="w-6 h-6" />
                   </div>
                   <div className="min-w-0">
@@ -988,7 +988,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
                       placeholder={t('Search by name, email, UID, faculty, disability...', 'ابحثي بالاسم أو الإيميل أو UID أو الكلية أو نوع الإعاقة...')}
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[#082344]/90 border border-[#16395E]/60 rounded-2xl text-sm font-medium text-main placeholder:text-sub focus:ring-2 focus:ring-[#1769AA]/30 focus:border-[#1769AA] outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all px-4 py-2.5"
+                      className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[#082344]/90 border border-[#16395E]/60 rounded-2xl text-sm font-medium text-main placeholder:text-sub focus:ring-2 focus:ring-[#1769AA]/30 focus:border-rafiqi-primary outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-all px-4 py-2.5"
                     />
                   </div>
                   <div className="flex items-center gap-1.5 p-1 bg-[#082344]/95 border border-[#16395E]/60 rounded-2xl flex-wrap max-w-full">
@@ -1107,7 +1107,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
                                       src={u.photoURL}
                                       alt={u.name || t('User Avatar', 'صورة المستخدم')}
                                       onError={() => setFailedAvatarUrls(prev => ({ ...prev, [u.photoURL!]: true }))}
-                                      className="w-10 h-10 rounded-2xl object-cover border border-[#16395E]/60 group-hover/avatar:border-[#1769AA] group-hover/avatar:scale-105 transition-all shadow-md bg-slate-800"
+                                      className="w-10 h-10 rounded-2xl object-cover border border-[#16395E]/60 group-hover/avatar:border-rafiqi-primary group-hover/avatar:scale-105 transition-all shadow-md bg-slate-800"
                                     />
                                   ) : (
                                     <div className="w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm bg-gradient-to-br from-slate-800 to-slate-900 border border-[#16395E]/60 text-accent shadow-inner">
@@ -1354,7 +1354,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-[#16395E]/40 text-accent border border-[#1769AA]/30">
+                <div className="p-2 rounded-xl bg-[#16395E]/40 text-accent border border-rafiqi-primary/30">
                   <Eye className="w-5 h-5" />
                 </div>
                 <div>
@@ -1413,7 +1413,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
                 </a>
                 <button
                   onClick={() => copyToClipboard(photoLightboxUrl, t('Photo URL copied', 'تم نسخ رابط الصورة'))}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#1769AA] hover:bg-[#1769AA] text-white rounded-xl text-xs font-black transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rafiqi-primary hover:bg-rafiqi-primary text-white rounded-xl text-xs font-black transition-colors"
                 >
                   <Copy className="w-3 h-3" /> {t('Copy URL', 'نسخ الرابط')}
                 </button>

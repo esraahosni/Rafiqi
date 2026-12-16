@@ -536,7 +536,7 @@ export default function SectionLandingView({
           aria-label={isAr ? 'تنبيه إرشادات الكاميرا الحية' : L('Live Camera Guidance')}
           className={`p-3 rounded-xl border flex items-start gap-3 ${
             isDarkMode
-              ? 'bg-[#102035] border-[#1769AA]/40 text-blue-100'
+              ? 'bg-[#102035] border-rafiqi-primary/40 text-blue-100'
               : 'bg-blue-50 border-blue-200 text-blue-950'
           }`}
         >

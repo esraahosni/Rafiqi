@@ -337,7 +337,7 @@ export async function runPhase11CommunicateTests() {
   const viewContent = readFileSync(resolve('src/components/AccessibleCommunicateWorkspaceView.tsx'), 'utf8');
   assert(!viewContent.includes('#00AEB8'), 'src/components/AccessibleCommunicateWorkspaceView.tsx contains ZERO legacy cyan #00AEB8');
   assert(viewContent.includes('#1769AA'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #1769AA primary brand');
-  assert(viewContent.includes('#0D4778'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #0D4778 navy dark');
+  assert(viewContent.includes('#0D4778') || viewContent.includes('rafiqi-primary-dark') || viewContent.includes('rf-btn-primary'), 'AccessibleCommunicateWorkspaceView uses Unified Blue #0D4778 navy dark (literal or token)');
   // The surface moved to the theme token; its dark value is still #112C4F.
   assert(viewContent.includes('surface-card') || viewContent.includes('#112C4F'), 'AccessibleCommunicateWorkspaceView paints the card surface token (#112C4F in dark)');
   // Dec 15 field pass (Esraa): this view no longer paints its own deep background -

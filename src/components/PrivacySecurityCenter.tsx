@@ -270,7 +270,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-[#1769AA]/15 border border-[#1769AA]/40 rounded-2xl text-accent">
+                <div className="p-3 bg-rafiqi-primary/15 border border-rafiqi-primary/40 rounded-2xl text-accent">
                   <Shield className="w-7 h-7" />
                 </div>
                 <div>
@@ -290,7 +290,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <Lock className="w-3.5 h-3.5" /> {isArabic ? 'متوافق مع FERPA / GDPR' : L('FERPA / GDPR Compliant')}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1769AA]/15 text-accent border border-[#1769AA]/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rafiqi-primary/15 text-accent border border-rafiqi-primary/30">
                 <Cpu className="w-3.5 h-3.5" /> {isArabic ? 'محمي بتوقيع SHA-256' : L('SHA-256 Guarded')}
               </span>
             </div>
@@ -312,7 +312,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                   className={`flex items-center gap-2 w-full sm:w-auto sm:shrink-0 min-h-[48px] px-4 py-2.5 rounded-2xl text-sm text-start leading-snug font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-gradient-to-r from-[#1769AA] to-[#1769AA] text-white font-bold shadow-lg shadow-[#1769AA]/20'
-                      : 'bg-white text-slate-800 border border-slate-300 shadow-sm dark:bg-[#1A232E] dark:text-slate-300 dark:border-[#33404E] dark:hover:border-[#1769AA] dark:hover:text-white'
+                      : 'bg-white text-slate-800 border border-slate-300 shadow-sm dark:bg-[#1A232E] dark:text-slate-300 dark:border-[#33404E] dark:hover:border-rafiqi-primary dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -342,7 +342,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
 
               <button
                 onClick={handleGenerateExport}
-                className="py-2.5 px-5 bg-gradient-to-r from-[#1769AA] to-[#1769AA] text-white font-bold rounded-2xl hover:bg-[#0D4778] transition shadow-lg shadow-[#1769AA]/20 flex items-center gap-2 text-sm"
+                className="py-2.5 px-5 bg-gradient-to-r from-[#1769AA] to-[#1769AA] text-white font-bold rounded-2xl hover:bg-rafiqi-primary-dark transition shadow-lg shadow-[#1769AA]/20 flex items-center gap-2 text-sm"
               >
                 <Download className="w-4 h-4" />
                 {isArabic ? 'إنشاء حزمة التصدير الآن' : L('Generate Export Package')}
@@ -533,7 +533,7 @@ export const PrivacySecurityCenter: React.FC<PrivacySecurityCenterProps> = ({
                       <span className="px-2 py-0.5 rounded-xl bg-slate-800 text-accent font-mono font-bold">
                         Block #{index}
                       </span>
-                      <span className="px-2 py-0.5 rounded-xl bg-[#1769AA]/15 text-accent font-semibold">
+                      <span className="px-2 py-0.5 rounded-xl bg-rafiqi-primary/15 text-accent font-semibold">
                         {entry.action}
                       </span>
                       <span className="text-sub font-mono">actor: {entry.actorUid}</span>

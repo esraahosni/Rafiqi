@@ -144,11 +144,11 @@ export default function BarcodeReader({ lang }: { lang: UiLang }) {
           onKeyDown={(e) => { if (e.key === 'Enter') onManual(); }}
           className="min-h-[48px] flex-1 min-w-0 p-2.5 rounded-xl surface-raised border border-[#24476F] text-sm text-main outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
         />
-        <button type="button" onClick={onManual} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold cursor-pointer">
+        <button type="button" onClick={onManual} className="px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold cursor-pointer">
           {loc('Look up', 'دوّر')}
         </button>
       </div>
-      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />}
+      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-rafiqi-primary/40 shadow-md bg-white dark:surface-control p-1" />}
       {status === 'working' && (
         <p aria-live="polite" className="text-xs text-sub flex items-center gap-2">
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -176,7 +176,7 @@ export default function BarcodeReader({ lang }: { lang: UiLang }) {
             </div>
           )}
           {spoken && (
-            <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(spoken, speechLocaleOf(lang)); }} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={loc('Listen', 'استمع', 'Écouter')} />
+            <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(spoken, speechLocaleOf(lang)); }} className="px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold flex items-center gap-2 cursor-pointer" iconClassName="w-4 h-4" label={loc('Listen', 'استمع', 'Écouter')} />
           )}
         </div>
       )}

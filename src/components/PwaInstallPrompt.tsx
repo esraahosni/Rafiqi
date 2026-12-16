@@ -143,7 +143,7 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
       className="rf-card-surface relative mx-auto my-4 w-[calc(100%-2rem)] max-w-md z-50 rounded-3xl p-5 transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
     >
       <div className="flex items-start gap-3.5">
-        <div className="p-3 bg-[#1769AA]/15 text-sky-400 rounded-2xl shrink-0 mt-0.5 border border-sky-400/20">
+        <div className="p-3 bg-rafiqi-primary/15 text-sky-400 rounded-2xl shrink-0 mt-0.5 border border-sky-400/20">
           <Smartphone className="w-6 h-6" />
         </div>
 
@@ -173,13 +173,13 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
           {isIosDevice ? (
             <div className="mt-3.5 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs text-main">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1769AA]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">1</span>
+                <span className="w-5 h-5 rounded-full bg-rafiqi-primary/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">1</span>
                 <span className="flex items-center gap-1">
                   {L('Tap Safari Share button', 'اضغط زر المشاركة في سفاري')} <Share2 className="w-3.5 h-3.5 text-sky-400 inline" />
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1769AA]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">2</span>
+                <span className="w-5 h-5 rounded-full bg-rafiqi-primary/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">2</span>
                 <span className="flex items-center gap-1">
                   {L('Select "Add to Home Screen"', 'اختر "إضافة إلى الشاشة الرئيسية"')} <PlusSquare className="w-3.5 h-3.5 text-sky-400 inline" />
                 </span>

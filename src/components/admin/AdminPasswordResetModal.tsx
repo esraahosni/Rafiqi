@@ -59,7 +59,7 @@ export default function AdminPasswordResetModal({
         <div className="p-6 space-y-5">
           {/* Target user card */}
           <div className="p-4 surface-page/80 border border-[#16395E]/60 rounded-2xl flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-[#1769AA]/20 text-sky-300 font-black text-lg flex items-center justify-center border border-sky-400/70 shrink-0 shadow-inner">
+            <div className="w-12 h-12 rounded-xl bg-rafiqi-primary/20 text-sky-300 font-black text-lg flex items-center justify-center border border-sky-400/70 shrink-0 shadow-inner">
               {(user.name || user.email || '?').charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">

@@ -341,7 +341,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             <span className="text-base font-black tracking-tight text-slate-900 dark:text-white leading-none">
               Rafiqi
             </span>
-            <span className="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[#1769AA]/15 text-accent dark:text-[#4B9FE1] border border-[#1769AA]/30 uppercase">
+            <span className="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-rafiqi-primary/15 text-accent dark:text-[#4B9FE1] border border-rafiqi-primary/30 uppercase">
               A11y
             </span>
           </div>
@@ -441,7 +441,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                 }}
                 className={`w-full min-h-[48px] px-3 rounded-xl text-start text-sm font-semibold flex items-center justify-between gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                   currentSection === sec.id
-                    ? 'bg-[#1769AA]/15 text-accent dark:text-[#4B9FE1]'
+                    ? 'bg-rafiqi-primary/15 text-accent dark:text-[#4B9FE1]'
                     : isDarkMode ? 'hover:bg-slate-800' : 'hover:bg-slate-100'
                 }`}
               >
@@ -485,8 +485,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             placeholder={t('Search tools, features, sign dictionary...', 'ابحث في الأدوات، الميزات، وقاموس الإشارة...')}
             className={`w-full min-h-[48px] md:min-h-[40px] text-sm md:text-xs font-medium ps-9 pe-12 py-2 rounded-xl border ${
               isDarkMode 
-                ? 'surface-control border-[#24476F] text-white placeholder-slate-400 focus:border-[#1769AA]' 
-                : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#1769AA]'
+                ? 'surface-control border-[#24476F] text-white placeholder-slate-400 focus:border-rafiqi-primary' 
+                : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-rafiqi-primary'
             } transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/30`}
             aria-label={t('Global search', 'البحث العام في رفيقي')}
           />
@@ -556,7 +556,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             lang="ar"
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               isAr
-                ? 'bg-[#1769AA] text-white shadow-xs'
+                ? 'bg-rafiqi-primary text-white shadow-xs'
                 : 'text-sub hover:text-main'
             }`}
           >
@@ -569,7 +569,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             lang="en"
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               !isAr && !isFr
-                ? 'bg-[#1769AA] text-white shadow-xs'
+                ? 'bg-rafiqi-primary text-white shadow-xs'
                 : 'text-sub hover:text-main'
             }`}
           >
@@ -582,7 +582,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             lang="fr"
             className={`px-2.5 py-1 min-h-[44px] rounded-full text-xs font-bold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
               isFr
-                ? 'bg-[#1769AA] text-white shadow-xs'
+                ? 'bg-rafiqi-primary text-white shadow-xs'
                 : 'text-sub hover:text-main'
             }`}
           >
@@ -591,10 +591,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
         </div>
 
         {/* Theme Selector (Light, Dark, System) */}
+        {/* Phones keep one row that always fits: menu, back, title, avatar. The theme
+            control lives in the profile menu on phones (same ThemeSelector), so the bar
+            is identical on every page and the avatar can never be pushed off the edge. */}
         <ThemeSelector
           variant="compact"
           language={isAr ? 'Arabic' : 'English'}
-          className="shadow-xs"
+          className="shadow-xs max-sm:hidden"
         />
 
         {/* User Profile Menu Dropdown */}
@@ -641,6 +644,11 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                 {profile.email && <p className="text-xs text-sub truncate">{profile.email}</p>}
               </div>
 
+              {/* Theme (phone: the header selector is hidden on phones) */}
+              <div className="sm:hidden px-2 pb-2 border-b border-slate-200 dark:border-[#24476F] mb-1">
+                <ThemeSelector variant="compact" language={isAr ? 'Arabic' : 'English'} />
+              </div>
+
               {/* Language (phone: the header switcher is hidden) */}
               <div role="group" aria-label={t('Language Selector', 'اختيار اللغة')} className="sm:hidden flex items-center gap-1 px-2 pb-2 border-b border-slate-200 dark:border-[#24476F] mb-1">
                 {([['Arabic', 'عربي'], ['English', 'EN'], ['French', 'FR']] as const).map(([code, label]) => {
@@ -652,7 +660,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                       onClick={() => { handleLanguageChange(code); setIsProfileMenuOpen(false); }}
                       aria-pressed={active}
                       lang={code === 'Arabic' ? 'ar' : code === 'French' ? 'fr' : 'en'}
-                      className={`flex-1 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer ${active ? 'bg-[#1769AA] text-white' : 'text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#24476F]'}`}
+                      className={`flex-1 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer ${active ? 'bg-rafiqi-primary text-white' : 'text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#24476F]'}`}
                     >
                       {label}
                     </button>

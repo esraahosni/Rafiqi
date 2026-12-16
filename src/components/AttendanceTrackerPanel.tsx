@@ -165,7 +165,7 @@ export const AttendanceTrackerPanel: React.FC<AttendanceTrackerPanelProps> = ({
           type="button"
           onClick={addSubject}
           disabled={busy || !newName.trim()}
-          className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
         >
           {isArabic ? 'أضف المادة' : L('Add subject')}
         </button>

@@ -73,7 +73,7 @@ export default function LabelReader({ lang }: { lang: UiLang }) {
         </span>
       </div>
       <ImagePickButtons id="label-upload" isAr={isAr} onChange={onPick} />
-      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />}
+      {preview && <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-rafiqi-primary/40 shadow-md bg-white dark:surface-control p-1" />}
       {status === 'working' && (
         <p aria-live="polite" className="text-xs text-sub flex items-center gap-2">
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -87,7 +87,7 @@ export default function LabelReader({ lang }: { lang: UiLang }) {
       {text && (
         <div className="p-4 rounded-2xl surface-raised border border-[#24476F] space-y-3">
           <p className="text-sm text-main leading-relaxed whitespace-pre-wrap">{text}</p>
-          <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(text, speechLocaleOf(lang)); }} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع', 'Écouter')} />
+          <ListenButton isAr={isAr} onSpeak={() => { stopSpeaking(); speak(text, speechLocaleOf(lang)); }} className="px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع', 'Écouter')} />
           <FollowUpAsk key={preview || 'x'} isAr={isAr} lang={lang} imageDataUrl={preview} contextText={text} />
         </div>
       )}

@@ -193,7 +193,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
           <button
             type="button"
             onClick={giveConsent}
-            className="w-full min-h-[90px] rounded-3xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-2xl font-black active:scale-[0.98]"
+            className="w-full min-h-[90px] rounded-3xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-2xl font-black active:scale-[0.98]"
           >
             {isArabic ? 'موافق — فعّل الميزة' : L('I agree — enable it')}
           </button>
@@ -229,7 +229,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
             type="button"
             onClick={() => void identify()}
             disabled={busy}
-            className="w-full min-h-[100px] rounded-3xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-3xl font-black active:scale-[0.98] disabled:opacity-50"
+            className="w-full min-h-[100px] rounded-3xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-3xl font-black active:scale-[0.98] disabled:opacity-50"
           >
             {busy ? (isArabic ? 'بقارن...' : L('Comparing...')) : (isArabic ? 'مين ده؟' : L('Who is this?'))}
           </button>

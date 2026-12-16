@@ -81,7 +81,7 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
                     <span className="text-sub font-mono">{count} ({pct}%)</span>
                   </div>
                   <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#1769AA] rounded-full transition-all" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-rafiqi-primary rounded-full transition-all" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );

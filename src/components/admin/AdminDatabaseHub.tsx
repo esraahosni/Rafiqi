@@ -1464,7 +1464,7 @@ export default function AdminDatabaseHub({
                         onClick={() => setInspectedDocTab('chats')}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                           inspectedDocTab === 'chats'
-                            ? 'bg-[#1769AA] text-white shadow-sm'
+                            ? 'bg-rafiqi-primary text-white shadow-sm'
                             : 'text-sub hover:text-white'
                         }`}
                       >
@@ -1476,7 +1476,7 @@ export default function AdminDatabaseHub({
                         onClick={() => setInspectedDocTab('json')}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                           inspectedDocTab === 'json'
-                            ? 'bg-[#1769AA] text-white shadow-sm'
+                            ? 'bg-rafiqi-primary text-white shadow-sm'
                             : 'text-sub hover:text-white'
                         }`}
                       >

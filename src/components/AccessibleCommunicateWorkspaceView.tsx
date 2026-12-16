@@ -368,7 +368,7 @@ ${incomingMessageText}`;
     <div
       className={`rf-field-page page-fill w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
         isDarkMode ? 'text-main' : 'tool-light text-main'
-      } font-sans selection:bg-[#1769AA]/30`}
+      } font-sans selection:bg-rafiqi-primary/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* Screen reader live announcements */}
@@ -480,7 +480,7 @@ ${incomingMessageText}`;
             <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+                  <div className="w-12 h-12 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                     <Users className="w-6 h-6" />
                   </div>
                   <div>
@@ -555,7 +555,7 @@ ${incomingMessageText}`;
                         onClick={() => setSelectedProvider('trusted_contact')}
                         className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all cursor-pointer ${
                           selectedProvider === 'trusted_contact'
-                            ? 'bg-[#1769AA]/20 border-[#1769AA] text-white shadow-md'
+                            ? 'bg-rafiqi-primary/20 border-rafiqi-primary text-white shadow-md'
                             : 'surface-raised border-[#24476F] text-sub'
                         }`}
                       >
@@ -606,7 +606,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+                <div className="w-12 h-12 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div>
@@ -635,7 +635,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+                <div className="w-12 h-12 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
@@ -726,7 +726,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+                <div className="w-12 h-12 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                   <Volume2 className="w-6 h-6" />
                 </div>
                 <div>
@@ -912,7 +912,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 shrink-0 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+                <div className="w-12 h-12 shrink-0 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                   <ImageIcon className="w-6 h-6" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -949,7 +949,7 @@ ${incomingMessageText}`;
                 </h4>
                 <ImagePickButtons id="social-image-upload" isAr={isAr} onChange={handleSocialImagePicked} />
                 {socialPreview && (
-                  <img src={socialPreview} alt={localize(profile.language, 'The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />
+                  <img src={socialPreview} alt={localize(profile.language, 'The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-rafiqi-primary/40 shadow-md bg-white dark:surface-control p-1" />
                 )}
                 {socialStatus === 'working' && (
                   <p aria-live="polite" className="text-xs text-sub flex items-center gap-2">
@@ -996,7 +996,7 @@ ${incomingMessageText}`;
                       onClick={() => handleDraftReply(t)}
                       className={`flex-1 min-h-[48px] px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer disabled:opacity-70 ${
                         replyTone === t && replyText
-                          ? 'bg-[#1769AA] text-white shadow-sm'
+                          ? 'bg-rafiqi-primary text-white shadow-sm'
                           : 'surface-control text-sub border border-[#24476F]'
                       }`}
                     >
@@ -1074,7 +1074,7 @@ ${incomingMessageText}`;
           <div className="space-y-4">
             <div className="rf-card p-6 space-y-4 text-start">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+                <div className="w-12 h-12 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                   <Banknote className="w-6 h-6" />
                 </div>
                 <div>
@@ -1178,7 +1178,7 @@ ${incomingMessageText}`;
         >
           <div className="max-w-lg w-full rounded-3xl surface-control border border-[#24476F] p-6 space-y-5 text-start shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center text-accent">
+              <div className="w-10 h-10 rounded-xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center text-accent">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>

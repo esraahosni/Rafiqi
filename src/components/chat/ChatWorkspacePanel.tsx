@@ -217,7 +217,7 @@ export default function ChatWorkspacePanel({
               <button
                 type="submit"
                 disabled={!newSubjectName.trim()}
-                className="px-3 py-1 bg-[#1769AA] text-white font-bold rounded-xl text-xs disabled:opacity-40 transition-all shadow-md shadow-[#16395E]/20"
+                className="px-3 py-1 bg-rafiqi-primary text-white font-bold rounded-xl text-xs disabled:opacity-40 transition-all shadow-md shadow-[#16395E]/20"
               >
                 {localize(profile.language, 'Add', 'إضافة')}
               </button>
@@ -297,7 +297,7 @@ export default function ChatWorkspacePanel({
               <Clock className="w-3.5 h-3.5 text-accent" />
               {localize(profile.language, 'Current Study Session', 'جلسة المذاكرة الحالية')}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-black bg-[#16395E]/50 text-accent border border-[#1769AA]/60">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-black bg-[#16395E]/50 text-accent border border-rafiqi-primary/60">
               {studyMinutes}m
             </span>
           </div>

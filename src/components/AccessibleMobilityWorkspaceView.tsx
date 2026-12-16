@@ -461,7 +461,7 @@ export default function AccessibleMobilityWorkspaceView({
     <div
       className={`rf-field-page page-fill w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
         isDarkMode ? 'text-main' : 'tool-light text-main'
-      } font-sans selection:bg-[#1769AA]/30`}
+      } font-sans selection:bg-rafiqi-primary/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* Screen reader live announcements */}
@@ -550,7 +550,7 @@ export default function AccessibleMobilityWorkspaceView({
                   onClick={() => setCamKind(opt.id)}
                   aria-pressed={camKind === opt.id}
                   className={`min-h-[44px] px-4 rounded-xl border text-xs font-bold transition-colors ${camKind === opt.id
-                    ? 'bg-[#1769AA] text-white border-[#1769AA]'
+                    ? 'bg-rafiqi-primary text-white border-rafiqi-primary'
                     : isDarkMode ? 'surface-control text-main border-[#24476F]' : 'bg-white text-slate-800 border-slate-300'}`}
                 >
                   {isAr ? opt.ar : L(opt.en)}
@@ -640,7 +640,7 @@ export default function AccessibleMobilityWorkspaceView({
                     <button
                       type="button"
                       onClick={() => speakText(placeAnnouncement)}
-                      className="w-full min-h-[48px] px-4 py-2 rounded-xl border border-[#1769AA] text-accent font-bold text-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                      className="w-full min-h-[48px] px-4 py-2 rounded-xl border border-rafiqi-primary text-accent font-bold text-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
                     >
                       <Volume2 className="w-4 h-4" aria-hidden="true" />
                       <span>{localize(profile.language, 'Hear the place name', 'اسمع اسم المكان')}</span>
@@ -683,7 +683,7 @@ export default function AccessibleMobilityWorkspaceView({
                       onClick={() => setSelectedNavigationApp(p.id as any)}
                       className={`min-h-[48px] px-4 py-2 rounded-xl text-sm font-bold border transition-all cursor-pointer ${
                         selectedNavigationApp === p.id
-                          ? 'bg-[#1769AA] text-white border-[#1769AA]'
+                          ? 'bg-rafiqi-primary text-white border-rafiqi-primary'
                           : 'surface-control text-sub border-[#24476F] hover:text-white'
                       }`}
                     >
@@ -705,7 +705,7 @@ export default function AccessibleMobilityWorkspaceView({
                     })()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                    className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
                   >
                     <MapPin className="w-4 h-4" />
                     <span>{localize(profile.language, 'Show my location on the map', 'اعرض موقعي على الخريطة')}</span>

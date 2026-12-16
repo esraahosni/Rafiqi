@@ -163,7 +163,7 @@ export default function MobilityCameraTool({
       <div className="flex flex-col gap-2">
         <label
           htmlFor={`${inputId}-camera`}
-          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#4B9FE1]"
+          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#4B9FE1]"
         >
           <Camera className="w-4 h-4" />
           <span>{loc('Take a photo with the camera', 'تصوير بالكاميرا')}</span>
@@ -171,7 +171,7 @@ export default function MobilityCameraTool({
         </label>
         <label
           htmlFor={inputId}
-          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-[#1769AA] text-[#1769AA] dark:text-[#4B9FE1] bg-transparent text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#4B9FE1]"
+          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-rafiqi-primary text-[#1769AA] dark:text-[#4B9FE1] bg-transparent text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#4B9FE1]"
         >
           <ImageUp className="w-4 h-4" />
           <span>{loc('Choose a photo from your device', 'اختيار صورة من الجهاز')}</span>
@@ -179,7 +179,7 @@ export default function MobilityCameraTool({
         </label>
       </div>
       {preview && (
-        <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />
+        <img src={preview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-48 rounded-2xl border-2 border-rafiqi-primary/40 shadow-md bg-white dark:surface-control p-1" />
       )}
       {status === 'working' && (
         <p aria-live="polite" className="text-xs text-[#A9C4DD] flex items-center gap-2">
@@ -194,7 +194,7 @@ export default function MobilityCameraTool({
       {text && (
         <div className="p-4 rounded-xl surface-raised border border-[#24476F] space-y-3">
           <p className="text-sm text-main leading-relaxed whitespace-pre-wrap">{text}</p>
-          <ListenButton isAr={isAr} onSpeak={() => speakText(text)} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع')} />
+          <ListenButton isAr={isAr} onSpeak={() => speakText(text)} className="px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen', 'استمع')} />
           <FollowUpAsk key={preview || 'x'} isAr={isAr} imageDataUrl={preview} contextText={text} />
         </div>
       )}

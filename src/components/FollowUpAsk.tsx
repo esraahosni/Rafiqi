@@ -77,7 +77,7 @@ export default function FollowUpAsk({
           type="button"
           onClick={ask}
           disabled={busy || !question.trim()}
-          className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] disabled:opacity-50 text-white text-sm font-bold cursor-pointer flex items-center justify-center"
+          className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark disabled:opacity-50 text-white text-sm font-bold cursor-pointer flex items-center justify-center"
         >
           {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : loc('Ask', 'اسأل')}
         </button>

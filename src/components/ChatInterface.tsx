@@ -1562,7 +1562,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
   };
 
   return (
-    <div className={`rf-field-page page-fill tool-auto flex-1 flex flex-col text-main relative selection:bg-[#1769AA]/25 selection:text-white min-h-[calc(var(--app-h,100dvh)-3.5rem)] ${isEmbedded ? 'h-full' : ''}`}>
+    <div className={`rf-field-page page-fill tool-auto flex-1 flex flex-col text-main relative selection:bg-rafiqi-primary/25 selection:text-white min-h-[calc(var(--app-h,100dvh)-3.5rem)] ${isEmbedded ? 'h-full' : ''}`}>
 
       {/* File Preview Modal */}
       <AnimatePresence>
@@ -1582,7 +1582,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                   <button 
                     title={getTranslation(profile.language, 'narrateDocument')} 
                     onClick={() => readDocument(previewFile)} 
-                    className="text-main hover:text-white transition-colors surface-control hover:bg-[#0D4778] p-2.5 rounded-xl border border-[#24476F] flex items-center gap-2 px-3.5 shadow-lg text-xs font-semibold"
+                    className="text-main hover:text-white transition-colors surface-control hover:bg-rafiqi-primary-dark p-2.5 rounded-xl border border-[#24476F] flex items-center gap-2 px-3.5 shadow-lg text-xs font-semibold"
                   >
                     <Volume2 className="w-4 h-4 text-accent" />
                     <span className="hidden sm:inline">{localize(profile.language, 'Hear Content', 'استماع للمحتوى')}</span>
@@ -1590,7 +1590,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                   <button 
                     title={localize(profile.language, 'Download', 'تنزيل')} 
                     onClick={() => handleDownload(previewFile)} 
-                    className="text-main hover:text-white transition-colors surface-control hover:bg-[#0D4778] p-2.5 rounded-xl border border-[#24476F] shadow-lg"
+                    className="text-main hover:text-white transition-colors surface-control hover:bg-rafiqi-primary-dark p-2.5 rounded-xl border border-[#24476F] shadow-lg"
                   >
                     <Download className="w-4 h-4" />
                   </button>
@@ -1635,7 +1635,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                     </button>
                     <button 
                       onClick={() => handleDownload(previewFile)} 
-                      className="p-1.5 surface-control hover:bg-[#0D4778] text-sub hover:text-white rounded-xl border border-[#24476F] transition-colors"
+                      className="p-1.5 surface-control hover:bg-rafiqi-primary-dark text-sub hover:text-white rounded-xl border border-[#24476F] transition-colors"
                       title={localize(profile.language, 'Download', 'تنزيل')}
                     >
                       <Download className="w-4 h-4" />
@@ -1657,7 +1657,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
               </div>
             ) : (
               <div className="surface-control border border-[#24476F] p-6 sm:p-10 rounded-2xl max-w-lg w-full text-center space-y-4 shadow-2xl">
-                <div className="w-16 h-16 rounded-2xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center mx-auto text-accent">
+                <div className="w-16 h-16 rounded-2xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center mx-auto text-accent">
                   <FileText className="w-8 h-8" />
                 </div>
                 <h3 className="text-lg font-bold text-main">{previewFile.name}</h3>
@@ -1712,7 +1712,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
           >
             <Bookmark className="w-4 h-4" />
             {bookmarkedInsights.length > 0 && (
-              <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-[#1769AA] text-white text-xs font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-rafiqi-primary text-white text-xs font-bold flex items-center justify-center">
                 {bookmarkedInsights.length}
               </span>
             )}
@@ -1743,7 +1743,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
               onClick={handleDisableAccessibility}
               title={localize(profile.language, 'Accessibility mode is on — click to turn it off', 'وضع الإتاحة شغّال — اضغط لإيقافه')}
               aria-label={localize(profile.language, 'Turn off accessibility mode', 'إيقاف وضع الإتاحة')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-[#1769AA]/15 text-accent border border-[#1769AA]/40 hover:bg-[#0D4778]/25 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-rafiqi-primary/15 text-accent border border-rafiqi-primary/40 hover:bg-rafiqi-primary-dark/25 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               <Accessibility className="w-3.5 h-3.5" />
               <span>{profile.accessibilityMode}</span>
@@ -1998,7 +1998,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, scale: 0.98 }}
                           className={`flex flex-col w-full group transition-all ${
-                            searchQuery.trim() && m.content?.toLowerCase().includes(searchQuery.toLowerCase()) ? 'ring-2 ring-[#4B9FE1] rounded-2xl p-1 bg-[#1769AA]/10' : ''
+                            searchQuery.trim() && m.content?.toLowerCase().includes(searchQuery.toLowerCase()) ? 'ring-2 ring-[#4B9FE1] rounded-2xl p-1 bg-rafiqi-primary/10' : ''
                           } ${
                             isArabicLocale(profile.language)
                               ? (m.role === 'user' ? 'items-start text-start' : 'items-end text-end')
@@ -2007,7 +2007,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                         >
                           {m.role === 'user' ? (
                             <div className="space-y-2 max-w-[88%] sm:max-w-[78%]">
-                              <div className="bg-white dark:bg-[#0D4564] border border-slate-300 dark:border-[#1769AA]/40 text-slate-900 dark:text-[#F8FAFC] px-5 py-3.5 rounded-2xl rounded-ee-sm shadow-md text-sm sm:text-[15px] leading-relaxed">
+                              <div className="bg-white dark:bg-[#0D4564] border border-slate-300 dark:border-rafiqi-primary/40 text-slate-900 dark:text-[#F8FAFC] px-5 py-3.5 rounded-2xl rounded-ee-sm shadow-md text-sm sm:text-[15px] leading-relaxed">
                                 {(m.content || '').split('\n').filter((line) => !/^[Signs:\s*.*]$/i.test(line.trim())).map((line, i) => (
                                   <span key={i} className="block">{line}</span>
                                 ))}
@@ -2016,7 +2016,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                 <div key={`${m.id}-att-${idx}`} className="relative group max-w-sm">
                                   <button 
                                     onClick={() => file.data && setPreviewFile(file)}
-                                    className={`w-full flex items-center gap-3 p-2.5 surface-control border border-[#24476F] rounded-xl transition-all ${file.data ? 'hover:border-[#1769AA] hover:surface-raised cursor-pointer' : 'opacity-80 cursor-default'}`}
+                                    className={`w-full flex items-center gap-3 p-2.5 surface-control border border-[#24476F] rounded-xl transition-all ${file.data ? 'hover:border-rafiqi-primary hover:surface-raised cursor-pointer' : 'opacity-80 cursor-default'}`}
                                   >
                                     <div className="w-9 h-9 shrink-0 rounded-xl overflow-hidden surface-raised border border-[#24476F] flex items-center justify-center">
                                       {file.type.startsWith('image/') && file.data ? (
@@ -2040,7 +2040,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                           ) : (
                             <div className="space-y-3 max-w-[94%] sm:max-w-[90%] w-full">
                               {/* Assistant Message Bubble */}
-                              <div className="p-5 sm:p-6 rounded-2xl surface-control border border-[#24476F] text-main leading-relaxed text-sm sm:text-base space-y-4 shadow-md hover:border-[#1769AA] transition-colors w-full">
+                              <div className="p-5 sm:p-6 rounded-2xl surface-control border border-[#24476F] text-main leading-relaxed text-sm sm:text-base space-y-4 shadow-md hover:border-rafiqi-primary transition-colors w-full">
                                 <MarkdownMessage 
                                   content={m.content} 
                                   fontScale={fontScale}
@@ -2065,7 +2065,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                     <div key={`${m.id}-gen-att-${idx}`} className="relative group">
                                       <button
                                         onClick={() => attSrc(file) && setPreviewFile(file)}
-                                        className={`flex flex-col items-center gap-1.5 p-2 surface-control border border-[#24476F] rounded-xl transition-all overflow-hidden ${attSrc(file) ? 'hover:border-[#1769AA] cursor-pointer' : 'opacity-80 cursor-default'}`}
+                                        className={`flex flex-col items-center gap-1.5 p-2 surface-control border border-[#24476F] rounded-xl transition-all overflow-hidden ${attSrc(file) ? 'hover:border-rafiqi-primary cursor-pointer' : 'opacity-80 cursor-default'}`}
                                       >
                                         {file.type.startsWith('image/') && attSrc(file) ? (
                                           <div className="w-40 h-40 rounded-xl overflow-hidden surface-raised">
@@ -2123,7 +2123,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                     className={`w-11 h-11 rounded-xl border transition-colors flex items-center justify-center cursor-pointer focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
                                       speakingMessageId === m.id
                                         ? 'bg-rose-600 text-white border-rose-500 shadow-sm animate-pulse'
-                                        : 'text-sub surface-raised border-[#24476F] hover:text-main hover:border-[#1769AA]'
+                                        : 'text-sub surface-raised border-[#24476F] hover:text-main hover:border-rafiqi-primary'
                                     }`}
                                   >
                                     {speakingMessageId === m.id ? <Square className="w-3.5 h-3.5 fill-current" /> : <Volume2 className="w-4 h-4" />}
@@ -2144,8 +2144,8 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                   onClick={() => handleReactToMessage(m.id, 'up')}
                                   className={`text-xs font-bold px-2.5 py-1 min-h-[44px] rounded-xl border transition-colors flex items-center gap-1 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
                                     m.reaction === 'up'
-                                      ? 'bg-[#1769AA]/20 text-accent border-[#1769AA]'
-                                      : 'text-faint surface-raised border-[#24476F] hover:text-main hover:border-[#1769AA]'
+                                      ? 'bg-rafiqi-primary/20 text-accent border-rafiqi-primary'
+                                      : 'text-faint surface-raised border-[#24476F] hover:text-main hover:border-rafiqi-primary'
                                   }`}
                                   title={localize(profile.language, 'Helpful', 'مفيد')}
                                 >
@@ -2185,7 +2185,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                       fallback();
                                     }
                                   }}
-                                  className="text-xs font-bold px-2.5 py-1 min-h-[44px] rounded-xl border transition-colors flex items-center gap-1 text-faint surface-raised border-[#24476F] hover:text-main hover:border-[#1769AA] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#7DD3FC]"
+                                  className="text-xs font-bold px-2.5 py-1 min-h-[44px] rounded-xl border transition-colors flex items-center gap-1 text-faint surface-raised border-[#24476F] hover:text-main hover:border-rafiqi-primary cursor-pointer focus-visible:ring-2 focus-visible:ring-[#7DD3FC]"
                                   title={localize(profile.language, 'Copy answer', 'نسخ الإجابة')}
                                 >
                                   <Copy className="w-3.5 h-3.5" />
@@ -2212,8 +2212,8 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                     onClick={() => setOpenActionsId(openActionsId === m.id ? null : m.id)}
                                     className={`text-xs font-bold px-2.5 py-1 min-h-[44px] rounded-xl border transition-colors flex items-center gap-1 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
                                       openActionsId === m.id
-                                        ? 'bg-[#1769AA]/20 text-accent border-[#1769AA]'
-                                        : 'text-faint surface-raised border-[#24476F] hover:text-main hover:border-[#1769AA]'
+                                        ? 'bg-rafiqi-primary/20 text-accent border-rafiqi-primary'
+                                        : 'text-faint surface-raised border-[#24476F] hover:text-main hover:border-rafiqi-primary'
                                     }`}
                                   >
                                     <MoreHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
@@ -2288,9 +2288,9 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                         ) : (
                           <div className="flex items-center gap-3 p-4 surface-control rounded-2xl border border-[#24476F] text-sub text-xs font-semibold">
                             <span className="flex items-center gap-1.5" aria-label={localize(profile.language, 'Assistant is typing', 'المساعد يكتب')}>
-                              <span className="w-2 h-2 rounded-full bg-[#1769AA] animate-bounce [animation-delay:-0.3s]" />
-                              <span className="w-2 h-2 rounded-full bg-[#1769AA] animate-bounce [animation-delay:-0.15s]" />
-                              <span className="w-2 h-2 rounded-full bg-[#1769AA] animate-bounce" />
+                              <span className="w-2 h-2 rounded-full bg-rafiqi-primary animate-bounce [animation-delay:-0.3s]" />
+                              <span className="w-2 h-2 rounded-full bg-rafiqi-primary animate-bounce [animation-delay:-0.15s]" />
+                              <span className="w-2 h-2 rounded-full bg-rafiqi-primary animate-bounce" />
                             </span>
                             <span>{getTranslation(profile.language, 'analyzing')}</span>
                           </div>
@@ -2440,7 +2440,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                                     onClick={() => { handleSelectPedagogy(st.id); setShowToolsPanel(false); }}
                                     className={`px-2 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                                       isSelected
-                                        ? 'bg-[#1769AA]/20 border-[#1769AA] text-accent'
+                                        ? 'bg-rafiqi-primary/20 border-rafiqi-primary text-accent'
                                         : 'surface-raised border-[#24476F] text-sub hover:text-main'
                                     }`}
                                   >
@@ -2507,7 +2507,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                               onClick={() => { setShowWorkspace(!showWorkspace); setShowToolsPanel(false); }}
                               className={`hidden sm:flex w-full text-start px-2.5 py-2 rounded-xl text-xs font-semibold items-center gap-2 transition-all cursor-pointer ${
                                 showWorkspace
-                                  ? 'bg-[#1769AA]/20 text-accent border border-[#1769AA]/40'
+                                  ? 'bg-rafiqi-primary/20 text-accent border border-rafiqi-primary/40'
                                   : 'text-sub hover:surface-raised hover:text-main'
                               }`}
                             >
@@ -2519,7 +2519,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                         )}
                       </AnimatePresence>
 
-                    <div className={`relative w-full rounded-3xl surface-control border border-[#24476F] focus-within:border-[#1769AA] transition-all p-1 flex flex-col justify-between ${isListening ? 'ring-2 ring-rose-500/50' : ''}`}>
+                    <div className={`relative w-full rounded-3xl surface-control border border-[#24476F] focus-within:border-rafiqi-primary transition-all p-1 flex flex-col justify-between ${isListening ? 'ring-2 ring-rose-500/50' : ''}`}>
                       
                       {/* Upper Row: Attachment Button, Textarea, Mic Button, Send Button */}
                       <div className="flex items-end gap-1.5 sm:gap-2">
@@ -2535,7 +2535,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                           aria-label={localize(profile.language, 'Chat tools', 'أدوات المحادثة')}
                           title={localize(profile.language, 'Chat tools', 'أدوات المحادثة')}
                           className={`order-2 w-11 h-11 min-w-[44px] rounded-full flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer ${
-                            showToolsPanel ? 'bg-[#1769AA]/20 text-accent' : 'text-faint hover:text-main hover:surface-raised'
+                            showToolsPanel ? 'bg-rafiqi-primary/20 text-accent' : 'text-faint hover:text-main hover:surface-raised'
                           }`}
                         >
                           <Sparkles className="w-4 h-4" />
@@ -2605,7 +2605,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                             type="submit"
                             disabled={!input.trim() && selectedFiles.length === 0}
                             aria-label={localize(profile.language, "Send message", "إرسال")}
-                            className="order-5 ms-auto w-11 h-11 min-w-[44px] rounded-full bg-[#1769AA] hover:bg-[#4B9FE1] text-main disabled:bg-[#43566B] disabled:text-faint disabled:cursor-not-allowed flex items-center justify-center transition-all shadow-md active:scale-95 focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer"
+                            className="order-5 ms-auto w-11 h-11 min-w-[44px] rounded-full bg-rafiqi-primary hover:bg-[#4B9FE1] text-main disabled:bg-[#43566B] disabled:text-faint disabled:cursor-not-allowed flex items-center justify-center transition-all shadow-md active:scale-95 focus-visible:ring-2 focus-visible:ring-[#7DD3FC] cursor-pointer"
                           >
                             <Send className="w-4 h-4" />
                           </button>

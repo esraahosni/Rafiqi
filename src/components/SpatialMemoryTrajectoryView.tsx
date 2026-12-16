@@ -115,7 +115,7 @@ export const SpatialMemoryTrajectoryView: React.FC<SpatialMemoryTrajectoryViewPr
                   onClick={() => handleSelect(cand)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border ${
                     isChosen
-                      ? 'bg-[#1769AA] text-white border-[#38BDF8] shadow-md shadow-[#38BDF8]/20'
+                      ? 'bg-rafiqi-primary text-white border-[#38BDF8] shadow-md shadow-[#38BDF8]/20'
                       : 'bg-[#181d36] text-sub border-[#4A1224]/50 hover:border-slate-500'
                   }`}
                 >
@@ -202,7 +202,7 @@ export const SpatialMemoryTrajectoryView: React.FC<SpatialMemoryTrajectoryViewPr
                 <button
                   onClick={handleSaveCorrection}
                   disabled={!correctedRoom.trim() || !correctedSurface.trim()}
-                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-[#1769AA] text-white hover:bg-[#38BDF8] disabled:opacity-50 transition-all"
+                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-rafiqi-primary text-white hover:bg-[#38BDF8] disabled:opacity-50 transition-all"
                 >
                   {isAr ? 'حفظ التصحيح' : L('Save Correction')}
                 </button>

@@ -743,7 +743,7 @@ export default function AccessibleProductivityWorkspaceView({
     <div
       className={`rf-field-page page-fill w-full min-w-0 max-w-full overflow-x-hidden flex flex-col ${
         isDarkMode ? 'text-main' : 'tool-light text-main'
-      } font-sans selection:bg-[#1769AA]/30`}
+      } font-sans selection:bg-rafiqi-primary/30`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* ── HEADER & NAVIGATION ── */}
@@ -830,7 +830,7 @@ export default function AccessibleProductivityWorkspaceView({
                     className={`flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
                       isListening
                         ? 'bg-red-600 text-white animate-pulse shadow-lg'
-                        : 'bg-[#1769AA] hover:bg-[#0D4778] text-white shadow-md'
+                        : 'bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white shadow-md'
                     }`}
                   >
                     {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -857,7 +857,7 @@ export default function AccessibleProductivityWorkspaceView({
                     }}
                     className={`flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer border transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
                       isDarkMode
-                        ? 'surface-raised hover:bg-[#1769AA]/20 text-accent border-[#24476F]'
+                        ? 'surface-raised hover:bg-rafiqi-primary/20 text-accent border-[#24476F]'
                         : 'bg-white hover:bg-slate-50 text-accent border-slate-300 shadow-sm'
                     }`}
                   >
@@ -957,7 +957,7 @@ export default function AccessibleProductivityWorkspaceView({
                   {voiceDoc.blocks.map((block, idx) => (
                     <article
                       key={block.id}
-                      className="p-4 rounded-xl surface-page border border-[#24476F] flex items-start justify-between gap-4 group hover:border-[#1769AA]/50 transition-all"
+                      className="p-4 rounded-xl surface-page border border-[#24476F] flex items-start justify-between gap-4 group hover:border-rafiqi-primary/50 transition-all"
                     >
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center gap-2">
@@ -996,7 +996,7 @@ export default function AccessibleProductivityWorkspaceView({
                           label=""
                           onSpeak={() => speakText(block.text)}
                           ariaLabel={localize(profile.language, `Read block ${idx + 1}`, `استمع للفقرة ${idx + 1}`)}
-                          className="min-w-[44px] p-2 rounded-xl surface-raised text-accent hover:bg-[#1769AA]/20 transition-all cursor-pointer"
+                          className="min-w-[44px] p-2 rounded-xl surface-raised text-accent hover:bg-rafiqi-primary/20 transition-all cursor-pointer"
                         />
                         <button
                           type="button"
@@ -1383,7 +1383,7 @@ export default function AccessibleProductivityWorkspaceView({
                       );
                     }}
                     aria-label={localize(profile.language, 'Previous Slide', 'الشريحة السابقة')}
-                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised hover:bg-[#1769AA]/20 disabled:opacity-40 text-accent border border-[#24476F] flex items-center justify-center cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised hover:bg-rafiqi-primary/20 disabled:opacity-40 text-accent border border-[#24476F] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
                   </button>
@@ -1399,7 +1399,7 @@ export default function AccessibleProductivityWorkspaceView({
                       );
                     }}
                     aria-label={localize(profile.language, 'Next Slide', 'الشريحة التالية')}
-                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised hover:bg-[#1769AA]/20 disabled:opacity-40 text-accent border border-[#24476F] flex items-center justify-center cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl surface-raised hover:bg-rafiqi-primary/20 disabled:opacity-40 text-accent border border-[#24476F] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronRight className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
                   </button>
@@ -1415,7 +1415,7 @@ export default function AccessibleProductivityWorkspaceView({
                     `Slide Content: ${presentationModel.slides[currentSlideIndex].title}`,
                     `محتوى الشريحة: ${presentationModel.slides[currentSlideIndex].title}`
                   )}
-                  className="p-6 rounded-2xl surface-page border-2 border-[#1769AA]/60 space-y-4 shadow-xl"
+                  className="p-6 rounded-2xl surface-page border-2 border-rafiqi-primary/60 space-y-4 shadow-xl"
                 >
                   <button
                     type="button"
@@ -1727,7 +1727,7 @@ export default function AccessibleProductivityWorkspaceView({
                             aria-selected={isSelected}
                             className={`p-3 cursor-pointer font-mono transition-all rounded ${
                               isSelected
-                                ? 'bg-[#1769AA]/30 text-white ring-2 ring-[#1769AA] font-bold'
+                                ? 'bg-rafiqi-primary/30 text-white ring-2 ring-[#1769AA] font-bold'
                                 : 'text-sub'
                             }`}
                           >

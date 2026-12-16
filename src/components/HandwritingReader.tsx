@@ -79,7 +79,7 @@ export default function HandwritingReader({ lang }: { lang: UiLang }) {
               </div>
               <ImagePickButtons id="handwriting-upload" isAr={isAr} onChange={handleHandwritingPicked} />
               {hwPreview && (
-                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-[#1769AA]/40 shadow-md bg-white dark:surface-control p-1" />
+                <img src={hwPreview} alt={loc('The photo you picked', 'الصورة اللي اخترتها')} className="max-h-56 rounded-2xl border-2 border-rafiqi-primary/40 shadow-md bg-white dark:surface-control p-1" />
               )}
               {hwStatus === 'working' && (
                 <p aria-live="polite" className="text-xs text-sub flex items-center gap-2">
@@ -105,7 +105,7 @@ export default function HandwritingReader({ lang }: { lang: UiLang }) {
                         : <span key={idx}>{part}</span>
                     )}
                   </p>
-                  <ListenButton isAr={isAr} onSpeak={() => speakText(hwText)} className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen to Transcript', 'استمع للنص كاملاً')} />
+                  <ListenButton isAr={isAr} onSpeak={() => speakText(hwText)} className="px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={loc('Listen to Transcript', 'استمع للنص كاملاً')} />
                   <FollowUpAsk key={hwPreview || 'x'} isAr={isAr} lang={lang} imageDataUrl={hwPreview} contextText={hwText} />
                 </div>
               )}

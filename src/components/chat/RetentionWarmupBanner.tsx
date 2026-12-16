@@ -102,7 +102,7 @@ export default function RetentionWarmupBanner({
       className="mx-4 my-2 p-3.5 rounded-2xl bg-gradient-to-r surface-card border border-[#24476F] shadow-xl flex items-center justify-between gap-3 text-main backdrop-blur-xl animate-fade-in relative z-20"
     >
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-[#1769AA]/20 border border-[#1769AA]/40 flex items-center justify-center shrink-0 text-accent">
+        <div className="w-8 h-8 rounded-xl bg-rafiqi-primary/20 border border-rafiqi-primary/40 flex items-center justify-center shrink-0 text-accent">
           <Clock className="w-4 h-4 animate-spin-slow" />
         </div>
         <div className="min-w-0">
@@ -139,7 +139,7 @@ export default function RetentionWarmupBanner({
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={() => onStartRefresher(primeConcept.conceptId, primeConcept.conceptName ?? undefined)}
-          className="px-3 py-1.5 rounded-xl bg-[#1769AA] hover:opacity-95 text-white font-black text-xs transition-all shadow-md shadow-[#38BDF8]/20 flex items-center gap-1 active:scale-95"
+          className="px-3 py-1.5 rounded-xl bg-rafiqi-primary hover:opacity-95 text-white font-black text-xs transition-all shadow-md shadow-[#38BDF8]/20 flex items-center gap-1 active:scale-95"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>{isAr ? 'تحدي الـ 30 ثانية' : isFr ? 'Défi 30s' : '30s Refresher'}</span>

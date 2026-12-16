@@ -372,7 +372,7 @@ export async function runPhase10MobilityTests() {
   const viewContent = readFileSync(resolve('src/components/AccessibleMobilityWorkspaceView.tsx'), 'utf8');
   assert(!viewContent.includes('#00AEB8'), 'src/components/AccessibleMobilityWorkspaceView.tsx contains ZERO legacy cyan #00AEB8');
   assert(viewContent.includes('#1769AA'), 'AccessibleMobilityWorkspaceView uses Unified Blue #1769AA primary brand');
-  assert(viewContent.includes('#0D4778'), 'AccessibleMobilityWorkspaceView uses Unified Blue #0D4778 navy dark');
+  assert(viewContent.includes('#0D4778') || viewContent.includes('rafiqi-primary-dark'), 'AccessibleMobilityWorkspaceView uses Unified Blue #0D4778 navy dark (literal or token)');
   // The surfaces moved to the theme tokens; their dark values are still #112C4F
   // and #0A2342, defined once in index.css, so the invariant holds without the
   // component hard-coding the hex.
