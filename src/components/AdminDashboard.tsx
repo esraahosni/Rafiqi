@@ -690,25 +690,10 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
       )}
 
       {/* ── HEADER ───────────────────────────────────────────────────────────── */}
-      <header className="flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-4 p-4 md:p-8 shrink-0 min-w-0 border-b border-[#16395E]/60 surface-page/80 backdrop-blur-xl shadow-lg z-20">
-        {onNavigateBack && (
-          <button
-            onClick={onNavigateBack}
-            className="p-2.5 text-sub hover:text-main bg-[#082344]/90 hover:bg-slate-800/90 border border-[#16395E]/50/70 rounded-xl active:scale-95 transition-all flex items-center gap-1.5 shrink-0"
-            title="Back to Assistant / العودة للمساعد"
-          >
-            <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
-            <span className="text-xs font-bold hidden sm:inline">{t('Back', 'رجوع')}</span>
-          </button>
-        )}
-        <button
-          onClick={onMenuClick}
-          aria-label={t('Toggle menu', 'فتح القائمة')}
-          title={t('Open Menu', 'فتح القائمة')}
-          className="p-2.5 text-sub hover:text-main bg-[#082344]/90 hover:bg-slate-800/90 border border-[#16395E]/50/70 rounded-xl active:scale-95 shrink-0"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
+      {/* One bar per page: the name and the way back are in the global bar. The admin
+          views' navigation is content, not chrome, so it stays here as the page's
+          first row instead of living in a second bar. */}
+      <div className="px-4 md:px-8 pt-4 md:pt-6 shrink-0 min-w-0">
 
         <div className="basis-full md:basis-0 flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -733,7 +718,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-xl md:text-2xl font-black text-main uppercase tracking-tight leading-none">
+                <h2 className="sr-only">
                   {t('Rafiqi Admin Hub', 'لوحة تحكم رفيقى')}
                 </h2>
                 {isSuperAdmin && (
@@ -863,7 +848,7 @@ export default function AdminDashboard({ profile, onMenuClick, onNavigateBack }:
             )}
           </div>
         </div>
-      </header>
+      </div>
 
       {/* ── MAIN CONTENT CONTAINER ───────────────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden min-w-0 p-6 md:p-10 z-10 custom-scrollbar">
