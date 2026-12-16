@@ -417,7 +417,7 @@ export default function AccessibleBookStudioView({
   return (
     <div
       dir={metadata.language === 'ar' || metadata.language === 'mixed' ? 'rtl' : 'ltr'}
-      className={`rf-field-page page-fill flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 text-main`}
+      className={`rf-field-page page-fill flex-1 flex flex-col tool-blue transition-colors duration-300 text-main`}
     >
       {/* ── TOP HEADER ── */}
 
@@ -498,7 +498,7 @@ export default function AccessibleBookStudioView({
       </nav>
 
       {/* ── MAIN WORKSPACE CONTENT ── */}
-      <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-4 lg:p-5">
+      <div className="p-3 sm:p-4 lg:p-5">
         <div className="max-w-5xl mx-auto space-y-4 pb-8">
 
           {/* ═════════════════════════════════════════════════════════════════
