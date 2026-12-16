@@ -1067,7 +1067,7 @@ export default function StudentSettingsView({
 
                   <div className="space-y-6">
                     {/* Font Scaling */}
-                    <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                    <div className="space-y-3 p-4">
                       <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                         {localize(profile.language, 'Font Size Scale', 'حجم الخط في الواجهة')}
                       </label>
@@ -1094,7 +1094,7 @@ export default function StudentSettingsView({
                     </div>
 
                     {/* Word highlighting follows what the voice reports; shown honestly per voice */}
-                    <div className="space-y-2 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                    <div className="space-y-2 p-4">
                       <p className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB]">
                         {isAr ? 'تمييز الكلمة أثناء القراءة بصوت عالٍ' : L('Word highlight while reading aloud')}
                       </p>
@@ -1108,7 +1108,7 @@ export default function StudentSettingsView({
                     </div>
 
                     {/* High Contrast Mode */}
-                    <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                    <div className="space-y-3 p-4">
                       <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                         {localize(profile.language, 'Display Theme & Contrast', 'السمة وتباين الألوان')}
                       </label>
@@ -1138,7 +1138,7 @@ export default function StudentSettingsView({
                     </div>
 
                     {/* Reduce Motion & Screen Reader Auto-Speak */}
-                    <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                    <div className="grid grid-cols-1 gap-3 p-4">
                       <label className="flex items-center gap-3 min-h-[48px] p-3 rounded-xl bg-white dark:bg-[#1A232E] border border-slate-300 dark:border-[#33404E] cursor-pointer">
                         <input
                           type="checkbox"
@@ -1204,7 +1204,7 @@ export default function StudentSettingsView({
 
                   <div className="space-y-6">
                     {/* Interface Language */}
-                    <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                    <div className="space-y-3 p-4">
                       <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                         {localize(profile.language, 'Interface Language', 'لغة واجهة الاستخدام')}
                       </label>
@@ -1428,7 +1428,7 @@ export default function StudentSettingsView({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Speech Language */}
-                <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                <div className="space-y-3 p-4">
                   <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                     {localize(profile.language, 'Speech Language', 'لغة النطق الصوتي')}
                   </label>
@@ -1446,7 +1446,7 @@ export default function StudentSettingsView({
                 </div>
 
                 {/* Available System Voices */}
-                <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                <div className="space-y-3 p-4">
                   <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                     {localize(profile.language, 'System Voice Selection', 'اختيار الصوت المثبت على جهازك')}
                   </label>
@@ -1534,7 +1534,7 @@ export default function StudentSettingsView({
                 </div>
 
                 {/* Numeral Pronunciation */}
-                <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                <div className="space-y-3 p-4">
                   <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                     {localize(profile.language, 'Numeral Pronunciation Mode', 'طريقة نطق الأرقام والأعداد')}
                   </label>
@@ -1583,7 +1583,7 @@ export default function StudentSettingsView({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Visual Detail Level */}
-                <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                <div className="space-y-3 p-4">
                   <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                     {localize(profile.language, 'Visual Scene Detail Level', 'مستوى تفصيل وصف المشهد بالكاميرا')}
                   </label>
@@ -1612,7 +1612,7 @@ export default function StudentSettingsView({
                 </div>
 
                 {/* Preferred Currency */}
-                <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                <div className="space-y-3 p-4">
                   <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                     {localize(profile.language, 'Preferred Currency for Banknote & Price Detection', 'العملة المفضلة لكشف الفئات والأسعار')}
                   </label>
@@ -1636,7 +1636,7 @@ export default function StudentSettingsView({
                 </div>
 
                 {/* Measurement Units */}
-                <div className="space-y-3 rounded-2xl border border-slate-300 dark:border-[#33404E] p-4">
+                <div className="space-y-3 p-4">
                   <label className="text-xs font-bold text-slate-900 dark:text-[#F4F7FB] block">
                     {localize(profile.language, 'Measurement Units for Distances & Objects', 'وحدات قياس المسافات والأبعاد')}
                   </label>
