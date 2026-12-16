@@ -728,7 +728,7 @@ export default function AccessibleBookStudioView({
                     type="button"
                     onClick={() => setActiveStep(2)}
                     disabled={!rawContent.trim()}
-                    className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                    className="rf-btn rf-btn-primary w-full shadow-sm active:scale-95"
                   >
                     <span>{isArLocale ? 'متابعة: اختيار القالب والتنسيق' : L('Next: Template & Layout')}</span>
                     <ChevronRight className={`w-4 h-4 ${isArLocale ? 'rotate-180' : ''}`} />
@@ -966,7 +966,7 @@ export default function AccessibleBookStudioView({
                   <button
                     type="button"
                     onClick={() => setActiveStep(3)}
-                    className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                    className="rf-btn rf-btn-primary w-full shadow-sm active:scale-95"
                   >
                     <span>{isArLocale ? 'متابعة: مراجعة الهيكل والأسئلة' : L('Next: Outline & Questions')}</span>
                     <ChevronRight className={`w-4 h-4 ${isArLocale ? 'rotate-180' : ''}`} />
@@ -1017,7 +1017,7 @@ export default function AccessibleBookStudioView({
                     <button
                       type="button"
                       onClick={() => setActiveStep(1)}
-                      className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                      className="rf-btn rf-btn-primary w-full shadow-sm active:scale-95"
                     >
                       {isArLocale ? 'الرجوع لإضافة المحتوى' : L('Back to add content')}
                     </button>
@@ -1172,7 +1172,7 @@ export default function AccessibleBookStudioView({
                   type="button"
                   onClick={() => setActiveStep(4)}
                   disabled={sections.length === 0}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                  className="rf-btn rf-btn-primary w-full shadow-sm active:scale-95"
                 >
                   <span>{isArLocale ? 'متابعة: التصدير والمعاينة النهائية' : L('Next: Export & Download')}</span>
                   <ChevronRight className={`w-4 h-4 ${isArLocale ? 'rotate-180' : ''}`} />
@@ -1202,7 +1202,7 @@ export default function AccessibleBookStudioView({
                     <button
                       type="button"
                       onClick={() => setActiveStep(1)}
-                      className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                      className="rf-btn rf-btn-primary w-full shadow-sm active:scale-95"
                     >
                       {isArLocale ? 'الرجوع للخطوة الأولى' : L('Back to Step 1')}
                     </button>
@@ -1240,7 +1240,7 @@ export default function AccessibleBookStudioView({
                       type="button"
                       onClick={handleDownloadDocx}
                       disabled={isGeneratingDocx}
-                      className="px-5 py-3 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-black text-xs uppercase tracking-wider shadow-md flex items-center gap-2 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                      className="rf-btn rf-btn-primary rf-btn-sm shadow-md active:scale-95"
                     >
                       {isGeneratingDocx ? (
                         <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1358,7 +1358,7 @@ export default function AccessibleBookStudioView({
                   <button
                     type="button"
                     onClick={handleDownloadDocx}
-                    className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-sm"
+                    className="rf-btn rf-btn-primary w-full shadow-sm active:scale-95"
                   >
                     <Download className="w-4 h-4" />
                     <span>{isArLocale ? 'تحميل المستند الآن (.docx)' : L('Download Document Now (.docx)')}</span>
@@ -1424,7 +1424,7 @@ export default function AccessibleBookStudioView({
                     <button
                       type="button"
                       onClick={() => handleReopenHistoryItem(item)}
-                      className="px-3 py-1.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-xs shrink-0 active:scale-95 transition-all cursor-pointer"
+                      className="rf-btn rf-btn-primary rf-btn-sm shrink-0 active:scale-95"
                     >
                       {isArLocale ? 'فتح وتعديل' : L('Reopen')}
                     </button>
