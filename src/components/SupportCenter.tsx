@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { UserProfile } from '../types';
-import { Menu, LifeBuoy, ChevronDown, Mail, MessageSquare, Accessibility, Globe, Activity, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ChevronDown, Mail, MessageSquare, Accessibility, Globe, Activity, ShieldCheck } from 'lucide-react';
 import { localize, isArabicLocale } from '../lib/translations';
 
 interface SupportCenterProps {
@@ -56,7 +56,7 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
   ];
 
   return (
-    <div dir={isAr ? 'rtl' : 'ltr'} className="rf-field-page tool-auto flex-1 h-screen overflow-y-auto text-main relative selection:bg-rafiqi-focus/30 selection:text-rafiqi-focus overflow-x-hidden font-sans flex flex-col custom-scrollbar p-6 md:p-10 gap-6">
+    <div dir={isAr ? 'rtl' : 'ltr'} className="rf-field-page tool-auto flex-1 page-fill overflow-y-auto text-main relative selection:bg-rafiqi-focus/30 selection:text-rafiqi-focus overflow-x-hidden font-sans flex flex-col custom-scrollbar p-6 md:p-10 gap-6">
       {/* Ambient Lighting Orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[140px]" />
@@ -64,32 +64,13 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
         <div className="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[140px]" />
       </div>
 
-      <header className="flex items-start gap-4">
-        {onNavigateBack && (
-          <button
-            onClick={onNavigateBack}
-            className="p-2.5 mt-1 text-sub hover:text-main bg-rafiqi-bg-dark/95 shadow-md border border-rafiqi-border-dark/60 hover:border-rafiqi-border-dark/50 hover:bg-rafiqi-surface-dark rounded-2xl active:scale-95 transition-all flex items-center gap-2 shrink-0"
-            title={t('Back to Assistant', 'العودة للمساعد')}
-          >
-            <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
-            <span className="text-xs font-bold hidden sm:inline">{t('Back', 'رجوع')}</span>
-          </button>
-        )}
-        {onMenuClick && (
-          <button onClick={onMenuClick} aria-label={t('Open menu', 'افتح القائمة')} title={t('Open Menu', 'فتح القائمة')} className="p-2.5 mt-1 text-sub hover:text-main bg-rafiqi-bg-dark/95 shadow-md border border-rafiqi-border-dark/60 hover:border-rafiqi-border-dark/50 hover:bg-rafiqi-surface-dark rounded-2xl active:scale-95 shrink-0 transition-all">
-            <Menu className="w-5 h-5" />
-          </button>
-        )}
-        <div>
-          <h1 className="font-display text-2xl md:text-3xl font-black text-main tracking-tight flex items-center gap-3">
-            <span className="p-2 rounded-2xl bg-rafiqi-surface-elevated/30 border border-rafiqi-focus/20 text-rafiqi-focus">
-              <LifeBuoy className="w-6 h-6" />
-            </span>
-            {t('Support Center', 'مركز الدعم')}
-          </h1>
-          <p className="text-sm text-sub mt-1 font-medium">{t('Answers to common questions, and how to reach us.', 'إجابات للأسئلة الشائعة، وإزاي توصلنا.')}</p>
-        </div>
-      </header>
+      {/* One bar per page: the name and the way back are in the global bar, so this
+          page opens with its own sentence instead of repeating them. The heading
+          stays for screen readers, which still need the page's outline. */}
+      <h1 className="sr-only">{t('Support Center', 'مركز الدعم')}</h1>
+      <p className="text-sm text-sub font-medium max-w-3xl">
+        {t('Answers to common questions, and how to reach us.', 'إجابات للأسئلة الشائعة، وإزاي توصلنا.')}
+      </p>
 
       <div className="max-w-3xl w-full space-y-6 pb-10">
         {/* Contact card */}

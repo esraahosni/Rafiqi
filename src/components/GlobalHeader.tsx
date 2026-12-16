@@ -236,6 +236,25 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       };
     }
 
+    if (currentView === 'support') {
+      return {
+        sectionTitle: t('Support Center', 'مركز الدعم'),
+        subTab: null,
+      };
+    }
+    if (currentView === 'privacy_policy') {
+      return {
+        sectionTitle: t('Privacy Policy', 'سياسة الخصوصية'),
+        subTab: null,
+      };
+    }
+    if (currentView === 'terms') {
+      return {
+        sectionTitle: t('Terms of Use', 'شروط الاستخدام'),
+        subTab: null,
+      };
+    }
+
     return {
       sectionTitle: t('Home Dashboard', 'الرئيسية'),
       subTab: null,
