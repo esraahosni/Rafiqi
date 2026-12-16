@@ -448,9 +448,7 @@ export default function AccessibleBookStudioView({
 
       <nav
         aria-label={isArLocale ? 'خطوات استوديو الكتب التعليمية' : L('Book Studio Steps')}
-        className={`px-3 sm:px-4 py-2 border-b shrink-0 flex items-center justify-start gap-2 ${
-          isDarkMode ? 'bg-rafiqi-surface-dark border-stone-800' : 'bg-stone-100 border-stone-200'
-        }`}
+        className="px-3 sm:px-4 py-2 shrink-0 flex items-center justify-start gap-2"
       >
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 w-full py-1">
           {[
