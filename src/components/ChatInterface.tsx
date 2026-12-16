@@ -1562,7 +1562,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
   };
 
   return (
-    <div className={`rf-field-page tool-auto flex-1 flex flex-col text-main relative selection:bg-[#1769AA]/25 selection:text-white min-h-[calc(var(--app-h,100dvh)-3.5rem)] ${isEmbedded ? 'h-full' : ''}`}>
+    <div className={`rf-field-page page-fill tool-auto flex-1 flex flex-col text-main relative selection:bg-[#1769AA]/25 selection:text-white min-h-[calc(var(--app-h,100dvh)-3.5rem)] ${isEmbedded ? 'h-full' : ''}`}>
 
       {/* File Preview Modal */}
       <AnimatePresence>

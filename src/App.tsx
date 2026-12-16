@@ -1564,10 +1564,10 @@ export default function App() {
       case 'privacy_security':
       case 'privacy':
         // The privacy screen sits on the page field like every other screen now:
-        // .rf-field-page removes its page colour and whitens the text that lands on
+        // .rf-field-page page-fill removes its page colour and whitens the text that lands on
         // the gradient. The security panel inside keeps its own surface and text.
         return (
-          <div className={`flex-1 flex flex-col ${isDarkMode ? 'rf-field-page text-main' : 'rf-field-page text-main'} overflow-y-auto custom-scrollbar p-4 md:p-8`}>
+          <div className={`flex-1 flex flex-col ${isDarkMode ? 'rf-field-page page-fill text-main' : 'rf-field-page page-fill text-main'} overflow-y-auto custom-scrollbar p-4 md:p-8`}>
             <header className="flex items-center gap-3 mb-6">
               <button
                 type="button"

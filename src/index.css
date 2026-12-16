@@ -617,6 +617,22 @@ html.high-contrast button:focus-visible {
    `text-main` kept being overridden by a hard-coded white left in the same
    element. Unlayered wins, so the token is the one that paints.
    One class works in both themes; the value comes from the token ramp above. */
+/* ── Control boundaries (WCAG 1.4.11) ────────────────────────────────────────
+   The boundary of a text field, select or textarea has to reach 3:1 against the
+   surface it sits on. Measured on this app: slate-200 = 1.23:1, slate-300 = 1.48:1,
+   and the dark theme's #24476F on its own card = 1.62:1, so every one of them was
+   under the floor. Each field now gets an inset ring in a colour that clears 3:1 in
+   its theme: #64748B is 4.76:1 on the white card, #5C82AC is 3.85:1 on the dark one.
+   It is a box-shadow rather than a border, so no field changes size and nothing
+   reflows. */
+:root { --color-border-control: #64748B; }
+:root.dark { --color-border-control: #5C82AC; }
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+select,
+textarea {
+  box-shadow: inset 0 0 0 1px var(--color-border-control);
+}
+
 /* ── Buttons: one geometry, one state set ────────────────────────────────────
    Taken from the Audio & Documents reference page, which is the visual source of
    truth: a 48px control, 12px radius, 14px bold label, 2px accent focus ring, and
@@ -651,6 +667,10 @@ html.high-contrast button:focus-visible {
 @media (prefers-reduced-motion: reduce) { .rf-btn { transition: none; } }
 
 .page-fill { min-height: calc(100dvh - 3.5rem); }
+/* A page that sits directly in the shell column also has to fill that column.
+   The dvh above is a viewport measure, so on a short page it could still leave a
+   band of empty field under the content; 100% of the shell's main is exact. */
+main > .page-fill, main > * > .page-fill, main > * > * > .page-fill { min-height: 100%; }
 @media (min-width: 640px) { .page-fill { min-height: calc(100dvh - 3.75rem); } }
 .text-main { color: var(--color-text-main, #0B1220); }
 .text-sub { color: var(--color-text-muted, #4A5A70); }
@@ -1996,7 +2016,12 @@ textarea:not(.vision-ref *):focus {
    the light/tool adapters further up this file, which also use !important.
    ═══════════════════════════════════════════════════════════════════════════ */
 .rf-field-page.rf-field-page.rf-field-page.rf-field-page {
-  background-color: transparent !important;
+  /* The page field is the surface token, not "whatever is behind me". It used to
+     be transparent, which meant a short page exposed the body colour (#17212B
+     slate) under its content while its cards sat on navy - read as "this page has
+     a different background" on Settings, Privacy, Profile, Support and Book
+     Studio. One token, every page, both themes. */
+  background-color: var(--surface-page) !important;
   background-image: none !important;
   color: #FFFFFF;
 }

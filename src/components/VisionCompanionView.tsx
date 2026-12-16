@@ -2063,7 +2063,7 @@ Examine what is visible in front of the camera right now with utmost precision:
   return (
     <div
       ref={containerRef}
-      className={`rf-field-page vision-ref flex-1 flex flex-col h-full w-full text-main overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 select-none transition-colors ${
+      className={`rf-field-page page-fill vision-ref flex-1 flex flex-col h-full w-full text-main overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 select-none transition-colors ${
         isFullscreen ? 'fixed inset-0 z-[99999] p-4 surface-page' : ''
       }`}
       dir={isAppRtl ? 'rtl' : 'ltr'}

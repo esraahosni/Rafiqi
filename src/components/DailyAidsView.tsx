@@ -91,7 +91,7 @@ const DailyAidsView: React.FC<DailyAidsViewProps> = ({ isArabic, onNavigateBack 
   ];
 
   return (
-    <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
+    <div className="rf-field-page page-fill flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
 
         {/* Quick answers */}

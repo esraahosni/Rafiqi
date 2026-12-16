@@ -173,7 +173,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
 
   if (!consent) {
     return (
-      <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="rf-field-page page-fill flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
         <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
           <ShieldCheck className="w-16 h-16 text-accent" aria-hidden="true" />
           <h1 className="text-3xl font-black">{isArabic ? 'التعرف على الأشخاص المعروفين' : L('Known people recognition')}</h1>

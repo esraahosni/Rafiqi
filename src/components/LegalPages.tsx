@@ -23,7 +23,7 @@ const shell = (
   updated: string,
   children: React.ReactNode
 ) => (
-  <div className="rf-field-page flex-1 flex flex-col text-main overflow-y-auto custom-scrollbar p-4 md:p-8" dir={isAr ? 'rtl' : 'ltr'}>
+  <div className="rf-field-page page-fill flex-1 flex flex-col text-main overflow-y-auto custom-scrollbar p-4 md:p-8" dir={isAr ? 'rtl' : 'ltr'}>
     <header className="flex items-center gap-3 mb-6">
       {icon}
       {/* The page name and the way back are in the global bar; the heading stays

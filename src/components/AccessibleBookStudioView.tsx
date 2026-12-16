@@ -417,7 +417,7 @@ export default function AccessibleBookStudioView({
   return (
     <div
       dir={metadata.language === 'ar' || metadata.language === 'mixed' ? 'rtl' : 'ltr'}
-      className={`rf-field-page flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 text-main`}
+      className={`rf-field-page page-fill flex-1 flex flex-col h-full overflow-hidden tool-blue transition-colors duration-300 text-main`}
     >
       {/* ── TOP HEADER ── */}
 

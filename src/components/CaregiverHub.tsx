@@ -465,7 +465,7 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
   const latestSensory = sensoryLogs[0];
 
   return (
-    <div className={`rf-field-page flex-1 flex flex-col h-full overflow-y-auto p-4 sm:p-6 transition-colors duration-300 text-main`} dir={isAr ? 'rtl' : 'ltr'}>
+    <div className={`rf-field-page page-fill flex-1 flex flex-col h-full overflow-y-auto p-4 sm:p-6 transition-colors duration-300 text-main`} dir={isAr ? 'rtl' : 'ltr'}>
       {/* Header */}
       {/* One bar per page: the name and the way back are in the global bar, so this
           header is gone. Everything in it that was not a duplicate stays in the flow:
