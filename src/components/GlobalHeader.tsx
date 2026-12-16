@@ -236,6 +236,12 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       };
     }
 
+    if (currentView === 'disability' && activeTab === 'caregiver') {
+      return {
+        sectionTitle: t('Caregiver Hub', 'لوحة المرافق'),
+        subTab: null,
+      };
+    }
     if (currentView === 'support') {
       return {
         sectionTitle: t('Support Center', 'مركز الدعم'),

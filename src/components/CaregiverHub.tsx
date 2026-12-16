@@ -467,42 +467,15 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
   return (
     <div className={`rf-field-page flex-1 flex flex-col h-full overflow-y-auto p-4 sm:p-6 transition-colors duration-300 text-main`} dir={isAr ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <header className={`pb-4 border-b flex items-center justify-between gap-3 mb-6 flex-wrap transition-colors duration-300 ${
-        isDarkMode ? 'border-[#4A1224]/60' : 'border-sky-200/80'
-      }`}>
-        <div className="flex items-center gap-2.5">
-          {onNavigateBack && (
-            <button
-              onClick={onNavigateBack}
-              aria-label={t('Back', 'رجوع', 'Retour')}
-              className={`min-w-[44px] min-h-[44px] p-2.5 rounded-xl border transition-all flex items-center justify-center cursor-pointer ${
-                isDarkMode
-                  ? 'bg-[#150917] hover:bg-slate-800 text-main hover:text-main border-[#4A1224]/50'
-                  : 'bg-sky-50 hover:bg-sky-100 text-slate-700 hover:text-slate-950 border-sky-200'
-              }`}
-            >
-              <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
-            </button>
-          )}
-          <div className="flex items-center gap-2">
-            <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shadow-lg ${
-              isDarkMode
-                ? 'bg-sky-500/15 border-sky-500/30 text-sky-400 shadow-sky-950/40'
-                : 'bg-sky-100 border-sky-300 text-sky-800 shadow-sky-200/50'
-            }`}>
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className={`font-black text-sm sm:text-base leading-tight ${isDarkMode ? 'text-main' : 'text-slate-900'}`}>
-                {t('Caregiver & Specialist Command Hub', 'لوحة تحكم المرافق والمختص الطبي', 'Centre Accompagnant & Spécialiste')}
-              </h1>
-              <p className={`hidden sm:block text-xs ${isDarkMode ? 'text-sub' : 'text-sub'}`}>
-                {t('Telemetry, safety controls, sensory pattern analytics and clinical insights', 'متابعة المؤشرات الحيوية، التحليل السريري للأنماط الحسية وجواز الوصول')}
-              </p>
-            </div>
-          </div>
-        </div>
-
+      {/* One bar per page: the name and the way back are in the global bar, so this
+          header is gone. Everything in it that was not a duplicate stays in the flow:
+          the page's own sentence and its two destinations. */}
+      <h1 className="sr-only">
+        {t('Caregiver & Specialist Command Hub', 'لوحة تحكم المرافق والمختص الطبي', 'Centre Accompagnant & Spécialiste')}
+      </h1>
+      <p className="text-xs text-sub">
+        {t('Telemetry, safety controls, sensory pattern analytics and clinical insights', 'متابعة المؤشرات الحيوية، التحليل السريري للأنماط الحسية وجواز الوصول')}
+      </p>
         <div className="flex items-center gap-2 flex-wrap">
           {onOpenPassport && (
             <button
@@ -523,7 +496,6 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
             <span>{t('Parent Intelligence & Growth', 'بوابة ولي الأمر والنمو الإدراكي', 'Portail Parental & Croissance')}</span>
           </button>
         </div>
-      </header>
 
       {/* Main Grid Content */}
       <div className="max-w-5xl mx-auto w-full space-y-6">
