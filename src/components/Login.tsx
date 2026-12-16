@@ -762,7 +762,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] py-3 px-6 bg-[#1769AA] hover:bg-[#0D4778] active:bg-[#0D4778] text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all shadow-md shadow-[#1769AA]/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA]"
+                className="rf-btn rf-btn-primary rf-btn-block shadow-md shadow-[#1769AA]/25"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : t('Send Reset Link', 'إرسال رابط الاستعادة')}
               </button>
@@ -948,7 +948,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] py-3 px-5 bg-[#1769AA] hover:bg-[#0D4778] active:bg-[#0D4778] text-white font-black text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-[#1769AA]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+                className="rf-btn rf-btn-primary rf-btn-block shadow-md shadow-[#1769AA]/20"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

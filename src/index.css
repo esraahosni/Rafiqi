@@ -617,6 +617,39 @@ html.high-contrast button:focus-visible {
    `text-main` kept being overridden by a hard-coded white left in the same
    element. Unlayered wins, so the token is the one that paints.
    One class works in both themes; the value comes from the token ramp above. */
+/* ── Buttons: one geometry, one state set ────────────────────────────────────
+   Taken from the Audio & Documents reference page, which is the visual source of
+   truth: a 48px control, 12px radius, 14px bold label, 2px accent focus ring, and
+   half ink when disabled. These classes exist so a button takes its geometry from
+   the system instead of repeating a 15-class string per page. Variants keep the
+   hierarchy the reference already has: primary, secondary, ghost, danger. */
+.rf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .5rem 1rem; border-radius: .75rem;
+  border: 1px solid transparent;
+  font-family: inherit; font-size: .875rem; line-height: 1.25rem; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.rf-btn:focus-visible { outline: 2px solid var(--color-accent, #1769AA); outline-offset: 2px; }
+.rf-btn:disabled, .rf-btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
+.rf-btn-sm { min-height: 44px; padding: .375rem .75rem; font-size: .75rem; line-height: 1rem; border-radius: .75rem; }
+.rf-btn-block { width: 100%; }
+.rf-btn-primary { background-color: var(--color-accent, #1769AA); color: #fff; }
+.rf-btn-primary:hover:not(:disabled) { background-color: var(--color-accent-strong, #0D4778); }
+.rf-btn-secondary {
+  background-color: var(--surface-control, #F1F5F9);
+  color: var(--color-text-main, #0B1220);
+  border-color: var(--color-border, #CBD5E1);
+}
+.rf-btn-secondary:hover:not(:disabled) { border-color: var(--color-accent, #1769AA); }
+.rf-btn-ghost { background-color: transparent; color: var(--color-text-main, #0B1220); }
+.rf-btn-ghost:hover:not(:disabled) { background-color: var(--surface-control, #F1F5F9); }
+.rf-btn-danger { background-color: #C43D4D; color: #fff; }
+.rf-btn-danger:hover:not(:disabled) { background-color: #A32F3E; }
+.rf-btn-icon { min-height: 44px; min-width: 44px; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .rf-btn { transition: none; } }
+
 .page-fill { min-height: calc(100dvh - 3.5rem); }
 @media (min-width: 640px) { .page-fill { min-height: calc(100dvh - 3.75rem); } }
 .text-main { color: var(--color-text-main, #0B1220); }
