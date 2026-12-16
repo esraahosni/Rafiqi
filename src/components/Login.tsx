@@ -534,10 +534,13 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
-                  <span className="text-base sm:text-xl font-black text-main drop-shadow-md tracking-tight">
+                  {/* The brand sits on the sign-in photo in both themes, so its ink is
+                      the photo's, not the page's: text-main painted the wordmark navy on
+                      a night photo and it disappeared. */}
+                  <span className="text-base sm:text-xl font-black text-white drop-shadow-md tracking-tight">
                     {isRtl ? 'رفيقى' : L('Rafiqi')}
                   </span>
-                  <span lang="en" className="px-1.5 py-0.5 rounded-md bg-[#1769AA]/15 text-[#0D4778] dark:text-[#4B9FE1] font-bold text-xs uppercase">
+                  <span lang="en" className="px-1.5 py-0.5 rounded-md bg-white/15 text-white border border-white/30 font-bold text-xs uppercase">
                     A11y
                   </span>
                 </div>
@@ -553,6 +556,7 @@ export default function Login({ onLoginSuccess, onBackToWelcome, initialMode = '
         <div className="flex items-center gap-1 sm:gap-2 shrink-0 order-last w-full justify-between sm:order-none sm:w-auto sm:justify-end">
           <ThemeSelector
             variant="compact"
+            tone="onImage"
             language={isRtl ? 'Arabic' : 'English'}
             className="shadow-xs"
           />

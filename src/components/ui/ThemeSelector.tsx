@@ -11,6 +11,9 @@ export interface ThemeSelectorProps {
   onChange?: (mode: ThemeMode) => void;
   language?: string;
   variant?: 'segmented' | 'dropdown' | 'compact';
+  /** 'onImage' is for a surface that is always dark, such as the sign-in photo:
+      the glyphs stay light in both themes instead of following the page text. */
+  tone?: 'default' | 'onImage';
   className?: string;
 }
 
@@ -19,6 +22,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
   onChange,
   language = 'English',
   variant = 'segmented',
+  tone = 'default',
   className,
 }) => {
   const isAr = language?.toLowerCase().startsWith('ar');
@@ -106,7 +110,11 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                 /* The active mode is the strongest glyph; the other two stay
                    readable but clearly dimmer (faint token, 4.76:1 in light and
                    6.9:1 in dark, so they never drop under the 3:1 icon floor). */
-                isSelected
+                tone === 'onImage'
+                  ? isSelected
+                    ? 'text-white font-bold'
+                    : 'text-white/75 hover:text-white font-normal'
+                  : isSelected
                   ? 'text-main dark:text-[#64B5EF] font-bold'
                   : 'text-faint dark:text-white/60 hover:text-main font-normal'
               )}
