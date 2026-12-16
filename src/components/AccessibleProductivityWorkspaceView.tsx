@@ -827,7 +827,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <button
                     type="button"
                     onClick={toggleSpeechRecognition}
-                    className={`flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
+                    className={`flex-1 min-w-0 min-h-[48px] px-4 py-2 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
                       isListening
                         ? 'bg-red-600 text-white animate-pulse shadow-lg'
                         : 'bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white shadow-md'
@@ -855,7 +855,7 @@ export default function AccessibleProductivityWorkspaceView({
                       toast.success(localize(profile.language, 'Exported Word (.docx)', 'تم تصدير مستند Word (.docx)'));
                       speakText(isAr ? 'تم تصدير ملف الوورد بنجاح' : L('Exported Word document successfully'));
                     }}
-                    className={`flex-1 min-w-[160px] min-h-[48px] px-4.5 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer border transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
+                    className={`flex-1 min-w-0 min-h-[48px] px-4.5 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer border transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#1769AA] ${
                       isDarkMode
                         ? 'surface-raised hover:bg-rafiqi-primary/20 text-accent border-[#24476F]'
                         : 'bg-white hover:bg-slate-50 text-accent border-slate-300 shadow-sm'
@@ -889,7 +889,7 @@ export default function AccessibleProductivityWorkspaceView({
                 <button
                   type="button"
                   onClick={() => handleApplyVoiceInput(dictationInput)}
-                  className="rf-btn rf-btn-primary flex-1 min-w-[160px]"
+                  className="rf-btn rf-btn-primary flex-1 min-w-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{localize(profile.language, 'Add Block', 'إضافة للمستند')}</span>
@@ -918,7 +918,7 @@ export default function AccessibleProductivityWorkspaceView({
                         'Document as Markdown'
                       )
                     }
-                    className="rf-btn rf-btn-secondary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-secondary flex-1 min-w-0"
                   >
                     {copiedKey === 'doc_md' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{localize(profile.language, 'Copy Markdown', 'نسخ Markdown')}</span>
@@ -937,7 +937,7 @@ export default function AccessibleProductivityWorkspaceView({
                         setVoiceDoc((prev) => ({ ...prev, blocks: [] }));
                       }
                     }}
-                    className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm font-semibold border border-red-500/30 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                    className="flex-1 min-w-0 min-h-[48px] px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm font-semibold border border-red-500/30 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>{localize(profile.language, 'Clear All', 'مسح الكل')}</span>
@@ -1178,7 +1178,7 @@ export default function AccessibleProductivityWorkspaceView({
 
                   {generatedDraft && (
                   <div className="flex items-center gap-2">
-                    <ListenButton isAr={isAr} onSpeak={() => speakText(generatedDraft.fullDraftText)} className="rf-btn rf-btn-secondary flex-1 min-w-[160px]" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen', 'استماع')} />
+                    <ListenButton isAr={isAr} onSpeak={() => speakText(generatedDraft.fullDraftText)} className="rf-btn rf-btn-secondary flex-1 min-w-0" iconClassName="w-3.5 h-3.5" label={localize(profile.language, 'Listen', 'استماع')} />
                     <button
                       type="button"
                       onClick={() =>
@@ -1189,7 +1189,7 @@ export default function AccessibleProductivityWorkspaceView({
                           'Email Draft'
                         )
                       }
-                      className="rf-btn rf-btn-primary flex-1 min-w-[160px] shadow-sm"
+                      className="rf-btn rf-btn-primary flex-1 min-w-0 shadow-sm"
                     >
                       {copiedKey === 'email_draft' ? (
                         <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -1264,7 +1264,7 @@ export default function AccessibleProductivityWorkspaceView({
                     type="button"
                     disabled={isExportingPptx || presentationModel.slides.length === 0}
                     onClick={handleDownloadPptx}
-                    className="rf-btn rf-btn-primary flex-1 min-w-[160px] shadow-md"
+                    className="rf-btn rf-btn-primary flex-1 min-w-0 shadow-md"
                   >
                     <Download className="w-4 h-4" />
                     <span>
@@ -1289,7 +1289,7 @@ export default function AccessibleProductivityWorkspaceView({
                       URL.revokeObjectURL(url);
                       toast.success(localize(profile.language, 'Exported HTML Deck', 'تم تحميل العرض كصفحة ويب ميسرة'));
                     }}
-                    className="rf-btn rf-btn-secondary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-secondary flex-1 min-w-0"
                   >
                     <FileDown className="w-4 h-4" />
                     <span>{localize(profile.language, 'HTML Deck', 'صفحة HTML ميسرة')}</span>
@@ -1320,7 +1320,7 @@ export default function AccessibleProductivityWorkspaceView({
                   type="button"
                   disabled={deckStatus === 'working'}
                   onClick={handleBuildDeck}
-                  className="rf-btn rf-btn-primary flex-1 min-w-[160px] shadow-sm"
+                  className="rf-btn rf-btn-primary flex-1 min-w-0 shadow-sm"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>{deckStatus === 'working' ? localize(profile.language, 'Building...', 'جاري التوليد...') : localize(profile.language, 'Build Presentation', 'توليد العرض')}</span>
@@ -1536,7 +1536,7 @@ export default function AccessibleProductivityWorkspaceView({
                     type="button"
                     onClick={() => sheetUploadRef.current?.click()}
                     disabled={isReadingSheet}
-                    className="rf-btn rf-btn-primary flex-1 min-w-[160px] shadow-md"
+                    className="rf-btn rf-btn-primary flex-1 min-w-0 shadow-md"
                   >
                     <Upload className="w-4 h-4" />
                     <span>{localize(profile.language, 'Upload a CSV file', 'رفع ملف CSV')}</span>
@@ -1552,7 +1552,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <button
                     type="button"
                     onClick={handleAddRow}
-                    className="rf-btn rf-btn-secondary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-secondary flex-1 min-w-0"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{localize(profile.language, 'Add Row', 'إضافة صف')}</span>
@@ -1560,7 +1560,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <ListenButton isAr={isAr} onSpeak={() => {
                       const sum = generateSpreadsheetSummary(spreadsheetModel);
                       speakText(isAr ? sum.summaryTextAr : L(sum.summaryTextEn));
-                    }} className="rf-btn rf-btn-secondary flex-1 min-w-[160px]" iconClassName="w-4 h-4" label={localize(profile.language, 'Verbalize Summary', 'استماع للتحليل الإحصائي')} />
+                    }} className="rf-btn rf-btn-secondary flex-1 min-w-0" iconClassName="w-4 h-4" label={localize(profile.language, 'Verbalize Summary', 'استماع للتحليل الإحصائي')} />
 
                   <button
                     type="button"
@@ -1577,7 +1577,7 @@ export default function AccessibleProductivityWorkspaceView({
                       URL.revokeObjectURL(url);
                       toast.success(localize(profile.language, 'Downloaded .CSV file', 'تم تحميل ملف CSV المعتمد'));
                     }}
-                    className="rf-btn rf-btn-secondary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-secondary flex-1 min-w-0"
                   >
                     <Download className="w-4 h-4" />
                     <span>{localize(profile.language, 'Download .CSV', 'تحميل CSV')}</span>
@@ -1623,7 +1623,7 @@ export default function AccessibleProductivityWorkspaceView({
                       toast.success(localize(profile.language, `Result: ${res.result}`, `النتيجة: ${res.result}`));
                       speakText(isAr ? res.explanationAr : L(res.explanationEn));
                     }}
-                    className="rf-btn rf-btn-primary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-primary flex-1 min-w-0"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>{localize(profile.language, 'Evaluate & Explain', 'حساب وشرح الصيغة')}</span>
@@ -1813,7 +1813,7 @@ export default function AccessibleProductivityWorkspaceView({
                     type="button"
                     onClick={() => chartImageRef.current?.click()}
                     disabled={isReadingChart}
-                    className="rf-btn rf-btn-primary flex-1 min-w-[160px] disabled:opacity-60"
+                    className="rf-btn rf-btn-primary flex-1 min-w-0 disabled:opacity-60"
                   >
                     <Upload className="w-4 h-4" />
                     <span>
@@ -1843,7 +1843,7 @@ export default function AccessibleProductivityWorkspaceView({
                   <button
                     type="button"
                     onClick={handleUseChartNumbers}
-                    className="rf-btn rf-btn-secondary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-secondary flex-1 min-w-0"
                   >
                     <Table className="w-4 h-4" />
                     <span>{localize(profile.language, 'Use these numbers', 'استخدم الأرقام دي')}</span>
@@ -1889,7 +1889,7 @@ export default function AccessibleProductivityWorkspaceView({
                         isAr
                           ? chartAnalysis.fullAccessibleDescriptionAr
                           : chartAnalysis.fullAccessibleDescriptionEn
-                      )} className="rf-btn rf-btn-primary flex-1 min-w-[160px] shadow-md" iconClassName="w-4 h-4" label={localize(profile.language, 'Read Complete Description', 'قراءة الوصف الشامل بصوت واضح')} />
+                      )} className="rf-btn rf-btn-primary flex-1 min-w-0 shadow-md" iconClassName="w-4 h-4" label={localize(profile.language, 'Read Complete Description', 'قراءة الوصف الشامل بصوت واضح')} />
                   <button
                     type="button"
                     onClick={() =>
@@ -1902,7 +1902,7 @@ export default function AccessibleProductivityWorkspaceView({
                         'Chart Description'
                       )
                     }
-                    className="rf-btn rf-btn-secondary flex-1 min-w-[160px]"
+                    className="rf-btn rf-btn-secondary flex-1 min-w-0"
                   >
                     {copiedKey === 'chart_desc' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                     <span>{localize(profile.language, 'Copy Text', 'نسخ الوصف')}</span>
@@ -2253,7 +2253,7 @@ export default function AccessibleProductivityWorkspaceView({
                     setShowReplacementWarning(false);
                     setPendingVoiceAction(null);
                   }}
-                  className="rf-btn rf-btn-ghost flex-1 min-w-[160px]"
+                  className="rf-btn rf-btn-ghost flex-1 min-w-0"
                 >
                   {localize(profile.language, 'Cancel (Keep Data)', 'إلغاء (الحفاظ على المحتوى)')}
                 </button>
@@ -2264,7 +2264,7 @@ export default function AccessibleProductivityWorkspaceView({
                     setShowReplacementWarning(false);
                     setPendingVoiceAction(null);
                   }}
-                  className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm cursor-pointer shadow-md"
+                  className="flex-1 min-w-0 min-h-[48px] px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm cursor-pointer shadow-md"
                 >
                   {localize(profile.language, 'Yes, Proceed', 'نعم، متابعة الإجراء')}
                 </button>

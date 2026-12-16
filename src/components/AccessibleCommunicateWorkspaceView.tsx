@@ -528,7 +528,7 @@ ${incomingMessageText}`;
                     <button
                       type="button"
                       onClick={handleDisconnectAssistance}
-                      className="rf-btn rf-btn-danger flex-1 min-w-[160px] shadow-lg active:scale-95"
+                      className="rf-btn rf-btn-danger flex-1 min-w-0 shadow-lg active:scale-95"
                     >
                       <PhoneOff className="w-4 h-4" />
                       <span>{localize(profile.language, 'End & Stop Stream Now', 'إنهاء الاتصال وقطع البث فوراً')}</span>

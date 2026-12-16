@@ -425,29 +425,26 @@ export default function AccessibleBookStudioView({
       {/* The actions that used to sit in the removed sub-header menu: undo, the
           saved-books archive and the theme switch. Kept as plain buttons in the
           flow so nothing was lost with the bar. */}
-      <div className="px-3 sm:px-4 py-1 flex items-center justify-end gap-2 shrink-0">
+      {/* The two page actions that used to sit in a row under the bar are plain
+          buttons inside the page now, and the page-level light/dark switch is gone:
+          the app is dark only and the bar owns the theme. */}
+      <div className="px-3 sm:px-4 pt-2 flex flex-wrap items-center justify-end gap-2">
         <button
           type="button"
           onClick={handleRevertToOriginal}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-normal text-sub hover:text-main transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+          className="rf-btn rf-btn-ghost rf-btn-sm"
         >
           {isArLocale ? 'تراجع / إلغاء' : L('Undo / Cancel')}
         </button>
         <button
           type="button"
           onClick={() => setShowHistoryModal(true)}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-normal text-sub hover:text-main transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
+          className="rf-btn rf-btn-ghost rf-btn-sm"
         >
           {isArLocale ? 'أرشيف الكتب المحفوظة' : L('Document History')}
         </button>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-normal text-sub hover:text-main transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]"
-        >
-          {isDarkMode ? (isArLocale ? 'الوضع النهاري' : L('Light mode')) : (isArLocale ? 'الوضع الليلي' : L('Dark mode'))}
-        </button>
       </div>
+
 
       <nav
         aria-label={isArLocale ? 'خطوات استوديو الكتب التعليمية' : L('Book Studio Steps')}

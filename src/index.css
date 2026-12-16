@@ -623,11 +623,31 @@ html.high-contrast button:focus-visible {
    surface-raised elsewhere), each with its own border colour and shadow, so a grid
    of the same kind of tile had three different looks. .rf-card is the reference
    page's card: the card token, a 1px token border, 16px radius, one shadow. */
+:root {
+  --rf-card-border: rgb(15 23 42 / 0.10);
+  --rf-card-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 24px -18px rgb(15 23 42 / 0.35);
+}
+:root.dark {
+  --rf-card-border: rgb(255 255 255 / 0.09);
+  --rf-card-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 12px 28px -20px rgb(0 0 0 / 0.65);
+}
 .rf-card {
   background-color: var(--surface-card, #FFFFFF);
-  border: 1px solid var(--color-border, #CBD5E1);
+  border: 1px solid var(--rf-card-border);
   border-radius: 1rem;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  box-shadow: var(--rf-card-shadow);
+}
+/* One card, one surface. A block inside a card is content: it keeps its spacing and
+   loses its own fill, border and shadow, so a card can never hold a second card and
+   no third tone appears inside it. Inputs and buttons keep their own surfaces. */
+.rf-card :is(div, section, article).surface-control,
+.rf-card :is(div, section, article).surface-raised,
+.rf-card :is(div, section, article).surface-page,
+.rf-card :is(div, section, article).surface-card,
+.rf-card .rf-card {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 .rf-card-btn {
   text-align: start;
@@ -651,7 +671,17 @@ html.high-contrast button:focus-visible {
 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
 select,
 textarea {
-  box-shadow: inset 0 0 0 1px var(--color-border-control);
+  /* outline, not box-shadow: a shadow utility on the field (shadow-sm and friends)
+     replaces box-shadow outright, which is why the ring was invisible on the pages
+     that style their own fields. An outline cannot be overwritten that way. */
+  outline: 1px solid var(--color-border-control);
+  outline-offset: -1px;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent, #1769AA);
+  outline-offset: -1px;
 }
 
 /* ── Buttons: one geometry, one state set ────────────────────────────────────

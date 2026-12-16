@@ -933,9 +933,14 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
   }, [messages.length]);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
+    const el = scrollRef.current;
+    if (!el) return;
+    /* The welcome state is the top of the page. Pinning it to the bottom cut the
+       greeting off under the bar, because the welcome card is taller than the space
+       it sits in. Follow the conversation only once there is one; otherwise sit at
+       the top, where the page opens. */
+    const hasConversation = messages.some((m) => m.id !== 'welcome');
+    el.scrollTop = hasConversation ? el.scrollHeight : 0;
   }, [messages, isLoading, streamingText, selectedFiles]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {

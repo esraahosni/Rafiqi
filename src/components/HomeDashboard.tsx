@@ -258,7 +258,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
     // voice dock now sits in the flow, so only normal page padding is needed; the last
     // card slide under it (Esraa, Dec 2026). The two section headings carry
     // scroll-mt-24 so a jump to them never lands beneath the sticky header.
-    <div className="max-w-6xl mx-auto pb-40 space-y-7 sm:space-y-9 text-start">
+    <div className="max-w-6xl mx-auto pb-6 space-y-7 sm:space-y-9 text-start">
 
       {/* ── A. WELCOME ───────────────────────────────────────────────── */}
       <section aria-label={t('Personal welcome', 'الترحيب الشخصي')} className="space-y-2">
@@ -300,7 +300,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               )}
               aria-label={t('Search every tool in Rafiqi', 'البحث في كل أدوات رفيقي')}
               aria-describedby="home-search-status"
-              className={`flex-1 min-w-0 min-h-[56px] bg-transparent text-sm sm:text-base font-medium outline-none ${
+              className={`flex-1 min-w-0 min-h-[56px] bg-transparent text-sm sm:text-base font-medium outline-none overflow-hidden text-ellipsis ${
                 'text-main placeholder-[#64748B] dark:placeholder-[#8FA0B6]'
               }`}
             />
@@ -329,7 +329,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             </kbd>
             <button
               type="submit"
-              className="rf-accent-solid min-h-[48px] px-5 rounded-xl text-sm font-bold cursor-pointer transition-all hover:brightness-110 outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2"
+              className="rf-accent-solid min-h-[44px] px-4 rounded-xl text-xs font-bold cursor-pointer transition-all hover:brightness-110 outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 shrink-0"
             >
               {t('Search', 'ابحث')}
             </button>
