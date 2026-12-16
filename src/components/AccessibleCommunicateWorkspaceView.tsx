@@ -528,7 +528,7 @@ ${incomingMessageText}`;
                     <button
                       type="button"
                       onClick={handleDisconnectAssistance}
-                      className="flex-1 min-w-[160px] min-h-[48px] px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                      className="rf-btn rf-btn-danger flex-1 min-w-[160px] shadow-lg active:scale-95"
                     >
                       <PhoneOff className="w-4 h-4" />
                       <span>{localize(profile.language, 'End & Stop Stream Now', 'إنهاء الاتصال وقطع البث فوراً')}</span>
@@ -584,7 +584,7 @@ ${incomingMessageText}`;
                     type="button"
                     onClick={handleStartAssistanceRequest}
                     disabled={session.state === 'connecting'}
-                    className="w-full min-h-[48px] py-3 px-5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 cursor-pointer disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                    className="rf-btn rf-btn-primary w-full shadow-lg active:scale-95"
                   >
                     <Video className="w-5 h-5" />
                     <span>
@@ -707,7 +707,7 @@ ${incomingMessageText}`;
                             : L('Required fields reviewed. Remember: no form is submitted without your explicit confirmation.')
                         );
                       }}
-                      className="px-5 py-3 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                      className="rf-btn rf-btn-primary rf-btn-sm shadow-md"
                     >
                       <Check className="w-4 h-4" />
                       <span>{localize(profile.language, 'Confirm and Prepare Submission Review', 'تأكيد المراجعة واعتماد الاستمارة')}</span>
@@ -759,7 +759,7 @@ ${incomingMessageText}`;
               <div className="space-y-2">
                 <label
                   htmlFor="voice-note-upload"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-sm font-bold cursor-pointer transition-all"
+                  className="rf-btn rf-btn-primary"
                 >
                   <Mic className="w-4 h-4" />
                   <span>
@@ -848,7 +848,7 @@ ${incomingMessageText}`;
                       <button
                         type="button"
                         onClick={() => speakText(voiceTranscript)}
-                        className="px-3 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
+                        className="rf-btn rf-btn-primary rf-btn-sm"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>{localize(profile.language, 'Read the text aloud', 'اقرأ النص بصوت عالي')}</span>
@@ -1053,7 +1053,7 @@ ${incomingMessageText}`;
                             toast.error(localize(profile.language, 'Copy did not work on this device.', 'النسخ مش شغال على الجهاز ده.'));
                           }
                         }}
-                        className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md"
+                        className="rf-btn rf-btn-primary rf-btn-sm shadow-md"
                       >
                         {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                         <span>{isCopied ? localize(profile.language, 'Copied!', 'تم النسخ!') : localize(profile.language, 'Copy the reply', 'انسخ الرد')}</span>
@@ -1122,7 +1122,7 @@ ${incomingMessageText}`;
                     setPaymentResult(res);
                     speakText(res.spokenGuidanceAr);
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
+                  className="rf-btn rf-btn-primary rf-btn-sm"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>{localize(profile.language, 'Analyze Payment Guidance', 'تحليل إرشادات الدفع')}</span>
@@ -1160,7 +1160,7 @@ ${incomingMessageText}`;
                     <p className="text-xs text-sub leading-relaxed">{paymentResult.guidanceTextAr}</p>
                   </div>
 
-                  <ListenButton isAr={isAr} onSpeak={() => speakText(paymentResult.spokenGuidanceAr)} className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-all" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Payment Guidance', 'استمع لتعليمات الدفع')} />
+                  <ListenButton isAr={isAr} onSpeak={() => speakText(paymentResult.spokenGuidanceAr)} className="rf-btn rf-btn-primary rf-btn-sm" iconClassName="w-4 h-4" label={localize(profile.language, 'Listen to Payment Guidance', 'استمع لتعليمات الدفع')} />
                 </div>
               )}
             </div>
@@ -1211,7 +1211,7 @@ ${incomingMessageText}`;
             <button
               type="button"
               onClick={() => setShowPrivacyModal(false)}
-              className="w-full py-3 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-xs cursor-pointer shadow-md transition-all focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+              className="rf-btn rf-btn-primary rf-btn-sm w-full shadow-md"
             >
               {localize(profile.language, 'Close and Understand', 'فهمت وأوافق على المتابعة')}
             </button>
