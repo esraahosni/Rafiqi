@@ -1628,7 +1628,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                     <button 
                       onClick={() => readDocument(previewFile)} 
                       disabled={isReadingDocument}
-                      className="px-3 py-1.5 bg-[#1769AA] hover:bg-[#4B9FE1] text-main rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition-all cursor-pointer"
+                      className="rf-btn rf-btn-primary rf-btn-sm shadow"
                     >
                       {isReadingDocument ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Volume2 className="w-3.5 h-3.5" />}
                       <span>{localize(profile.language, 'Narrate PDF', 'قراءة الـ PDF')}</span>
@@ -1672,7 +1672,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                   <button 
                     onClick={() => readDocument(previewFile)} 
                     disabled={isReadingDocument}
-                    className="px-4 py-2 bg-[#1769AA] hover:bg-[#4B9FE1] text-main rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition-all cursor-pointer"
+                    className="rf-btn rf-btn-primary rf-btn-sm shadow"
                   >
                     {isReadingDocument ? <Loader2 className="w-4 h-4 animate-spin" /> : <Volume2 className="w-4 h-4" />}
                     <span>{localize(profile.language, 'Hear Content', 'استماع للمحتوى')}</span>
