@@ -58,7 +58,7 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
   return (
     <div dir={isAr ? 'rtl' : 'ltr'} className="rf-field-page tool-auto flex-1 page-fill overflow-y-auto text-main relative selection:bg-rafiqi-focus/30 selection:text-rafiqi-focus overflow-x-hidden font-sans flex flex-col custom-scrollbar p-6 md:p-10 gap-6">
       {/* Ambient Lighting Orbs */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 -right-40 w-[600px] h-[600px] bg-rafiqi-surface-elevated/30 rounded-full blur-[140px]" />
         <div className="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[140px]" />

@@ -1763,7 +1763,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
             : 'hidden'
         }`}>
           <div 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm xl:hidden -z-10" 
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm xl:hidden -z-10" 
             onClick={() => setShowWorkspace(false)} 
           />
           <ChatWorkspacePanel
@@ -2631,7 +2631,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
             : 'hidden'
         }`}>
           <div 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm xl:hidden -z-10" 
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm xl:hidden -z-10" 
             onClick={() => setShowContext(false)} 
           />
           <ChatContextPanel

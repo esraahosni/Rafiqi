@@ -430,7 +430,7 @@ export default function ProfilePage({
       className="rf-field-page page-fill flex-1 w-full text-main p-4 sm:p-6 lg:p-8 font-sans transition-colors duration-300 custom-scrollbar relative"
     >
       {/* Ambient Deep Navy Glowing Backdrops */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute -top-32 -left-32 w-[520px] h-[520px] bg-rafiqi-primary/10 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 -right-32 w-[520px] h-[520px] bg-[#1769B0]/10 rounded-full blur-[140px]" />
       </div>
