@@ -2349,9 +2349,12 @@ html.dark .rf-field-page :is([class*="text-teal-500"], [class*="text-teal-600"],
 }
 
 /* The Voice control pill floats over the bottom of the viewport, so a screen that
-   now scrolls must end above it: 56px pill + 12px inset + safe area, plus room. */
+   now scrolls must end above it: 56px pill + 12px inset + safe area, plus room.
+   Only for the user who actually has that pill (blind mode). This used to apply to
+   every page for every user, which is the 104px band of empty field that sat under
+   the content on every screen and read as dead space. */
 @media (max-width: 767px) {
-  .rf-field-page:not([class*=" overflow-hidden"], [class^="overflow-hidden"]) {
+  .has-voice-pill .rf-field-page:not([class*=" overflow-hidden"], [class^="overflow-hidden"]) {
     padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }

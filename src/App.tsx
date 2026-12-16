@@ -1676,7 +1676,7 @@ export default function App() {
     <ErrorBoundary>
       <div
         className={`app-navy flex w-full h-[100dvh] ${isDarkMode ? 'text-stone-100' : 'text-stone-900'} font-sans overflow-hidden selection:bg-[#1769AA]/25 transition-all duration-300 ${
-          profile?.accessibilityMode === 'Visual' ? 'text-lg contrast-125' : ''
+          profile?.accessibilityMode === 'Visual' ? 'text-lg contrast-125 has-voice-pill' : ''
         }`}
         dir={direction}
       >
