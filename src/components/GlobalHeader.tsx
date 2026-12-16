@@ -591,17 +591,18 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
         </div>
 
         {/* Theme Selector (Light, Dark, System) */}
-        {/* Phones keep one row that always fits: menu, back, title, avatar. The theme
-            control lives in the profile menu on phones (same ThemeSelector), so the bar
-            is identical on every page and the avatar can never be pushed off the edge. */}
+        {/* The theme control stays in the bar on every screen: it is a control she uses
+            daily, not something to move behind a menu. The row still fits because the
+            avatar zone no longer shrinks (see the profile menu wrapper below) - the title
+            truncates instead, which is the only element that can afford to. */}
         <ThemeSelector
           variant="compact"
           language={isAr ? 'Arabic' : 'English'}
-          className="shadow-xs max-sm:hidden"
+          className="shadow-xs"
         />
 
         {/* User Profile Menu Dropdown */}
-        <div className="relative" ref={profileMenuRef}>
+        <div className="relative shrink-0" ref={profileMenuRef}>
           <button
             type="button"
             onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
