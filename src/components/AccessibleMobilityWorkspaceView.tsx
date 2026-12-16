@@ -589,7 +589,7 @@ export default function AccessibleMobilityWorkspaceView({
                   type="button"
                   onClick={handleRequestLocation}
                   disabled={isLocatingGps}
-                  className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50"
+                  className="rf-btn rf-btn-primary w-full sm:w-auto shadow-md"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>
