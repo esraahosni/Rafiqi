@@ -6,6 +6,7 @@ import { speak } from '../lib/tts';
 import { toast } from './Toast';
 import { generateAdaptiveResponse } from '../services/gemini';
 
+import { SafetyNote } from './ui/SafetyNote';
 interface KnownPerson {
   id: string;
   name: string;
@@ -172,26 +173,34 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
 
   if (!consent) {
     return (
-      <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-white" dir={isArabic ? 'rtl' : 'ltr'}>
-        <div className="mx-auto w-full max-w-xl px-4 py-4 pb-24 flex flex-col gap-4">
-          <ShieldCheck className="w-16 h-16 text-[#4B9FE1]" aria-hidden="true" />
+      <div className="rf-field-page page-fill flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
+        <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
+          <ShieldCheck className="w-16 h-16 text-accent" aria-hidden="true" />
           <h1 className="text-3xl font-black">{isArabic ? 'التعرف على الأشخاص المعروفين' : L('Known people recognition')}</h1>
-          <p className="text-xl leading-relaxed" role="note">
-            {isArabic
-              ? 'الميزة دي اختيارية تماما. صور أصحابك بتتسجل على جهازك بس، ومش بتتخزن عندنا. لما تسأل "مين ده؟" الصور بتتبعت لخدمة الذكاء الاصطناعي للمقارنة لحظيا. تقدر تمسح كل حاجة في أي وقت بزرار واحد. لازم توافقة كل شخص تسجل صورته.'
-              : L('This feature is fully optional. Photos of your people are stored on this device only, not on our servers. When you ask "who is this?", photos are sent to the AI service for a one-time comparison. You can erase everything anytime with one button. Every person you save must agree.')}
-          </p>
+          <SafetyNote
+            isAr={isArabic}
+            summary={
+              isArabic
+                ? 'الميزة اختيارية، والصور بتتسجل على جهازك بس.'
+                : L('Optional. Photos stay on this device only.')
+            }
+            details={
+              isArabic
+                ? 'الميزة دي اختيارية تماما. صور أصحابك بتتسجل على جهازك بس، ومش بتتخزن عندنا. لما تسأل "مين ده؟" الصور بتتبعت لخدمة الذكاء الاصطناعي للمقارنة لحظيا. تقدر تمسح كل حاجة في أي وقت بزرار واحد. لازم توافقة كل شخص تسجل صورته.'
+                : L('This feature is fully optional. Photos of your people are stored on this device only, not on our servers. When you ask "who is this?", photos are sent to the AI service for a one-time comparison. You can erase everything anytime with one button. Every person you save must agree.')
+            }
+          />
           <button
             type="button"
             onClick={giveConsent}
-            className="w-full min-h-[90px] rounded-3xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-2xl font-black active:scale-[0.98]"
+            className="w-full min-h-[90px] rounded-3xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-2xl font-black active:scale-[0.98]"
           >
             {isArabic ? 'موافق — فعّل الميزة' : L('I agree — enable it')}
           </button>
           <button
             type="button"
             onClick={onNavigateBack}
-            className="w-full min-h-[80px] rounded-3xl bg-slate-700 hover:bg-slate-600 text-white text-2xl font-bold active:scale-[0.98]"
+            className="w-full min-h-[80px] rounded-3xl bg-slate-700 hover:bg-slate-600 text-main text-2xl font-bold active:scale-[0.98]"
           >
             {isArabic ? 'لا — رجوع' : L('No — go back')}
           </button>
@@ -201,17 +210,8 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
   }
 
   return (
-    <div className="flex-1 w-full h-full overflow-y-auto bg-white text-slate-900 dark:bg-slate-950 dark:text-white" dir={isArabic ? 'rtl' : 'ltr'}>
-      <div className="mx-auto w-full max-w-xl px-4 py-4 pb-24 flex flex-col gap-4">
-        <header>
-          <h1 className="text-3xl font-black flex items-center gap-2">
-            <Users className="w-8 h-8" aria-hidden="true" />
-            {isArabic ? 'الأشخاص المعروفين' : L('Known people')}
-          </h1>
-          <p className="text-base text-slate-700 dark:text-slate-300">
-            {isArabic ? `${people.length} مسجل على الجهاز ده فقط` : `${people.length} saved on this device only`}
-          </p>
-        </header>
+    <div className="flex-1 w-full h-full overflow-y-auto bg-white text-slate-900 dark:bg-slate-950 dark:text-main" dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
 
         <video ref={videoRef} className="w-full rounded-2xl bg-black aspect-video" muted playsInline aria-hidden="true" />
 
@@ -219,7 +219,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
           <button
             type="button"
             onClick={() => void startCamera()}
-            className="w-full min-h-[80px] rounded-3xl bg-slate-700 hover:bg-slate-600 text-white text-2xl font-black flex items-center justify-center gap-3"
+            className="w-full min-h-[80px] rounded-3xl bg-slate-700 hover:bg-slate-600 text-main text-2xl font-black flex items-center justify-center gap-3"
           >
             <Camera className="w-8 h-8" aria-hidden="true" />
             {isArabic ? 'تشغيل الكاميرا' : L('Start camera')}
@@ -229,7 +229,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
             type="button"
             onClick={() => void identify()}
             disabled={busy}
-            className="w-full min-h-[100px] rounded-3xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-3xl font-black active:scale-[0.98] disabled:opacity-50"
+            className="w-full min-h-[100px] rounded-3xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-3xl font-black active:scale-[0.98] disabled:opacity-50"
           >
             {busy ? (isArabic ? 'بقارن...' : L('Comparing...')) : (isArabic ? 'مين ده؟' : L('Who is this?'))}
           </button>
@@ -246,7 +246,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
               aria-label={isArabic ? 'اسم الشخص' : L('Person name')}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="mt-1 w-full min-h-[64px] rounded-2xl bg-white border-2 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-white shadow-sm px-4 text-xl font-normal"
+              className="mt-1 w-full min-h-[64px] rounded-2xl bg-white border-2 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-600 dark:text-main shadow-sm px-4 text-xl font-normal"
             />
           </label>
           <button
@@ -284,7 +284,7 @@ const KnownPeopleView: React.FC<KnownPeopleViewProps> = ({ profile, isArabic, on
         <button
           type="button"
           onClick={onNavigateBack}
-          className="w-full min-h-[64px] rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xl font-bold"
+          className="w-full min-h-[64px] rounded-2xl bg-slate-700 hover:bg-slate-600 text-main text-xl font-bold"
         >
           {isArabic ? 'رجوع' : L('Back')}
         </button>

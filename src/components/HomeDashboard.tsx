@@ -237,12 +237,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   // white so every character sits on a solid surface; only the wash behind the
   // page and the accent gradient carry colour.
   const cardSurface = 'rf-card-glass';
-  const titleColor = isDarkMode ? 'text-white' : 'text-[#0B1220]';
+  // Read the semantic token, not the theme flag: the colour follows the surface
+  // the element actually sits on, so it cannot go white on a light page.
+  const titleColor = 'text-main';
   // Light secondary darkened from #5A6B82 so it still clears 4.5:1 on the
   // strongest part of the page field (the violet bloom sits behind the greeting).
-  const bodyColor = isDarkMode ? 'text-[#94A3B8]' : 'text-[#4A5A70]';
+  const bodyColor = 'text-sub';
   const rowDivider = isDarkMode ? 'border-[#24476F]' : 'border-[#EDF2F8]';
-  const accentText = isDarkMode ? 'text-[#7DD3FC]' : 'text-[#0284C7]';
+  const accentText = isDarkMode ? 'text-accent' : 'text-accent';
   // Glyph ramp: white on #3B82F6..#8B5CF6 stays above the 3:1 icon floor.
   // Same accent as the Search button: one accent for every action on the page.
   const iconTile = 'rf-accent-solid';
@@ -253,21 +255,21 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
   return (
     // pb-40 clears the fixed chrome at the bottom of the phone: the voice dock sits
-    // 12px + safe area off the floor and is ~56px tall, so 96px (pb-24) let the last
+    // voice dock now sits in the flow, so only normal page padding is needed; the last
     // card slide under it (Esraa, Dec 2026). The two section headings carry
     // scroll-mt-24 so a jump to them never lands beneath the sticky header.
-    <div className="max-w-6xl mx-auto pb-40 space-y-7 sm:space-y-9 text-start">
+    <div className="max-w-6xl mx-auto pb-6 space-y-7 sm:space-y-9 text-start">
 
       {/* ── A. WELCOME ───────────────────────────────────────────────── */}
       <section aria-label={t('Personal welcome', 'الترحيب الشخصي')} className="space-y-2">
-        <p className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
+        <p className={`flex items-center gap-2 text-xs sm:text-sm font-semibold ${bodyColor}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-white/80 shrink-0" aria-hidden="true" />
           <span>{todayLabel}</span>
         </p>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight text-white">
+        <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight ${titleColor}`}>
           {greeting}
         </h1>
-        <p className="text-sm sm:text-base leading-relaxed max-w-2xl text-white">
+        <p className={`text-sm sm:text-base leading-relaxed max-w-2xl ${bodyColor}`}>
           {t(
             'Your companion at every step toward full independence in learning, communication, and daily life.',
             'رفيقك في كل خطوة نحو استقلالية كاملة في التعليم، والتواصل، والحياة اليومية.'
@@ -298,8 +300,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               )}
               aria-label={t('Search every tool in Rafiqi', 'البحث في كل أدوات رفيقي')}
               aria-describedby="home-search-status"
-              className={`flex-1 min-w-0 min-h-[56px] bg-transparent text-sm sm:text-base font-medium outline-none ${
-                isDarkMode ? 'text-white placeholder-slate-400' : 'text-[#0E1726] placeholder-[#5A6B82]'
+              className={`flex-1 min-w-0 min-h-[56px] bg-transparent text-sm sm:text-base font-medium outline-none overflow-hidden text-ellipsis ${
+                'text-main placeholder-[#64748B] dark:placeholder-[#8FA0B6]'
               }`}
             />
             {searchQuery && (
@@ -311,7 +313,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 }}
                 aria-label={t('Clear search', 'مسح البحث')}
                 className={`min-h-[48px] min-w-[48px] grid place-items-center rounded-xl cursor-pointer ${focusRing} ${
-                  isDarkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-[#4B5C74] hover:bg-slate-100'
+                  isDarkMode ? 'text-sub hover:bg-slate-800' : 'text-sub hover:bg-slate-100'
                 }`}
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -319,7 +321,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             )}
             <kbd
               className={`hidden sm:inline-block px-2 py-1 rounded-md text-[11px] font-mono border ${
-                isDarkMode ? 'border-[#24476F] text-slate-300' : 'border-[#C9D8E6] text-[#4B5C74]'
+                isDarkMode ? 'border-[#24476F] text-sub' : 'border-[#C9D8E6] text-sub'
               }`}
               aria-hidden="true"
             >
@@ -327,14 +329,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             </kbd>
             <button
               type="submit"
-              className="rf-accent-solid min-h-[48px] px-5 rounded-xl text-sm font-bold cursor-pointer transition-all hover:brightness-110 outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2"
+              className="rf-accent-solid min-h-[44px] px-4 rounded-xl text-xs font-bold cursor-pointer transition-all hover:brightness-110 outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 shrink-0"
             >
               {t('Search', 'ابحث')}
             </button>
           </div>
         </form>
 
-        <p id="home-search-status" role="status" aria-live="polite" className="text-xs font-semibold text-white">
+        <p id="home-search-status" role="status" aria-live="polite" className={`text-xs font-semibold ${bodyColor}`}>
           {searchQuery.trim()
             ? searchHits.length > 0
               ? isAr
@@ -356,7 +358,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       type="button"
                       onClick={() => openSearchHit(hit)}
                       className={`w-full min-h-[56px] px-4 py-2 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors ${focusRing} ${
-                        isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-[#F4F9FE]'
+                        isDarkMode ? 'hover:surface-raised' : 'hover:bg-[#F4F9FE]'
                       }`}
                     >
                       <span className="flex items-center gap-3 min-w-0">
@@ -367,7 +369,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         </span>
                       </span>
                       <span className={`shrink-0 text-xs font-bold px-2 py-1 rounded-full ${
-                        isDarkMode ? 'bg-[#38BDF8]/15 text-[#7DD3FC]' : 'bg-[#E0F2FE] text-[#0369A1]'
+                        isDarkMode ? 'bg-[#38BDF8]/15 text-accent' : 'bg-[#E0F2FE] text-[#0369A1]'
                       }`}>
                         {hit.sectionTitle}
                       </span>
@@ -382,11 +384,11 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       {/* ── C. THE SIX SECTIONS (the only place they are named on this page) ── */}
       <section aria-labelledby="home-sections-heading" className="space-y-3 scroll-mt-24">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/25 pb-2">
-          <h2 id="home-sections-heading" className="text-xl sm:text-2xl font-black tracking-tight text-white">
+        <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-2 ${isDarkMode ? "border-white/25" : "border-[#CBD5E1]"}`}>
+          <h2 id="home-sections-heading" className={`text-xl sm:text-2xl font-black tracking-tight ${titleColor}`}>
             {t('The six Rafiqi sections', 'أقسام رفيقي الستة')}
           </h2>
-          <p className="text-xs sm:text-sm font-semibold text-white">
+          <p className={`text-xs sm:text-sm font-semibold ${bodyColor}`}>
             {isAr
               ? `${toArabicIndic(totalTools)} أداة في ستة أقسام`
               : `${totalTools} tools in six sections`}
@@ -466,7 +468,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                               )
                             }
                             className={`w-full min-h-[52px] px-4 py-2 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors ${focusRing} ${
-                              isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-[#F4F9FE]'
+                              isDarkMode ? 'hover:surface-raised' : 'hover:bg-[#F4F9FE]'
                             }`}
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
@@ -490,11 +492,11 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       {/* ── D. ONE RECENT CONVERSATION ──────────────────────────────── */}
       <section aria-labelledby="home-last-chat-heading" className="space-y-3 scroll-mt-24">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/25 pb-2">
-          <h2 id="home-last-chat-heading" className="text-xl sm:text-2xl font-black tracking-tight text-white">
+        <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-2 ${isDarkMode ? "border-white/25" : "border-[#CBD5E1]"}`}>
+          <h2 id="home-last-chat-heading" className={`text-xl sm:text-2xl font-black tracking-tight ${titleColor}`}>
             {t('Last conversation', 'آخر محادثة')}
           </h2>
-          <p className="text-xs sm:text-sm font-semibold text-white">
+          <p className={`text-xs sm:text-sm font-semibold ${bodyColor}`}>
             {t('Every conversation stays in the sidebar', 'كل محادثاتك محفوظة في القائمة الجانبية')}
           </p>
         </div>
@@ -505,7 +507,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               type="button"
               onClick={openLastThread}
               className={`w-full min-h-[72px] px-4 py-3 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors ${focusRing} ${
-                isDarkMode ? 'hover:bg-[#17355C]' : 'hover:bg-[#F4F9FE]'
+                isDarkMode ? 'hover:surface-raised' : 'hover:bg-[#F4F9FE]'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">

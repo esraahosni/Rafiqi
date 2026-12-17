@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
+import { ShieldCheck, FileText } from 'lucide-react';
 import { isArabicLocale, isFrenchLocale, L } from '../lib/translations';
 import { MEDIA_CONSENT_VERSION } from '../lib/mediaConsent';
 
@@ -10,7 +10,7 @@ interface LegalPageProps {
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="mb-6">
-    <h2 className="text-lg font-black text-slate-900 dark:text-white mb-2">{title}</h2>
+    <h2 className="text-lg font-black text-slate-900 dark:text-main mb-2">{title}</h2>
     <div className="text-sm leading-relaxed text-slate-700 dark:text-stone-300 font-semibold space-y-2">{children}</div>
   </section>
 );
@@ -23,24 +23,13 @@ const shell = (
   updated: string,
   children: React.ReactNode
 ) => (
-  <div className="rf-field-page flex-1 flex flex-col text-white overflow-y-auto custom-scrollbar p-4 md:p-8" dir={isAr ? 'rtl' : 'ltr'}>
+  <div className="rf-field-page page-fill flex-1 flex flex-col text-main overflow-y-auto custom-scrollbar p-4 md:p-8" dir={isAr ? 'rtl' : 'ltr'}>
     <header className="flex items-center gap-3 mb-6">
-      {onBack && (
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label={isAr ? 'رجوع' : L('Back')}
-          className="min-h-[44px] min-w-[44px] p-2.5 text-slate-700 dark:text-stone-300 bg-white dark:bg-[#162327] border border-slate-300 dark:border-stone-800 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-stone-800 shadow-sm rounded-xl active:scale-95 transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]"
-        >
-          <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
-          <span className="text-xs font-bold hidden sm:inline">{isAr ? 'رجوع' : L('Back')}</span>
-        </button>
-      )}
       {icon}
-      <div>
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white">{title}</h1>
-        <p className="text-xs text-slate-600 dark:text-stone-500 font-bold">{updated}</p>
-      </div>
+      {/* The page name and the way back are in the global bar; the heading stays
+          here for screen readers so the document still names itself. */}
+      <h1 className="sr-only">{title}</h1>
+      <p className="text-xs text-slate-600 dark:text-stone-500 font-bold">{updated}</p>
     </header>
     <main className="max-w-3xl">{children}</main>
   </div>

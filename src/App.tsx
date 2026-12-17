@@ -83,7 +83,6 @@ const VisionCompanionView = lazyWithRetry(() => import("./components/VisionCompa
 const DisabilityModeView = lazyWithRetry(() => import("./components/DisabilityModeView"));
 import type { DisabilityTab } from "./components/DisabilityModeView";
 const Login = lazyWithRetry(() => import("./components/Login"));
-const Onboarding = lazyWithRetry(() => import("./components/Onboarding"));
 const ProfilePage = lazyWithRetry(() => import("./components/ProfilePage"));
 const AdminDashboard = lazyWithRetry(() => import("./components/AdminDashboard"));
 const SupportCenter = lazyWithRetry(() => import("./components/SupportCenter"));
@@ -148,12 +147,39 @@ export default function App() {
   // "no profile yet", which used to flash the setup wizard. Hold the wizard back
   // for a moment and show the loading state instead; a genuinely new account just
   // sees the spinner a little longer before the wizard opens.
-  const [onboardingGraceElapsed, setOnboardingGraceElapsed] = useState(false);
+  // The setup wizard was removed from the flow: a signed-in user without a stored
+  // profile gets the app's defaults immediately, written under the same keys the
+  // rest of the app reads (`rafiqi_profile_<uid>`, `rafiqi_onboarded_<uid>`), and
+  // lands on the home screen. Settings stay editable afterwards as before.
+  const defaultProfileSeededRef = useRef(false);
   useEffect(() => {
-    if (!user || profile?.onboardingComplete) { setOnboardingGraceElapsed(false); return; }
-    const t = setTimeout(() => setOnboardingGraceElapsed(true), 3000);
-    return () => clearTimeout(t);
-  }, [user, profile]);
+    if (!user || profileLoading || defaultProfileSeededRef.current) return;
+    if (profile?.onboardingComplete) return;
+    defaultProfileSeededRef.current = true;
+    const defaults = {
+      uid: user.uid,
+      email: (user.email || '').trim(),
+      name: user.displayName || user.email?.split('@')[0] || 'User',
+      language: 'Arabic',
+      role: 'Student',
+      educationLevel: 'University',
+      field: 'General',
+      accessibilityMode: 'None',
+      accountPath: 'Normal',
+      level: 'Intermediate',
+      points: 0,
+      questionScore: 0,
+      onboardingComplete: true,
+    } as UserProfile;
+    try {
+      localStorage.setItem(`rafiqi_profile_${user.uid}`, JSON.stringify(defaults));
+      localStorage.setItem(`rafiqi_onboarded_${user.uid}`, 'true');
+    } catch {}
+    setProfile(defaults);
+    const targetView: AppView = isAccessibilityUser(defaults) ? 'disability' : 'chat';
+    setCurrentView(targetView);
+    window.history.replaceState(null, '', `#${targetView}`);
+  }, [user, profile, profileLoading]);
   // True once a profile snapshot has actually been applied for the current user.
   // Guards the "ignore our own pending writes" rule so it can only skip AFTER we
   // have real data — otherwise the very first snapshot can be skipped and the
@@ -1262,12 +1288,12 @@ export default function App() {
   // Also wait for the first profile snapshot before rendering anything behind it.
   // Without this a returning user sees the five-step setup wizard flash (and, before
   // the language fix, in the wrong language) while the profile is still loading.
-  if (loading || profileLoading || (user && !profileAppliedRef.current && !profileSyncFailed) || (user && !profile?.onboardingComplete && !profileSyncFailed && !onboardingGraceElapsed)) {
+  if (loading || profileLoading || (user && !profileAppliedRef.current && !profileSyncFailed)) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center" role="status" aria-live="polite">
           <div className="flex flex-col items-center gap-4">
             <Loader2 className="w-10 h-10 text-primary animate-spin" aria-hidden="true" />
-            <p className="text-slate-400 font-mono text-xs uppercase tracking-[0.3em] animate-pulse">
+            <p className="text-sub font-mono text-xs uppercase tracking-[0.3em] animate-pulse">
               {loading ? "Authenticating..." : "Syncing Profile..."}
             </p>
           </div>
@@ -1300,9 +1326,9 @@ export default function App() {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-4 text-center max-w-sm">
           <AlertCircle className="w-10 h-10 text-sky-400" />
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-sub text-sm leading-relaxed">
             {L("Couldn't reach your profile. Check your connection and try again — your data is safe.")}
-            <span className="block mt-2 text-slate-500" dir="rtl">تعذّر الوصول لملفك. راجع الاتصال وحاول تاني — بياناتك في أمان.</span>
+            <span className="block mt-2 text-sub" dir="rtl">تعذّر الوصول لملفك. راجع الاتصال وحاول تاني — بياناتك في أمان.</span>
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -1310,17 +1336,12 @@ export default function App() {
           >
             <RefreshCw className="w-4 h-4" /> Retry · إعادة المحاولة
           </button>
-          <button onClick={() => logout()} className="text-xs text-slate-500 underline">
+          <button onClick={() => logout()} className="text-xs text-sub underline">
             Sign out · تسجيل الخروج
           </button>
         </div>
       </div>
     );
-  }
-
-  // If user exists but no profile, show Onboarding
-  if (!profile || !profile.onboardingComplete) {
-    return <Onboarding user={user} onComplete={handleOnboardingComplete} />;
   }
 
   const renderView = () => {
@@ -1543,17 +1564,17 @@ export default function App() {
       case 'privacy_security':
       case 'privacy':
         // The privacy screen sits on the page field like every other screen now:
-        // .rf-field-page removes its page colour and whitens the text that lands on
+        // .rf-field-page page-fill removes its page colour and whitens the text that lands on
         // the gradient. The security panel inside keeps its own surface and text.
         return (
-          <div className={`flex-1 flex flex-col ${isDarkMode ? 'rf-field-page text-white' : 'rf-field-page text-white'} overflow-y-auto custom-scrollbar p-4 md:p-8`}>
+          <div className={`flex-1 flex flex-col ${isDarkMode ? 'rf-field-page page-fill text-main' : 'rf-field-page page-fill text-main'} overflow-y-auto custom-scrollbar p-4 md:p-8`}>
             <header className="flex items-center gap-3 mb-6">
               <button
                 type="button"
                 onClick={handleBack}
                 aria-label={localize(activeProfile.language, 'Back to Dashboard Hub', 'الرجوع للوحة الميزات الرئيسية')}
                 title={localize(activeProfile.language, 'Back to Dashboard Hub', 'الرجوع للوحة الميزات الرئيسية')}
-                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-white hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
+                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-main hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
               >
                 <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
                 <span className="text-xs font-bold hidden sm:inline">{localize(activeProfile.language, 'Back', 'رجوع')}</span>
@@ -1561,7 +1582,7 @@ export default function App() {
               <button 
                 type="button"
                 onClick={handleOpenMobileMenu}
-                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-white hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
+                className={`min-h-[44px] min-w-[44px] p-2.5 ${isDarkMode ? 'text-stone-300 bg-[#162327] border-stone-800 hover:text-main hover:bg-stone-800' : 'text-stone-700 bg-white border-stone-200 hover:text-stone-950 hover:bg-stone-100'} shadow-sm border rounded-2xl active:scale-95 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#38BDF8]`}
                 aria-label={localize(activeProfile.language, 'Toggle menu', 'فتح القائمة الرئيسية')}
               >
                 <Menu className="w-6 h-6" />
@@ -1654,8 +1675,8 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div
-        className={`app-navy flex w-full h-[100dvh] ${isDarkMode ? 'text-stone-100' : 'text-stone-900'} font-sans overflow-hidden selection:bg-[#1769AA]/25 transition-all duration-300 ${
-          profile?.accessibilityMode === 'Visual' ? 'text-lg contrast-125' : ''
+        className={`app-navy flex w-full h-[100dvh] ${isDarkMode ? 'text-stone-100' : 'text-stone-900'} font-sans overflow-hidden selection:bg-rafiqi-primary/25 transition-all duration-300 ${
+          profile?.accessibilityMode === 'Visual' ? 'text-lg contrast-125 has-voice-pill' : ''
         }`}
         dir={direction}
       >

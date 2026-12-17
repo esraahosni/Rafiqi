@@ -11,6 +11,9 @@ export interface ThemeSelectorProps {
   onChange?: (mode: ThemeMode) => void;
   language?: string;
   variant?: 'segmented' | 'dropdown' | 'compact';
+  /** 'onImage' is for a surface that is always dark, such as the sign-in photo:
+      the glyphs stay light in both themes instead of following the page text. */
+  tone?: 'default' | 'onImage';
   className?: string;
 }
 
@@ -19,6 +22,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
   onChange,
   language = 'English',
   variant = 'segmented',
+  tone = 'default',
   className,
 }) => {
   const isAr = language?.toLowerCase().startsWith('ar');
@@ -65,19 +69,19 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
       id: 'light',
       labelEn: 'Light',
       labelAr: 'نهاري',
-      icon: <Sun className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: <Sun className="w-5 h-5 shrink-0" aria-hidden="true" />,
     },
     {
       id: 'dark',
       labelEn: 'Dark',
       labelAr: 'ليلي',
-      icon: <Moon className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: <Moon className="w-5 h-5 shrink-0" aria-hidden="true" />,
     },
     {
       id: 'system',
       labelEn: 'System',
       labelAr: 'تلقائي',
-      icon: <Laptop className="w-4 h-4 shrink-0" aria-hidden="true" />,
+      icon: <Laptop className="w-5 h-5 shrink-0" aria-hidden="true" />,
     },
   ];
 
@@ -103,9 +107,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                 /* No box for the active state in either theme: the glyph carries
                    it - accent and full weight when selected, dimmer when not, no
                    fill and no outline around any segment. */
-                isSelected
-                  ? 'text-white dark:text-[#64B5EF] font-bold'
-                  : 'text-white/55 dark:text-white/45 hover:text-white font-normal'
+                /* The active mode is the strongest glyph; the other two stay
+                   readable but clearly dimmer (faint token, 4.76:1 in light and
+                   6.9:1 in dark, so they never drop under the 3:1 icon floor). */
+                tone === 'onImage'
+                  ? isSelected
+                    ? 'text-white font-bold'
+                    : 'text-white/75 hover:text-white font-normal'
+                  : isSelected
+                  ? 'text-main dark:text-[#64B5EF] font-bold'
+                  : 'text-faint dark:text-white/60 hover:text-main font-normal'
               )}
             >
               {opt.icon}

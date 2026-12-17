@@ -465,49 +465,22 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
   const latestSensory = sensoryLogs[0];
 
   return (
-    <div className={`rf-field-page flex-1 flex flex-col h-full overflow-y-auto p-4 sm:p-6 transition-colors duration-300 text-white`} dir={isAr ? 'rtl' : 'ltr'}>
+    <div className={`rf-field-page page-fill flex-1 flex flex-col h-full overflow-y-auto p-4 sm:p-6 transition-colors duration-300 text-main`} dir={isAr ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <header className={`pb-4 border-b flex items-center justify-between gap-3 mb-6 flex-wrap transition-colors duration-300 ${
-        isDarkMode ? 'border-[#4A1224]/60' : 'border-sky-200/80'
-      }`}>
-        <div className="flex items-center gap-2.5">
-          {onNavigateBack && (
-            <button
-              onClick={onNavigateBack}
-              aria-label={t('Back', 'رجوع', 'Retour')}
-              className={`min-w-[44px] min-h-[44px] p-2.5 rounded-xl border transition-all flex items-center justify-center cursor-pointer ${
-                isDarkMode
-                  ? 'bg-[#150917] hover:bg-slate-800 text-slate-200 hover:text-white border-[#4A1224]/50'
-                  : 'bg-sky-50 hover:bg-sky-100 text-slate-700 hover:text-slate-950 border-sky-200'
-              }`}
-            >
-              <ArrowLeft className={`w-5 h-5 ${isAr ? 'rotate-180' : ''}`} />
-            </button>
-          )}
-          <div className="flex items-center gap-2">
-            <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shadow-lg ${
-              isDarkMode
-                ? 'bg-sky-500/15 border-sky-500/30 text-sky-400 shadow-sky-950/40'
-                : 'bg-sky-100 border-sky-300 text-sky-800 shadow-sky-200/50'
-            }`}>
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className={`font-black text-sm sm:text-base leading-tight ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                {t('Caregiver & Specialist Command Hub', 'لوحة تحكم المرافق والمختص الطبي', 'Centre Accompagnant & Spécialiste')}
-              </h1>
-              <p className={`hidden sm:block text-xs ${isDarkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                {t('Telemetry, safety controls, sensory pattern analytics and clinical insights', 'متابعة المؤشرات الحيوية، التحليل السريري للأنماط الحسية وجواز الوصول')}
-              </p>
-            </div>
-          </div>
-        </div>
-
+      {/* One bar per page: the name and the way back are in the global bar, so this
+          header is gone. Everything in it that was not a duplicate stays in the flow:
+          the page's own sentence and its two destinations. */}
+      <h1 className="sr-only">
+        {t('Caregiver & Specialist Command Hub', 'لوحة تحكم المرافق والمختص الطبي', 'Centre Accompagnant & Spécialiste')}
+      </h1>
+      <p className="text-xs text-sub">
+        {t('Telemetry, safety controls, sensory pattern analytics and clinical insights', 'متابعة المؤشرات الحيوية، التحليل السريري للأنماط الحسية وجواز الوصول')}
+      </p>
         <div className="flex items-center gap-2 flex-wrap">
           {onOpenPassport && (
             <button
               onClick={onOpenPassport}
-              className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-sky-950/40 active:scale-95 transition-all cursor-pointer"
+              className="min-h-[48px] px-4 py-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-sky-950/40 active:scale-95 transition-all cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4 text-white" />
               <span>{t('Accessibility Passport', 'جواز السفر الميسر', 'Passeport Accessibilité')}</span>
@@ -523,7 +496,6 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
             <span>{t('Parent Intelligence & Growth', 'بوابة ولي الأمر والنمو الإدراكي', 'Portail Parental & Croissance')}</span>
           </button>
         </div>
-      </header>
 
       {/* Main Grid Content */}
       <div className="max-w-5xl mx-auto w-full space-y-6">
@@ -542,8 +514,8 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                 className="p-3.5 rounded-2xl bg-[#150917] border border-[#4A1224]/50 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="font-bold text-sm text-white truncate">{req.parentName}</div>
-                  <div className="text-xs text-slate-400 truncate">
+                  <div className="font-bold text-sm text-main truncate">{req.parentName}</div>
+                  <div className="text-xs text-sub truncate">
                     {t(
                       'wants to view your progress and accessibility settings',
                       'عايز يشوف تقدمك وإعدادات الوصول الميسر بتاعتك',
@@ -555,7 +527,7 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleRejectLink(req.parentUid)}
-                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 text-xs font-bold transition-colors cursor-pointer"
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-sub hover:text-red-300 text-xs font-bold transition-colors cursor-pointer"
                   >
                     {t('Decline', 'رفض', 'Refuser')}
                   </button>
@@ -575,7 +547,7 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
         {linkedCaregivers.length > 0 && (
           <div className="p-4 rounded-3xl bg-[#150917] border border-[#4A1224]/50 shadow-lg space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
+              <div className="flex items-center gap-2 text-main font-bold text-sm">
                 <Users className="w-5 h-5 text-sky-400" />
                 <span>
                   {t('Linked caregivers & specialists', 'المرافقين والمختصين المرتبطين', 'Accompagnants et spécialistes liés')}
@@ -591,15 +563,15 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                 className="p-3.5 rounded-2xl bg-[#111622] border border-[#4A1224]/60 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="font-bold text-sm text-white truncate">{c.name}</div>
-                  <div className="text-xs text-slate-400 truncate">
+                  <div className="font-bold text-sm text-main truncate">{c.name}</div>
+                  <div className="text-xs text-sub truncate">
                     {c.email}
                     {c.uid === profile.linkedParentUid ? ` · ${t('Primary', 'أساسي', 'Principal')}` : ''}
                   </div>
                 </div>
                 <button
                   onClick={() => handleRevokeCaregiver(c.uid)}
-                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 text-xs font-bold transition-colors shrink-0 cursor-pointer"
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-sub hover:text-red-300 text-xs font-bold transition-colors shrink-0 cursor-pointer"
                 >
                   {t('Remove access', 'إلغاء الوصول', 'Retirer')}
                 </button>
@@ -616,8 +588,8 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
               <Eye className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs text-slate-400 font-bold uppercase">{t('Visual Memories', 'ذاكرة الأشخاص والأشياء')}</div>
-              <div className="text-xl font-black text-white">{profile.visionMemories?.length || 0} {t('Items', 'عنصر')}</div>
+              <div className="text-xs text-sub font-bold uppercase">{t('Visual Memories', 'ذاكرة الأشخاص والأشياء')}</div>
+              <div className="text-xl font-black text-main">{profile.visionMemories?.length || 0} {t('Items', 'عنصر')}</div>
             </div>
           </div>
 
@@ -627,8 +599,8 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
               <Activity className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs text-slate-400 font-bold uppercase">{t('Sensory State', 'الحالة والضغط الحسي')}</div>
-              <div className="text-base font-black text-white flex items-center gap-1.5">
+              <div className="text-xs text-sub font-bold uppercase">{t('Sensory State', 'الحالة والضغط الحسي')}</div>
+              <div className="text-base font-black text-main flex items-center gap-1.5">
                 <span>{latestSensory ? `${latestSensory.intensity}/5` : 'هادئ'}</span>
                 <span className="text-xs text-purple-300 font-normal truncate">
                   ({latestSensory ? latestSensory.level : 'Calm'})
@@ -643,8 +615,8 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
               <Phone className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs text-slate-400 font-bold uppercase">{t('Emergency Contacts', 'أرقام الطوارئ')}</div>
-              <div className="text-xl font-black text-white">{contacts.length} {t('Saved', 'مسجل')}</div>
+              <div className="text-xs text-sub font-bold uppercase">{t('Emergency Contacts', 'أرقام الطوارئ')}</div>
+              <div className="text-xl font-black text-main">{contacts.length} {t('Saved', 'مسجل')}</div>
             </div>
           </div>
         </div>
@@ -657,19 +629,19 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                 <BarChart2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-black text-base text-white flex items-center gap-2">
+                <h3 className="font-black text-base text-main flex items-center gap-2">
                   <span>{t('Clinical Sensory & Meltdown Analytics (ABA / OT)', 'التحليل السريري للأنماط ونوبات الضغط الحسي (ABA / OT)')}</span>
                   <span className="text-xs px-2.5 py-1 rounded-full bg-purple-950 border border-purple-500/40 text-purple-300 font-normal">
                     {patternAnalysis.totalMeltdowns} {t('Episodes Tracked', 'نوبة مرصودة')}
                   </span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-sub">
                   {t('Pattern detection to guide speech-language & behavioral therapy adaptations', 'اكتشاف الأنماط المتكررة لمساعدة أخصائي السلوك والتخاطب في ضبط خطة التدخل')}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 text-xs font-mono text-slate-400 flex-wrap">
+            <div className="flex items-center gap-3 text-xs font-mono text-sub flex-wrap">
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-sky-400" />
                 <span>{t('Peak Overload Window:', 'ذروة نوبات الضغط:')} <strong className="text-sky-300 font-bold">{isAr ? patternAnalysis.peakTimeWindow : L(patternAnalysis.peakTimeWindowEn)}</strong></span>
@@ -687,12 +659,12 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
 
           {/* ABA Routine Correlation Alert Banner */}
           {patternAnalysis.scheduleCorrelation && (
-            <div className="p-4 rounded-2xl bg-[#1769AA]/15 border border-sky-500/40 space-y-1.5 shadow-lg">
+            <div className="p-4 rounded-2xl bg-rafiqi-primary/15 border border-sky-500/40 space-y-1.5 shadow-lg">
               <div className="flex items-center gap-2 text-sky-300 font-bold text-xs">
                 <Lightbulb className="w-4 h-4 text-sky-400" />
                 <span>{t('Actionable Clinical Insight & Routine Correlation:', 'اكتشاف ارتباط سريري بالروتين اليومي (ABA Insight):')}</span>
               </div>
-              <p className="text-xs text-slate-200 leading-relaxed font-medium">
+              <p className="text-xs text-main leading-relaxed font-medium">
                 {isAr ? patternAnalysis.scheduleCorrelation.clinicalRecommendation : L(patternAnalysis.scheduleCorrelation.clinicalRecommendationEn)}
               </p>
             </div>
@@ -702,9 +674,9 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Time of Day Distribution */}
             <div className="p-4 rounded-2xl bg-[#111622] border border-[#4A1224]/60 space-y-3">
-              <h4 className="font-bold text-xs text-slate-300 flex items-center justify-between">
+              <h4 className="font-bold text-xs text-sub flex items-center justify-between">
                 <span>{t('Meltdown Time-of-Day Distribution:', 'توزيع النوبات خلال ساعات اليوم:')}</span>
-                <span className="text-xs text-slate-400 font-normal">{patternAnalysis.totalMeltdowns} {t('Total', 'إجمالي')}</span>
+                <span className="text-xs text-sub font-normal">{patternAnalysis.totalMeltdowns} {t('Total', 'إجمالي')}</span>
               </h4>
 
               <div className="space-y-2 text-xs">
@@ -717,9 +689,9 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                   const pct = patternAnalysis.totalMeltdowns > 0 ? Math.round((item.count / patternAnalysis.totalMeltdowns) * 100) : 0;
                   return (
                     <div key={idx} className="space-y-1">
-                      <div className="flex justify-between text-xs text-slate-400">
+                      <div className="flex justify-between text-xs text-sub">
                         <span>{item.label}</span>
-                        <span className="font-mono font-bold text-slate-200">{item.count} ({pct}%)</span>
+                        <span className="font-mono font-bold text-main">{item.count} ({pct}%)</span>
                       </div>
                       <div className="h-2 w-full bg-[#150917] rounded-full overflow-hidden">
                         <div className={`h-full ${item.color} rounded-full transition-all duration-500`} style={{ width: `${pct}%` }} />
@@ -732,20 +704,20 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
 
             {/* Top Triggers */}
             <div className="p-4 rounded-2xl bg-[#111622] border border-[#4A1224]/60 space-y-3">
-              <h4 className="font-bold text-xs text-slate-300 flex items-center justify-between">
+              <h4 className="font-bold text-xs text-sub flex items-center justify-between">
                 <span>{t('Most Frequent Sensory Triggers:', 'أبرز المثيرات الحسية المتكررة:')}</span>
-                <span className="text-xs text-slate-400 font-normal">{patternAnalysis.topTriggers.length} {t('Identified', 'محددة')}</span>
+                <span className="text-xs text-sub font-normal">{patternAnalysis.topTriggers.length} {t('Identified', 'محددة')}</span>
               </h4>
 
               {patternAnalysis.topTriggers.length === 0 ? (
-                <div className="py-6 text-center text-xs text-slate-500">
+                <div className="py-6 text-center text-xs text-sub">
                   {t('No high-intensity sensory triggers recorded yet.', 'لا توجد مثيرات حسية مرتفعة مسجلة حتى الآن.')}
                 </div>
               ) : (
                 <div className="space-y-2 text-xs">
                   {patternAnalysis.topTriggers.map((tr, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex justify-between text-xs text-slate-300">
+                      <div className="flex justify-between text-xs text-sub">
                         <span className="truncate">{tr.trigger}</span>
                         <span className="font-mono font-bold text-rose-300 shrink-0">{tr.count}x ({tr.percentage}%)</span>
                       </div>
@@ -763,16 +735,16 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
         {/* Registered Emergency Contacts */}
         <div className="p-5 rounded-3xl bg-[#150917] border border-[#4A1224]/50 space-y-4 shadow-xl">
           <div>
-            <h3 className="font-black text-base flex items-center gap-2 text-white">
+            <h3 className="font-black text-base flex items-center gap-2 text-main">
               <Phone className="w-5 h-5 text-rose-400" />
               <span>{t('Emergency Contacts', 'أرقام الطوارئ')}</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-sub mt-0.5">
               {t('The people Rafiqi alerts when a meltdown or an urgent state is logged.', 'الأشخاص اللي رفيقي ينبههم لما تتسجل حالة انفجار حسي أو حالة عاجلة.')}
             </p>
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-400 bg-[#111622] border border-[#4A1224]/40 rounded-xl p-3">
+          <p className="text-xs leading-relaxed text-sub bg-[#111622] border border-[#4A1224]/40 rounded-xl p-3">
             {t(
               'A caregiver\'s number is their personal data: in an emergency, their number and your location are sent to them. Only save a number after the person agrees, and you can delete it anytime.',
               'رقم المرافق بيانات شخصية بتاعته: وقت الطوارئ رقمه وموقعك بيتبعتوا له. سجّل الرقم بس بعد ما يوافق، وتقدر تمسحه في أي وقت.'
@@ -782,16 +754,16 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
             {contacts.map((c) => (
               <div key={c.id} className="p-3.5 rounded-2xl bg-[#111622] border border-[#4A1224]/60 flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-xs text-white flex items-center gap-1.5">
+                  <div className="font-bold text-xs text-main flex items-center gap-1.5">
                     <span>{isAr ? (c.nameAr || c.nameEn) : L(c.nameEn)}</span>
                     {c.isPrimaryEmergency && <span className="text-xs px-1.5 py-0.5 rounded-full bg-rose-900 text-rose-300 font-bold">{t('Primary', 'أساسي')}</span>}
                   </div>
-                  <div className="text-xs text-slate-400 font-mono mt-0.5">{c.phone || t('No number', 'بدون رقم')}</div>
+                  <div className="text-xs text-sub font-mono mt-0.5">{c.phone || t('No number', 'بدون رقم')}</div>
                 </div>
                 <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => openEditContact(c)}
-                  className="min-w-[40px] min-h-[40px] p-2.5 rounded-xl bg-[#17355C] text-slate-300 hover:bg-[#24344D] transition-all flex items-center justify-center cursor-pointer"
+                  className="min-w-[40px] min-h-[40px] p-2.5 rounded-xl surface-raised text-sub hover:bg-[#24344D] transition-all flex items-center justify-center cursor-pointer"
                   title={t('Edit number', 'تعديل الرقم')}
                   aria-label={t('Edit number for', 'تعديل رقم') + ' ' + (isAr ? (c.nameAr || c.nameEn) : L(c.nameEn))}
                 >
@@ -816,11 +788,11 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
         {/* Configuration Backup & Migration */}
         <div className="p-5 rounded-3xl bg-[#150917] border border-[#4A1224]/50 space-y-4 shadow-xl">
           <div>
-            <h3 className="font-black text-base flex items-center gap-2 text-white">
+            <h3 className="font-black text-base flex items-center gap-2 text-main">
               <FileJson className="w-5 h-5 text-sky-400" />
               <span>{t('Configuration Backup & Clinical Export', 'النسخ الاحتياطي وتصدير التقرير للمختص')}</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-sub mt-0.5">
               {t('Save all user tunings, eye calibrations, and phrase banks as a portable JSON file.', 'احفظ كل الإعدادات ومعايرة تتبع العين والكلمات كملف يمكن نقله أو استرجاعه في أي وقت.')}
             </p>
           </div>
@@ -856,7 +828,7 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
             <h3 id="caregiver-consent-title" className="font-black text-base text-white">
               {t('Edit contact number', 'تعديل رقم جهة الاتصال')}: {isAr ? (editingContact.nameAr || editingContact.nameEn) : L(editingContact.nameEn)}
             </h3>
-            <label className="block text-xs text-slate-400 font-bold">
+            <label className="block text-xs text-sub font-bold">
               {t('Phone number with country code', 'رقم التليفون بكود الدولة')}
               <input
                 type="tel"
@@ -864,10 +836,10 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                 value={editingPhone}
                 onChange={(e) => setEditingPhone(e.target.value)}
                 placeholder="+2010XXXXXXXX"
-                className="mt-1.5 w-full min-h-[48px] rounded-xl bg-[#111622] border border-[#4A1224]/60 px-4 py-2.5 text-white font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-rose-400"
+                className="mt-1.5 w-full min-h-[48px] rounded-xl bg-[#111622] border border-[#4A1224]/60 px-4 py-2.5 text-main font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] focus:border-rose-400"
               />
             </label>
-            <p className="text-xs leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-sub">
               {t(
                 'In an emergency, Rafiqi sends this number an alert with your location. Their number is their personal data, so only save it if they agreed. You can delete it anytime.',
                 'وقت الطوارئ، رفيقي بيبعت للرقم ده تنبيه فيه موقعك. الرقم ده بيانات شخصية بتاعته، فمتسجلوش غير لو هو موافق. وتقدر تمسحه في أي وقت.'
@@ -881,7 +853,7 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
                 onChange={(e) => setConsentChecked(e.target.checked)}
                 className="mt-1 w-5 h-5 accent-rose-500"
               />
-              <span className="text-xs text-slate-200 font-bold leading-relaxed">
+              <span className="text-xs text-main font-bold leading-relaxed">
                 {t(
                   'I confirm this person agreed that Rafiqi stores their number and sends it alerts with my location in an emergency.',
                   'أؤكد إن الشخص ده موافق إن رفيقي يسجّل رقمه ويبعت له تنبيهات فيها موقعي وقت الطوارئ.'
@@ -897,7 +869,7 @@ export default function CaregiverHub({ profile, onNavigateBack, setProfile, onOp
               </button>
               <button
                 onClick={() => setEditingContact(null)}
-                className="min-h-[48px] px-5 rounded-xl bg-[#17355C] text-slate-300 font-bold text-sm active:scale-95 transition-all cursor-pointer"
+                className="min-h-[48px] px-5 rounded-xl surface-raised text-sub font-bold text-sm active:scale-95 transition-all cursor-pointer"
               >
                 {t('Cancel', 'إلغاء')}
               </button>

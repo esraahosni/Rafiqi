@@ -21,7 +21,7 @@ const MODE_META: Record<AccessibilityMode, { label: string; cls: string }> = {
   'Speech': { label: 'Speech', cls: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' },
   'Vocal-Deaf': { label: 'Vocal-Deaf', cls: 'bg-rose-500/20 text-rose-300 border border-rose-500/30' },
   'Sign-Only': { label: 'Sign-Only', cls: 'bg-purple-500/20 text-purple-300 border border-purple-500/30' },
-  'None': { label: 'Standard', cls: 'bg-slate-800 text-slate-400 border border-[#16395E]/50' },
+  'None': { label: 'Standard', cls: 'bg-slate-800 text-sub border border-[#16395E]/50' },
 };
 
 function daysSinceActive(u?: UserProfile | null): number {
@@ -213,8 +213,8 @@ export default function AdminAccessibilityTab({
               <Icon className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-3xl font-black text-white leading-none">{value}</div>
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1.5">{label}</div>
+              <div className="text-3xl font-black text-main leading-none">{value}</div>
+              <div className="text-xs font-bold text-sub uppercase tracking-widest mt-1.5">{label}</div>
             </div>
           </div>
         ))}
@@ -228,7 +228,7 @@ export default function AdminAccessibilityTab({
             </div>
             <div>
               <h3 className="text-sm font-black text-white uppercase tracking-tight">{t('Requires Follow-up', 'يحتاجون متابعة')}</h3>
-              <p className="text-xs font-medium text-slate-400">
+              <p className="text-xs font-medium text-sub">
                 {isArabic ? `${idleUsers.length} مستخدم غير نشط منذ أكثر من 14 يوم. تواصلي معهم للاطمئنان على وسائل الوصول.` : isFrenchActive()
                   ? `${idleUsers.length} utilisateur${idleUsers.length === 1 ? '' : 's'} inactif${idleUsers.length === 1 ? '' : 's'} depuis plus de 14 jours. Contactez-les pour vérifier les aménagements d'accessibilité.`
                   : `${idleUsers.length} user${idleUsers.length === 1 ? '' : 's'} inactive for 14+ days. Reach out to verify accessibility accommodations.`}
@@ -240,7 +240,7 @@ export default function AdminAccessibilityTab({
               <a
                 key={u.uid}
                 href={`mailto:${u.email}?subject=Rafiqi Accessibility Check-in`}
-                className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#082344]/95 border border-sky-400/70 rounded-xl text-xs font-bold text-slate-200 hover:border-sky-400 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#082344]/95 border border-sky-400/70 rounded-xl text-xs font-bold text-main hover:border-sky-400 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-sky-400" />
                 {u.name || u.email?.split('@')[0]}
@@ -248,7 +248,7 @@ export default function AdminAccessibilityTab({
               </a>
             ))}
             {idleUsers.length > 8 && (
-              <span className="inline-flex items-center px-3 py-1.5 text-xs font-bold text-slate-400">
+              <span className="inline-flex items-center px-3 py-1.5 text-xs font-bold text-sub">
                 +{idleUsers.length - 8} {t('more…', 'آخرين…')}
               </span>
             )}
@@ -259,18 +259,18 @@ export default function AdminAccessibilityTab({
       {/* Weekly Activity & Breakdowns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-6">
-          <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4">{t('By Registered Disability', 'حسب نوع الإعاقة المسجل')}</h3>
+          <h3 className="text-sm font-black text-main uppercase tracking-tight mb-4">{t('By Registered Disability', 'حسب نوع الإعاقة المسجل')}</h3>
           <div className="space-y-3.5">
             {disabilityCounts.map(({ key, count }) => {
               const meta = DISABILITY_META[key];
               return (
                 <div key={key} className="flex items-center gap-3">
-                  <meta.Icon className="w-4 h-4 text-slate-400 shrink-0" />
-                  <span className="w-28 text-xs font-bold text-slate-200 shrink-0">{isArabic ? 'بصري' : t(meta.label, 'بصري')}</span>
+                  <meta.Icon className="w-4 h-4 text-sub shrink-0" />
+                  <span className="w-28 text-xs font-bold text-main shrink-0">{isArabic ? 'بصري' : t(meta.label, 'بصري')}</span>
                   <div className="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
                     <div className={`h-full ${meta.bar} rounded-full transition-all`} style={{ width: `${(count / maxDisability) * 100}%` }} />
                   </div>
-                  <span className="w-8 text-right text-xs font-black text-white font-mono">{count}</span>
+                  <span className="w-8 text-right text-xs font-black text-main font-mono">{count}</span>
                 </div>
               );
             })}
@@ -278,16 +278,16 @@ export default function AdminAccessibilityTab({
         </section>
 
         <section className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-6">
-          <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4">{t('By Active Operational Mode', 'حسب وضع التشغيل المفعّل')}</h3>
+          <h3 className="text-sm font-black text-main uppercase tracking-tight mb-4">{t('By Active Operational Mode', 'حسب وضع التشغيل المفعّل')}</h3>
           <div className="flex flex-wrap gap-2.5">
             {modeCounts.map(({ mode, label, cls, count }) => (
               <span key={mode} className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black ${cls}`}>
                 {isArabic ? 'بصري' : t(label, 'بصري')}
-                <span className="bg-[#0A2342]/60 px-2 py-0.5 rounded-xl font-mono text-white">{count}</span>
+                <span className="surface-page/60 px-2 py-0.5 rounded-xl font-mono text-main">{count}</span>
               </span>
             ))}
           </div>
-          <p className="text-xs text-slate-400 font-medium mt-5 leading-relaxed">
+          <p className="text-xs text-sub font-medium mt-5 leading-relaxed">
             {t('The active operational mode represents how the learner interacts with Rafiqi in real-time (for example screen-reader and voice-first mode).', 'وضع التشغيل المفعّل يوضح إزاي المتعلم بيتفاعل مع رفيقى فعلياً (مثل قارئ الشاشة والوضع الصوتي الأول).')}
           </p>
         </section>
@@ -296,18 +296,18 @@ export default function AdminAccessibilityTab({
       {/* Outreach Controls & Table */}
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
         <div className="relative w-full max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-sub" />
           <input
             type="text"
             placeholder={t('Search accessibility users...', 'ابحثي في مستخدمي إمكانية الوصول...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[#082344]/90 border border-[#16395E]/60 rounded-2xl text-sm font-medium text-white placeholder:text-slate-500 focus:ring-2 focus:ring-rose-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
+            className="min-h-[48px] w-full pl-11 pr-4 py-2.5 bg-[#082344]/90 border border-[#16395E]/60 rounded-2xl text-sm font-medium text-main placeholder:text-sub focus:ring-2 focus:ring-rose-500 outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] px-4 py-2.5"
           />
         </div>
         <button
           onClick={copyA11yEmails}
-          className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#0D2542] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-widest rounded-2xl border border-[#16395E]/50 transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-3 surface-card hover:bg-slate-800 text-main text-xs font-black uppercase tracking-widest rounded-2xl border border-[#16395E]/50 transition-colors shrink-0"
         >
           <Copy className="w-4 h-4" /> {t('Copy All Emails', 'نسخ كل الإيميلات')}
         </button>

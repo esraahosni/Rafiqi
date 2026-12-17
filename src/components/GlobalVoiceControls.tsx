@@ -246,8 +246,7 @@ const GlobalVoiceControls: React.FC<GlobalVoiceControlsProps> = ({ profile, isAr
         role="region"
         aria-label={isArabic ? 'التحكم الصوتي' : L('Voice control')}
         data-voice-dock
-        className="fixed end-3 z-[60] pointer-events-none"
-        style={{ bottom: 'var(--rafiqi-voice-bottom, calc(12px + env(safe-area-inset-bottom, 0px)))' }}
+        className="relative z-[60] mx-auto my-3 pointer-events-none"
       >
       <button
         type="button"
@@ -267,10 +266,10 @@ const GlobalVoiceControls: React.FC<GlobalVoiceControlsProps> = ({ profile, isAr
           voice.status === 'listening'
             ? 'bg-red-600 border-red-300 scale-110 animate-pulse'
             : voice.status === 'starting'
-            ? 'bg-[#1769AA] border-white opacity-80'
+            ? 'bg-rafiqi-primary border-white opacity-80'
             : voice.status === 'processing'
             ? 'bg-sky-500 border-sky-200'
-            : 'bg-[#1769AA] border-white hover:bg-[#0D4778]'
+            : 'bg-rafiqi-primary border-white hover:bg-rafiqi-primary-dark'
         } text-white`}
         style={{ minWidth: 56, minHeight: 56 }}
       >

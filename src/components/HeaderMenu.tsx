@@ -58,8 +58,8 @@ export default function HeaderMenu({ items, ariaLabel, label, isDarkMode = true,
         onClick={() => setOpen((o) => !o)}
         className={`min-h-[44px] ${label ? 'px-3.5' : 'min-w-[44px]'} rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-colors ${
           dark
-            ? 'bg-[#17355C] border-[#24476F] text-slate-100 hover:border-[#1769AA]'
-            : 'bg-white border-slate-200 text-slate-700 hover:border-[#1769AA]'
+            ? 'bg-[#17355C] border-[#24476F] text-slate-100 hover:border-rafiqi-primary'
+            : 'bg-white border-slate-200 text-slate-700 hover:border-rafiqi-primary'
         }`}
       >
         {label ? (
@@ -92,10 +92,10 @@ export default function HeaderMenu({ items, ariaLabel, label, isDarkMode = true,
               }}
               className={`w-full min-h-[48px] px-3 rounded-xl text-xs font-bold flex items-center gap-2.5 text-start cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] ${
                 it.active
-                  ? 'bg-[#1769AA] text-white'
+                  ? 'bg-rafiqi-primary text-white'
                   : it.danger
                     ? dark
-                      ? 'text-[#FFA4A4] hover:bg-[#C43D4D]/20'
+                      ? 'text-[#FFA4A4] hover:bg-rafiqi-error/20'
                       : 'text-red-700 hover:bg-red-50'
                     : dark
                       ? 'text-slate-100 hover:bg-[#17355C]'

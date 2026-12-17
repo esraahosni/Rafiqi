@@ -66,10 +66,10 @@ export default function SectionToolBar({ sectionId, isAr, isDarkMode, isActive, 
               onClick={() => onSelect(f)}
               className={`min-w-0 max-w-full min-h-[48px] px-3.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] transition-colors ${
                 active
-                  ? 'bg-[#1769AA] border-[#1769AA] text-white'
+                  ? 'bg-rafiqi-primary border-rafiqi-primary text-white'
                   : isDarkMode
-                    ? 'bg-[#1A232E] border-[#33404E] text-slate-200 hover:border-[#1769AA]'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-[#1769AA]'
+                    ? 'bg-[#1A232E] border-[#33404E] text-slate-200 hover:border-rafiqi-primary'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-rafiqi-primary'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />

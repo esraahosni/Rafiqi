@@ -165,7 +165,7 @@ export default function LiveScanGuide({ isAr, busy, onCapture, onClose }: Props)
   return (
     <div className="rounded-2xl border-2 border-slate-300 dark:border-[#24476F] shadow-sm p-4 space-y-3" data-testid="live-scan-guide">
       <div className="flex items-center justify-between gap-2">
-        <h5 className="text-sm font-bold text-slate-900 dark:text-white">{isAr ? 'كاميرا بتوجيه صوتي' : L('Voice-guided camera')}</h5>
+        <h5 className="text-sm font-bold text-slate-900 dark:text-main">{isAr ? 'كاميرا بتوجيه صوتي' : L('Voice-guided camera')}</h5>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -173,7 +173,7 @@ export default function LiveScanGuide({ isAr, busy, onCapture, onClose }: Props)
             aria-label={voiceOn ? (isAr ? 'اخفض صوت التوجيه' : L('Mute guidance')) : (isAr ? 'شغّل صوت التوجيه' : L('Unmute guidance'))}
             aria-pressed={voiceOn}
             data-testid="live-scan-voice-toggle"
-            className="min-w-[48px] min-h-[48px] rounded-xl border-2 border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
+            className="min-w-[48px] min-h-[48px] rounded-xl border-2 border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-main flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
           >
             {voiceOn ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
           </button>
@@ -182,7 +182,7 @@ export default function LiveScanGuide({ isAr, busy, onCapture, onClose }: Props)
             onClick={onClose}
             aria-label={isAr ? 'قفل الكاميرا الموجهة' : L('Close the guided camera')}
             data-testid="live-scan-close"
-            className="min-w-[48px] min-h-[48px] rounded-xl border-2 border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
+            className="min-w-[48px] min-h-[48px] rounded-xl border-2 border-slate-300 dark:border-[#24476F] text-slate-900 dark:text-main flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-400"
           >
             <X className="w-5 h-5" />
           </button>
@@ -190,7 +190,7 @@ export default function LiveScanGuide({ isAr, busy, onCapture, onClose }: Props)
       </div>
 
       {cameraError ? (
-        <p role="status" className="text-sm font-bold leading-relaxed text-slate-900 dark:text-white" data-testid="live-scan-error">
+        <p role="status" className="text-sm font-bold leading-relaxed text-slate-900 dark:text-main" data-testid="live-scan-error">
           {errorText}
         </p>
       ) : (
@@ -200,7 +200,7 @@ export default function LiveScanGuide({ isAr, busy, onCapture, onClose }: Props)
             role={voiceOn ? undefined : 'status'}
             aria-live={voiceOn ? 'off' : 'polite'}
             aria-hidden={voiceOn || undefined}
-            className="text-sm font-bold leading-relaxed text-slate-900 dark:text-white min-h-[1.5rem]"
+            className="text-sm font-bold leading-relaxed text-slate-900 dark:text-main min-h-[1.5rem]"
             data-testid="live-scan-cue"
           >
             {autoNote ?? (cue ? (isAr ? cue.ar : cue.en) : (isAr ? 'بنجهّز الكاميرا…' : L('Starting the camera…')))}
@@ -214,7 +214,7 @@ export default function LiveScanGuide({ isAr, busy, onCapture, onClose }: Props)
             <Camera className="w-4 h-4" />
             <span>{isAr ? 'صوّر الصفحة دلوقتي' : L('Photograph the page now')}</span>
           </button>
-          <p className="text-xs leading-relaxed text-[#94A3B8]">
+          <p className="text-xs leading-relaxed text-sub">
             {isAr
               ? 'لما الصفحة تبقى واضحة وثابتة ثواني، بصوّر لوحدي وبقراها. التوجيه بيساعدك بس مبيضمنش قراءة كاملة، وزرار التصوير شغال دايمن.'
               : L('When the page stays clear and steady for a moment, I photograph it myself and read it. Guidance helps but never promises a complete read, and the capture button always works.')}

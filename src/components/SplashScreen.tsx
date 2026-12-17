@@ -39,7 +39,7 @@ export default function SplashScreen() {
       role="status"
       aria-label="Rafiqi · رفيقى"
       aria-live="polite"
-      className="rf-field-page fixed inset-0 z-[9999] flex items-center justify-center text-white select-none overflow-hidden pointer-events-none"
+      className="rf-field-page fixed inset-0 z-[9999] flex items-center justify-center text-main select-none overflow-hidden pointer-events-none"
       style={{
         opacity: phase === 'fade' ? 0 : 1,
         transition: 'opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -72,7 +72,7 @@ export default function SplashScreen() {
       ))}
       {/* Wordmark */}
       <span
-        className="rafiqi-splash-word relative text-white font-black tracking-tight"
+        className="rafiqi-splash-word relative text-main font-black tracking-tight"
         style={{ fontSize: 'clamp(2.75rem, 9vw, 4rem)', lineHeight: 1 }}
       >
         Rafiqi

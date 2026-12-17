@@ -310,14 +310,8 @@ const VoiceNavigationView: React.FC<VoiceNavigationViewProps> = ({ profile, isAr
     : null;
 
   return (
-    <div className="rf-field-page flex-1 w-full h-full overflow-y-auto text-white" dir={isArabic ? 'rtl' : 'ltr'}>
-      <div className="mx-auto w-full max-w-xl px-4 py-4 pb-24 flex flex-col gap-4">
-        <header className="space-y-1">
-          <h1 className="text-3xl font-black">{isArabic ? 'التنقل بالصوت' : L('Voice navigation')}</h1>
-          <p className="text-base text-sky-800 dark:text-sky-300 font-semibold" role="note">
-            {isArabic ? MOBILITY_SAFETY_DISCLAIMER_AR : L(MOBILITY_SAFETY_DISCLAIMER_EN)}
-          </p>
-        </header>
+    <div className="rf-field-page page-fill flex-1 w-full h-full overflow-y-auto text-main" dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="mx-auto w-full max-w-xl px-4 py-4 pb-8 flex flex-col gap-4">
 
         {geoError && (
           <p role="alert" className="rounded-2xl bg-red-50 dark:bg-red-900/60 border border-red-500 text-red-900 dark:text-white p-4 text-lg font-bold">
@@ -358,7 +352,7 @@ const VoiceNavigationView: React.FC<VoiceNavigationViewProps> = ({ profile, isAr
               value={destinationText}
               onChange={(e) => setDestinationText(e.target.value)}
               placeholder={isArabic ? 'أو اكتب الوجهة هنا' : L('Or type the destination here')}
-              className="flex-1 min-h-[64px] rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-600 text-slate-900 dark:text-white px-4 text-xl"
+              className="flex-1 min-h-[64px] rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-600 text-slate-900 dark:text-main px-4 text-xl"
             />
             <button
               type="submit"
@@ -399,7 +393,7 @@ const VoiceNavigationView: React.FC<VoiceNavigationViewProps> = ({ profile, isAr
                 cancelSpeech();
                 say(isArabic ? 'اتلغى التنقل' : L('Navigation cancelled'));
               }}
-              className="w-full min-h-[64px] rounded-2xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white text-xl font-bold"
+              className="w-full min-h-[64px] rounded-2xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-main text-xl font-bold"
             >
               {isArabic ? 'إنهاء التنقل' : L('End navigation')}
             </button>
@@ -417,7 +411,7 @@ const VoiceNavigationView: React.FC<VoiceNavigationViewProps> = ({ profile, isAr
               key={b.q}
               type="button"
               onClick={() => ask(b.q)}
-              className="min-h-[80px] rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white text-lg font-bold flex flex-col items-center justify-center gap-1"
+              className="min-h-[80px] rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-main text-lg font-bold flex flex-col items-center justify-center gap-1"
             >
               <LocateFixed className="w-6 h-6" aria-hidden="true" />
               {isArabic ? b.ar : b.en}
@@ -476,7 +470,7 @@ const VoiceNavigationView: React.FC<VoiceNavigationViewProps> = ({ profile, isAr
         <button
           type="button"
           onClick={onNavigateBack}
-          className="w-full min-h-[64px] rounded-2xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white text-xl font-bold"
+          className="w-full min-h-[64px] rounded-2xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-main text-xl font-bold"
         >
           {isArabic ? 'رجوع' : L('Back')}
         </button>

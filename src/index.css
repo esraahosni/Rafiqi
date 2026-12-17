@@ -24,12 +24,12 @@
   --color-rafiqi-primary: #1769AA;
   --color-rafiqi-primary-dark: #0D4778;
   --color-rafiqi-primary-light: #EAF4FC;
-  --color-rafiqi-primary-muted: #4B9FE1;
+  --color-rafiqi-primary-muted: #A6D4FA;
   --color-rafiqi-bg: #F5F9FD;
-  --color-rafiqi-bg-dark: #0A2342;
-  --color-rafiqi-surface-dark: #112C4F;
-  --color-rafiqi-surface-elevated: #17355C;
-  --color-rafiqi-border-dark: #24476F;
+  --color-rafiqi-bg-dark: #0B1220;
+  --color-rafiqi-surface-dark: #152238;
+  --color-rafiqi-surface-elevated: #1C2C43;
+  --color-rafiqi-border-dark: #29394F;
   --color-rafiqi-success: #16845B;
   --color-rafiqi-warning: #0C5A8F;
   --color-rafiqi-error: #C43D4D;
@@ -47,12 +47,12 @@
   --color-rafiqi-text-secondary: #4B5C74;
   --color-rafiqi-border-light: #DCE7F3;
   
-  --color-rafiqi-bg-dark: #0A2342;
-  --color-rafiqi-surface-dark: #112C4F;
-  --color-rafiqi-surface-elevated: #17355C;
+  --color-rafiqi-bg-dark: #0B1220;
+  --color-rafiqi-surface-dark: #152238;
+  --color-rafiqi-surface-elevated: #1C2C43;
   --color-rafiqi-text-dark-primary: #F8FAFC;
-  --color-rafiqi-text-dark-secondary: #94A3B8;
-  --color-rafiqi-border-dark: #24476F;
+  --color-rafiqi-text-dark-secondary: #B3C1D2;
+  --color-rafiqi-border-dark: #29394F;
 
   --color-rafiqi-focus: #0284C7;
 
@@ -591,16 +591,152 @@ html.high-contrast button:focus-visible {
 /* --- Global Light Mode Theme Overrides ---------------------------------
    When .dark is not present on :root, invert dark literal surfaces to clean light surfaces */
 :root:not(.dark) {
-  --color-bg-main: #F4F6F9;
+  /* Authoritative light palette. Every light-mode surface and text colour in
+     this file derives from these values; do not hard-code new ones. */
+  --color-bg-main: #F3F7FC;
   --color-bg-card: #FFFFFF;
-  --color-text-main: #0F172A;
-  --color-text-muted: #475569;
+  --color-text-main: #0B1220;
+  --color-text-muted: #4A5A70;
+  --color-text-faint: #64748B;
+  --color-border: #CBD5E1;
+  --color-brand: #1769AA;
+  --color-surface-soft: #E8F2FB;
+  /* Surface ramp mirroring the Audio & Documents reference page. The dark values
+     are the reference page's own hex, lifted into tokens so light mode gets a
+     matching ramp instead of the dark one showing through. */
+  --surface-page: #F3F7FC;
+  --surface-card: #FFFFFF;
+  --surface-control: #E8F2FB;
+  --surface-raised: #DCE9F7;
+  --color-accent-text: #1769AA;
+  --color-danger-text: #C43D4D;
 }
+
+/* Theme-aware text and surfaces. Deliberately NOT inside @layer utilities: a
+   layered rule loses to the utilities Tailwind generates after it, which is how
+   `text-main` kept being overridden by a hard-coded white left in the same
+   element. Unlayered wins, so the token is the one that paints.
+   One class works in both themes; the value comes from the token ramp above. */
+/* ── Cards: one surface, one border, from the reference page ──────────────────
+   The tool cards were painting themselves with whatever surface class was nearest
+   (surface-control on Productivity and Communicate, surface-page on Mobility,
+   surface-raised elsewhere), each with its own border colour and shadow, so a grid
+   of the same kind of tile had three different looks. .rf-card is the reference
+   page's card: the card token, a 1px token border, 16px radius, one shadow. */
+:root {
+  --rf-card-border: rgb(15 23 42 / 0.10);
+  --rf-card-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 24px -18px rgb(15 23 42 / 0.35);
+}
+:root.dark {
+  --rf-card-border: rgb(255 255 255 / 0.09);
+  --rf-card-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 12px 28px -20px rgb(0 0 0 / 0.65);
+}
+.rf-card {
+  background-color: var(--surface-card, #FFFFFF);
+  border: 1px solid var(--rf-card-border);
+  border-radius: 1rem;
+  box-shadow: var(--rf-card-shadow);
+}
+/* One card, one surface. A block inside a card is content: it keeps its spacing and
+   loses its own fill, border and shadow, so a card can never hold a second card and
+   no third tone appears inside it. Inputs and buttons keep their own surfaces. */
+.rf-card :is(div, section, article).surface-control,
+.rf-card :is(div, section, article).surface-raised,
+.rf-card :is(div, section, article).surface-page,
+.rf-card :is(div, section, article).surface-card,
+.rf-card .rf-card {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.rf-card-btn {
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.rf-card-btn:hover { border-color: var(--color-accent, #1769AA); }
+.rf-card-btn:focus-visible { outline: 2px solid var(--color-accent, #1769AA); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rf-card-btn { transition: none; } }
+
+/* ── Control boundaries (WCAG 1.4.11) ────────────────────────────────────────
+   The boundary of a text field, select or textarea has to reach 3:1 against the
+   surface it sits on. Measured on this app: slate-200 = 1.23:1, slate-300 = 1.48:1,
+   and the dark theme's #24476F on its own card = 1.62:1, so every one of them was
+   under the floor. Each field now gets an inset ring in a colour that clears 3:1 in
+   its theme: #64748B is 4.76:1 on the white card, #5C82AC is 3.85:1 on the dark one.
+   It is a box-shadow rather than a border, so no field changes size and nothing
+   reflows. */
+:root { --color-border-control: #64748B; }
+:root.dark { --color-border-control: #5C82AC; }
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+select,
+textarea {
+  /* outline, not box-shadow: a shadow utility on the field (shadow-sm and friends)
+     replaces box-shadow outright, which is why the ring was invisible on the pages
+     that style their own fields. An outline cannot be overwritten that way. */
+  outline: 1px solid var(--color-border-control);
+  outline-offset: -1px;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent, #1769AA);
+  outline-offset: -1px;
+}
+
+/* ── Buttons: one geometry, one state set ────────────────────────────────────
+   Taken from the Audio & Documents reference page, which is the visual source of
+   truth: a 48px control, 12px radius, 14px bold label, 2px accent focus ring, and
+   half ink when disabled. These classes exist so a button takes its geometry from
+   the system instead of repeating a 15-class string per page. Variants keep the
+   hierarchy the reference already has: primary, secondary, ghost, danger. */
+.rf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .5rem 1rem; border-radius: .75rem;
+  border: 1px solid transparent;
+  font-family: inherit; font-size: .875rem; line-height: 1.25rem; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.rf-btn:focus-visible { outline: 2px solid var(--color-accent, #1769AA); outline-offset: 2px; }
+.rf-btn:disabled, .rf-btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
+.rf-btn-sm { min-height: 44px; padding: .375rem .75rem; font-size: .75rem; line-height: 1rem; border-radius: .75rem; }
+.rf-btn-block { width: 100%; }
+.rf-btn-primary { background-color: var(--color-accent, #1769AA); color: #fff; }
+.rf-btn-primary:hover:not(:disabled) { background-color: var(--color-accent-strong, #0D4778); }
+.rf-btn-secondary {
+  background-color: var(--surface-raised, #F8FAFC);
+  color: var(--color-accent-text, #1769AA);
+  border-color: var(--color-border, #CBD5E1);
+}
+.rf-btn-secondary:hover:not(:disabled) { border-color: var(--color-accent, #1769AA); }
+.rf-btn-ghost { background-color: transparent; color: var(--color-text-main, #0B1220); }
+.rf-btn-ghost:hover:not(:disabled) { background-color: var(--surface-control, #F1F5F9); }
+.rf-btn-danger { background-color: #C43D4D; color: #fff; }
+.rf-btn-danger:hover:not(:disabled) { background-color: #A32F3E; }
+.rf-btn-icon { min-height: 44px; min-width: 44px; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .rf-btn { transition: none; } }
+
+.page-fill { min-height: calc(100dvh - 3.5rem); }
+/* A page that sits directly in the shell column also has to fill that column.
+   The dvh above is a viewport measure, so on a short page it could still leave a
+   band of empty field under the content; 100% of the shell's main is exact. */
+main > .page-fill, main > * > .page-fill, main > * > * > .page-fill { min-height: 100%; }
+@media (min-width: 640px) { .page-fill { min-height: calc(100dvh - 3.75rem); } }
+.text-main { color: var(--color-text-main, #0B1220); }
+.text-sub { color: var(--color-text-muted, #4A5A70); }
+.text-faint { color: var(--color-text-faint, #64748B); }
+.text-accent { color: var(--color-accent-text, #1769AA); }
+.text-danger { color: var(--color-danger-text, #C43D4D); }
+.surface-page { background-color: var(--surface-page); }
+.surface-card { background-color: var(--surface-card); }
+.surface-control { background-color: var(--surface-control); }
+.surface-raised { background-color: var(--surface-raised); }
 
 :root:not(.dark) body,
 :root:not(.dark) #root {
-  background-color: #F8FAFC !important;
-  color: #0F172A !important;
+  background-color: var(--color-bg-main) !important;
+  color: var(--color-text-main) !important;
 }
 
 :root:not(.dark) .bg-\[\#0A0C14\],
@@ -630,9 +766,9 @@ html.high-contrast button:focus-visible {
 :root:not(.dark) .border-slate-800\/80,
 /* Light Mode Comprehensive Global Theme Adapters */
 :root:not(.dark) {
-  --color-bg-main: #FAF8F5;
+  --color-bg-main: #F3F7FC;
   --color-bg-card: #FFFFFF;
-  --color-text-main: #0F172A;
+  --color-text-main: #0B1220;
   color-scheme: light;
 }
 
@@ -659,6 +795,17 @@ html.high-contrast button:focus-visible {
 :root:not(.dark) h3.text-white,
 :root:not(.dark) h4.text-white {
   color: #0F172A !important;
+}
+
+/* Secondary and faint text follow the palette rather than a stale literal. */
+:root:not(.dark) .text-slate-300,
+:root:not(.dark) .text-slate-400,
+:root:not(.dark) .text-slate-500 {
+  color: var(--color-text-muted) !important;
+}
+:root:not(.dark) .text-slate-100,
+:root:not(.dark) .text-slate-200 {
+  color: var(--color-text-main) !important;
 }
 
 :root:not(.dark) .obsidian-card,
@@ -1716,6 +1863,17 @@ textarea:not(.vision-ref *):focus {
    the Telegram palette in one place, the same way the light adapter above does.
    ═══════════════════════════════════════════════════════════════════════════ */
 .dark {
+  /* Semantic text ramp for dark, mirroring the light tokens. Components read
+     these instead of hard-coded white so one class works in both themes. */
+  --color-text-main: #F4F7FC;
+  --color-text-muted: #B3C1D2;
+  --color-text-faint: #8FA0B6;
+  --surface-page: #0A2342;
+  --surface-card: #0D2542;
+  --surface-control: #112C4F;
+  --surface-raised: #17355C;
+  --color-accent-text: #A6D4FA;
+  --color-danger-text: #FFA4A4;
   --rf-tg-page: #17212B;
   --rf-tg-raised: #26323F;
   --rf-tg-inset: #0E1621;
@@ -1909,7 +2067,12 @@ textarea:not(.vision-ref *):focus {
    the light/tool adapters further up this file, which also use !important.
    ═══════════════════════════════════════════════════════════════════════════ */
 .rf-field-page.rf-field-page.rf-field-page.rf-field-page {
-  background-color: transparent !important;
+  /* The page field is the surface token, not "whatever is behind me". It used to
+     be transparent, which meant a short page exposed the body colour (#17212B
+     slate) under its content while its cards sat on navy - read as "this page has
+     a different background" on Settings, Privacy, Profile, Support and Book
+     Studio. One token, every page, both themes. */
+  background-color: var(--surface-page) !important;
   background-image: none !important;
   color: #FFFFFF;
 }
@@ -2237,9 +2400,12 @@ html.dark .rf-field-page :is([class*="text-teal-500"], [class*="text-teal-600"],
 }
 
 /* The Voice control pill floats over the bottom of the viewport, so a screen that
-   now scrolls must end above it: 56px pill + 12px inset + safe area, plus room. */
+   now scrolls must end above it: 56px pill + 12px inset + safe area, plus room.
+   Only for the user who actually has that pill (blind mode). This used to apply to
+   every page for every user, which is the 104px band of empty field that sat under
+   the content on every screen and read as dead space. */
 @media (max-width: 767px) {
-  .rf-field-page:not([class*=" overflow-hidden"], [class^="overflow-hidden"]) {
+  .has-voice-pill .rf-field-page:not([class*=" overflow-hidden"], [class^="overflow-hidden"]) {
     padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
@@ -2515,4 +2681,101 @@ html.dark .rf-field-page :is(div, section, article, aside, form, ul, li):is(
     [class*="text-slate-300"], [class*="text-slate-400"]
   ):not([class*=" bg-"] *, [class^="bg-"] *) {
   color: inherit !important;
+}
+
+
+/* ==========================================================================
+   RAFIQI VISUAL POLISH — PREMIUM MIDNIGHT / BALANCED BLUE
+   Scoped to the shared page field, cards and chrome. No layout or IA changes.
+   ========================================================================== */
+
+/* One quiet blue identity in both themes; remove the legacy indigo/violet wash. */
+.rf-field {
+  background-color: #F3F7FC !important;
+  background-image:
+    radial-gradient(90% 70% at 8% 0%, rgba(39, 137, 216, 0.10) 0%, transparent 72%),
+    radial-gradient(80% 65% at 100% 100%, rgba(23, 105, 170, 0.07) 0%, transparent 72%),
+    linear-gradient(155deg, #F3F7FC 0%, #EDF4FB 55%, #EAF2FA 100%) !important;
+}
+
+.dark .rf-field {
+  background-color: #0B1220 !important;
+  background-image:
+    radial-gradient(100% 75% at 8% 0%, rgba(39, 137, 216, 0.18) 0%, transparent 70%),
+    radial-gradient(85% 70% at 100% 100%, rgba(13, 71, 120, 0.16) 0%, transparent 72%),
+    linear-gradient(155deg, #0B1220 0%, #101C2D 54%, #0D1B2B 100%) !important;
+}
+
+/* The home and tool cards share one deliberate surface hierarchy. */
+.rf-card-glass.rf-card-glass.rf-card-glass,
+.rf-card-surface.rf-card-surface.rf-card-surface {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  background-image: none !important;
+  color: #0B1220 !important;
+  border: 1px solid rgba(207, 220, 235, 0.92) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 10px 24px -16px rgba(15, 23, 42, 0.18) !important;
+  backdrop-filter: none;
+}
+
+.dark .rf-card-glass.rf-card-glass.rf-card-glass,
+.dark .rf-card-surface.rf-card-surface.rf-card-surface {
+  background-color: rgba(21, 34, 56, 0.97) !important;
+  background-image: none !important;
+  color: #F4F7FC !important;
+  border: 1px solid #29394F !important;
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.62), 0 1px 2px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Rafiqi blue replaces the inherited violet gradient on primary actions and icon tiles. */
+.rf-accent-solid {
+  background-color: #1769AA !important;
+  background-image: linear-gradient(135deg, #1769AA 0%, #0D4778 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.rf-accent-glyph {
+  background-color: #2789D8 !important;
+  background-image: linear-gradient(135deg, #1769AA 0%, #2789D8 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* Chrome controls: crisp in light mode, quiet navy glass in dark mode. */
+.rf-chrome-glass {
+  --rf-ctl-glass: rgba(255, 255, 255, 0.96);
+  --rf-ctl-ink: #0B1220;
+  --rf-ctl-edge: rgba(23, 52, 82, 0.16);
+  --rf-ctl-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 16px -12px rgba(15, 23, 42, 0.18);
+}
+
+.dark .rf-chrome-glass {
+  --rf-ctl-glass: rgba(16, 26, 42, 0.96);
+  --rf-ctl-ink: #F4F7FC;
+  --rf-ctl-edge: rgba(166, 212, 250, 0.18);
+  --rf-ctl-shadow: 0 4px 14px -10px rgba(0, 0, 0, 0.72);
+}
+
+/* Clear keyboard focus without the old amber halo. */
+.rf-field-page :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid #7CC4F2 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(39, 137, 216, 0.22) !important;
+}
+
+/* Motion remains restrained and respects the user's reduced-motion setting. */
+@media (prefers-reduced-motion: no-preference) {
+  .rf-card-glass,
+  .rf-card-surface,
+  .rf-chrome-glass :is(button, a) {
+    transition-property: background-color, border-color, box-shadow, color, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-card-glass,
+  .rf-card-surface,
+  .rf-chrome-glass :is(button, a) {
+    transition-duration: 0.01ms !important;
+  }
 }

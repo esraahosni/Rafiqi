@@ -56,8 +56,8 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
               <Icon className="w-6 h-6" />
             </div>
             <div className="min-w-0">
-              <div className="text-3xl font-black text-white leading-none">{value}</div>
-              <div className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide mt-1.5 [overflow-wrap:normal] [word-break:normal]">{label}</div>
+              <div className="text-3xl font-black text-main leading-none">{value}</div>
+              <div className="text-[11px] sm:text-xs font-bold text-sub uppercase tracking-wide mt-1.5 [overflow-wrap:normal] [word-break:normal]">{label}</div>
             </div>
           </div>
         ))}
@@ -66,7 +66,7 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Cognitive Stage Breakdown */}
         <div className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-6">
-          <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
+          <h3 className="text-sm font-black text-main uppercase tracking-tight mb-4 flex items-center gap-2">
             <Brain className="w-4 h-4 text-[#4B9FE1]" /> {t('Cognitive Stages', 'المستويات الدراسية')}
           </h3>
           <div className="space-y-3.5">
@@ -77,11 +77,11 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
               return (
                 <div key={lvl} className="space-y-1.5">
                   <div className="flex justify-between text-xs font-bold">
-                    <span className="text-slate-200">{isArabic ? (LEVEL_AR[lvl] || lvl) : t(lvl, lvl)}</span>
-                    <span className="text-slate-400 font-mono">{count} ({pct}%)</span>
+                    <span className="text-main">{isArabic ? (LEVEL_AR[lvl] || lvl) : t(lvl, lvl)}</span>
+                    <span className="text-sub font-mono">{count} ({pct}%)</span>
                   </div>
                   <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#1769AA] rounded-full transition-all" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-rafiqi-primary rounded-full transition-all" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
@@ -91,7 +91,7 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
 
         {/* Language Preferences */}
         <div className="backdrop-blur-xl bg-[#082344]/70 border border-[#16395E]/60 shadow-2xl rounded-3xl p-6">
-          <h3 className="text-sm font-black text-white uppercase tracking-tight mb-4 flex items-center gap-2">
+          <h3 className="text-sm font-black text-main uppercase tracking-tight mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" /> {t('Language Preferences', 'تفضيلات اللغة')}
           </h3>
           <div className="space-y-3.5">
@@ -101,8 +101,8 @@ export default function AdminAnalyticsTab({ users, isArabic = false }: AdminAnal
               return (
                 <div key={lang} className="space-y-1.5">
                   <div className="flex justify-between text-xs font-bold">
-                    <span className="text-slate-200">{isArabic ? (LANG_AR[lang] || lang) : lang}</span>
-                    <span className="text-slate-400 font-mono">{count} ({pct}%)</span>
+                    <span className="text-main">{isArabic ? (LANG_AR[lang] || lang) : lang}</span>
+                    <span className="text-sub font-mono">{count} ({pct}%)</span>
                   </div>
                   <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${pct}%` }} />

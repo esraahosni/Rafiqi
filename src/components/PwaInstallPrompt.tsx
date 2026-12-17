@@ -140,29 +140,29 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
       role="alert"
       aria-live="polite"
       aria-label={L('Install Rafiqi Application', 'تثبيت تطبيق رفيقي')}
-      className="rf-card-surface fixed bottom-24 start-4 end-4 sm:start-auto sm:end-6 max-w-md z-50 rounded-3xl p-5 transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
+      className="rf-card-surface relative mx-auto my-4 w-[calc(100%-2rem)] max-w-md z-50 rounded-3xl p-5 transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
     >
       <div className="flex items-start gap-3.5">
-        <div className="p-3 bg-[#1769AA]/15 text-sky-400 rounded-2xl shrink-0 mt-0.5 border border-sky-400/20">
+        <div className="p-3 bg-rafiqi-primary/15 text-sky-400 rounded-2xl shrink-0 mt-0.5 border border-sky-400/20">
           <Smartphone className="w-6 h-6" />
         </div>
 
         <div className="flex-1 text-start">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-black text-white flex items-center gap-1.5">
+            <h3 className="text-sm font-black text-main flex items-center gap-1.5">
               <span>{L('Install Rafiqi on Phone', 'تثبيت رفيقي على هاتفك')}</span>
               <Sparkles className="w-3.5 h-3.5 text-sky-400" />
             </h3>
             <button
               onClick={handleDismiss}
-              className="text-slate-400 hover:text-white p-1 rounded-xl hover:bg-[#16395E] transition-colors"
+              className="text-sub hover:text-main p-1 rounded-xl hover:bg-[#16395E] transition-colors"
               aria-label={L('Close install banner', 'إغلاق نافذة التثبيت')}
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+          <p className="text-xs text-sub mt-1 leading-relaxed">
             {L(
               'Add Rafiqi to your home screen for quick offline access, full-screen study mode, and seamless assistive tools.',
               'أضف رفيقي لشاشتك الرئيسية لتجربة أسرع، استخدام مريح بدون إنترنت، ووصول فوري لأدوات الإتاحة.'
@@ -171,22 +171,22 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
 
           {/* iOS Safari Guided Steps */}
           {isIosDevice ? (
-            <div className="mt-3.5 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs text-slate-200">
+            <div className="mt-3.5 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs text-main">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1769AA]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">1</span>
+                <span className="w-5 h-5 rounded-full bg-rafiqi-primary/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">1</span>
                 <span className="flex items-center gap-1">
                   {L('Tap Safari Share button', 'اضغط زر المشاركة في سفاري')} <Share2 className="w-3.5 h-3.5 text-sky-400 inline" />
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1769AA]/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">2</span>
+                <span className="w-5 h-5 rounded-full bg-rafiqi-primary/20 text-sky-400 text-xs font-black flex items-center justify-center shrink-0">2</span>
                 <span className="flex items-center gap-1">
                   {L('Select "Add to Home Screen"', 'اختر "إضافة إلى الشاشة الرئيسية"')} <PlusSquare className="w-3.5 h-3.5 text-sky-400 inline" />
                 </span>
               </div>
               <button
                 onClick={handleDismiss}
-                className="w-full mt-2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all"
+                className="w-full mt-2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-main text-xs font-bold transition-all"
               >
                 {L('Got it', 'فهمت ذلك')}
               </button>
@@ -205,7 +205,7 @@ export default function PwaInstallPrompt({ language }: PwaInstallPromptProps) {
 
               <button
                 onClick={handleDismiss}
-                className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition-all"
+                className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sub hover:text-main text-xs font-bold transition-all"
               >
                 {L('Not now', 'ليس الآن')}
               </button>

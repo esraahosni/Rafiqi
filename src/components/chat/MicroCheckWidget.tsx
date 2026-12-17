@@ -91,28 +91,28 @@ export default function MicroCheckWidget({
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      className="my-5 p-5 rounded-3xl bg-[#0A203A]/95 border border-[#0D2542]/70 ring-1 ring-[#0A96A5]/10 shadow-2xl backdrop-blur-xl relative overflow-hidden transition-all text-slate-100"
+      className="my-5 p-5 rounded-3xl surface-page/95 border border-[#0D2542]/70 ring-1 ring-[#0A96A5]/10 shadow-2xl backdrop-blur-xl relative overflow-hidden transition-all text-main"
     >
       {/* Decorative ambient gradient */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-[#0D2542]/30 rounded-full blur-2xl pointer-events-none -z-0" />
+      <div className="absolute top-0 right-0 w-32 h-32 surface-card/30 rounded-full blur-2xl pointer-events-none -z-0" />
 
       {/* Header */}
       <div className="flex items-center justify-between gap-3 mb-3 border-b border-[#0D2542]/50 pb-3 relative z-10">
-        <div className="flex items-center gap-2 text-[#0A96A5]">
-          <Brain className="w-4 h-4 text-[#0A96A5] animate-pulse" />
+        <div className="flex items-center gap-2 text-accent">
+          <Brain className="w-4 h-4 text-accent animate-pulse" />
           <span className="text-xs font-black uppercase tracking-wider">
             {isAr ? 'فحص سريع للفهم (1-Click Check)' : isFr ? 'Vérification Rapide (1-Clic)' : 'Quick Comprehension Check (1-Click)'}
           </span>
         </div>
         {badgeText && (
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#0D2542]/40 border border-[#0A96A5]/30 text-[#0A96A5]">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-xl surface-card/40 border border-[#0A96A5]/30 text-accent">
             {badgeText}
           </span>
         )}
       </div>
 
       {/* Question */}
-      <p className="text-sm font-bold text-white mb-4 leading-relaxed relative z-10">
+      <p className="text-sm font-bold text-main mb-4 leading-relaxed relative z-10">
         {data.question}
       </p>
 
@@ -122,14 +122,14 @@ export default function MicroCheckWidget({
           const isThisSelected = selectedIndex === idx;
           const isThisCorrect = idx === data.correctIndex;
 
-          let btnStyles = 'bg-[#150917] border-[#0D2542]/60 text-slate-200 hover:border-[#0A96A5]/50 hover:bg-[#1A0C1D]';
+          let btnStyles = 'bg-[#150917] border-[#0D2542]/60 text-main hover:border-[#0A96A5]/50 hover:bg-[#1A0C1D]';
           if (submitted) {
             if (isThisCorrect) {
               btnStyles = 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300 font-bold shadow-lg shadow-emerald-500/10';
             } else if (isThisSelected) {
               btnStyles = 'bg-rose-500/20 border-rose-500/60 text-rose-300 font-bold';
             } else {
-              btnStyles = 'bg-[#150917]/40 border-[#0D2542]/40 text-slate-500 opacity-60';
+              btnStyles = 'bg-[#150917]/40 border-[#0D2542]/40 text-sub opacity-60';
             }
           }
 
@@ -161,7 +161,7 @@ export default function MicroCheckWidget({
             ) : (
               <AlertCircle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
             )}
-            <p className={isCorrect ? 'text-emerald-300' : 'text-slate-300'}>
+            <p className={isCorrect ? 'text-emerald-300' : 'text-sub'}>
               {data.explanation}
             </p>
           </div>

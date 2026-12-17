@@ -80,8 +80,8 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
   };
 
   return (
-    <div className="rf-field-page w-full h-full overflow-y-auto custom-scrollbar p-4 md:p-8">
-      <div className="max-w-5xl mx-auto space-y-5 pb-24">
+    <div className="rf-field-page page-fill w-full h-full overflow-y-auto custom-scrollbar p-4 md:p-8">
+      <div className="max-w-5xl mx-auto space-y-5 pb-8">
         {/* Header */}
         <div className="flex items-center gap-3">
           {onNavigateBack && (
@@ -90,7 +90,7 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
               onClick={onNavigateBack}
               aria-label={L("Back to Dashboard Hub", "الرجوع للوحة الميزات الرئيسية")}
               title={L("Back to Dashboard Hub", "الرجوع للوحة الميزات الرئيسية")}
-              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl bg-[#0E0610] hover:bg-slate-800 border border-[#4A1224]/60 text-slate-300 hover:text-white transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl bg-[#0E0610] hover:bg-slate-800 border border-[#4A1224]/60 text-sub hover:text-main transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
               <span className="text-xs font-bold">{L("Back", "رجوع")}</span>
@@ -120,8 +120,8 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
             <div key={label} className="bg-[#0E0610]/95 border border-[#4A1224]/60 shadow-lg backdrop-blur-md rounded-2xl p-4 flex items-center gap-3">
               <div className={`p-2.5 rounded-xl ${cls}`}><Icon className="w-5 h-5" /></div>
               <div>
-                <div className="text-2xl font-black text-slate-900 dark:text-white leading-none tabular-nums">{value}</div>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">{label}</div>
+                <div className="text-2xl font-black text-slate-900 dark:text-main leading-none tabular-nums">{value}</div>
+                <div className="text-xs font-bold text-sub uppercase tracking-widest mt-1">{label}</div>
               </div>
             </div>
           ))}
@@ -137,7 +137,7 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
             <div className="md:overflow-x-auto">
               <table className="w-full text-start border-collapse max-md:block">
                 <thead className="max-md:hidden">
-                  <tr className="bg-[#080409]/80 text-xs uppercase font-black tracking-widest text-slate-400 border-b border-[#4A1224]/60">
+                  <tr className="bg-[#080409]/80 text-xs uppercase font-black tracking-widest text-sub border-b border-[#4A1224]/60">
                     <th className="p-4 text-start">{L("User", "المستخدم")}</th>
                     <th className="p-4 text-start">{L("Disability", "نوع الإعاقة")}</th>
                     <th className="p-4 text-start">{L("Mode", "الوضع")}</th>
@@ -146,7 +146,7 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
                     <th className="p-4 text-end">{L("Contact", "تواصل")}</th>
                   </tr>
                 </thead>
-                <tbody className="text-sm font-medium text-slate-200 divide-y divide-slate-800/60 max-md:block">
+                <tbody className="text-sm font-medium text-main divide-y divide-slate-800/60 max-md:block">
                   {members.length > 0 ? members.map((u) => {
                     const d = daysSinceActive(u);
                     const idle = d >= 14 && d !== Infinity;
@@ -154,29 +154,29 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
                       <tr key={u.uid} className={(idle ? "bg-sky-500/5 hover:bg-white/[0.02]" : "hover:bg-white/[0.02]") + " max-md:block max-md:border-b max-md:border-[#4A1224]/60"}>
                         <td className="p-4 font-bold text-slate-900 dark:text-white max-md:block max-md:!py-2">{u.name || u.email?.split('@')[0] || L("Unnamed", "بدون اسم")}</td>
                         <td className="p-4 max-md:block max-md:!py-2">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-[#150917]/80 text-slate-200 border border-[#4A1224]/50/50">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-[#150917]/80 text-main border border-[#4A1224]/50/50">
                             <Eye className="w-3.5 h-3.5 text-[#38BDF8]" /> {L("Visual", "بصري")}
                           </span>
                         </td>
-                        <td className="p-4 text-xs font-bold text-slate-400 max-md:block max-md:!py-2">{u.accessibilityMode ? L("Visual", "بصري") : '—'}</td>
+                        <td className="p-4 text-xs font-bold text-sub max-md:block max-md:!py-2">{u.accessibilityMode ? L("Visual", "بصري") : '—'}</td>
                         <td className="p-4 max-md:block max-md:!py-2">
                           {d <= 7 ? (
                             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-emerald-400">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> {L("Active", "نشط")}
                             </span>
                           ) : d === Infinity ? (
-                            <span className="text-xs font-black uppercase text-slate-500">{L("Never", "لم يبدأ")}</span>
+                            <span className="text-xs font-black uppercase text-sub">{L("Never", "لم يبدأ")}</span>
                           ) : (
                             <span className="text-xs font-black uppercase text-sky-400 tabular-nums">
                               {Math.floor(d)} {L("d idle", "يوم خمول")}
                             </span>
                           )}
                         </td>
-                        <td className="p-4 text-xs font-bold text-slate-400 max-md:block max-md:!py-2">{formatDate(lastActiveIso(u))}</td>
+                        <td className="p-4 text-xs font-bold text-sub max-md:block max-md:!py-2">{formatDate(lastActiveIso(u))}</td>
                         <td className="p-4 text-end max-md:block max-md:!py-2">
                           <a
                             href={`mailto:${u.email}`}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-colors border border-[#4A1224]/50"
+                            className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-main text-xs font-bold uppercase tracking-widest rounded-xl transition-colors border border-[#4A1224]/50"
                           >
                             <Mail className="w-3 h-3" /> {L("Email", "إيميل")}
                           </a>
@@ -185,7 +185,7 @@ export default function OrgDashboard({ profile, onNavigateBack }: OrgDashboardPr
                     );
                   }) : (
                     <tr>
-                      <td colSpan={6} className="p-10 text-center text-slate-500 font-medium">
+                      <td colSpan={6} className="p-10 text-center text-sub font-medium">
                         {L(`No users have joined with the ${org} code yet.`, `لسه مفيش مستخدمين سجّلوا بكود ${org}.`)}
                       </td>
                     </tr>

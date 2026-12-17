@@ -96,7 +96,7 @@ export default function ChatContextPanel({
         );
       case 'arxiv':
         return (
-          <div className="w-5 h-5 rounded-xl bg-[#16395E]/40 border border-[#0A96A5]/30 flex items-center justify-center text-[#0A96A5]">
+          <div className="w-5 h-5 rounded-xl bg-[#16395E]/40 border border-[#0A96A5]/30 flex items-center justify-center text-accent">
             <FileText className="w-3 h-3" />
           </div>
         );
@@ -112,7 +112,7 @@ export default function ChatContextPanel({
   return (
     <aside 
       aria-label={localize(profile.language, 'Context & Research Citations', 'السياق والاستشهادات البحثية')}
-      className="w-72 lg:w-80 shrink-0 h-full bg-[#0D2542] border-l border-[rgba(72,139,190,0.22)] backdrop-blur-2xl flex flex-col justify-between p-4 z-20 transition-all select-none overflow-y-auto custom-scrollbar relative"
+      className="w-72 lg:w-80 shrink-0 h-full surface-card border-l border-[rgba(72,139,190,0.22)] backdrop-blur-2xl flex flex-col justify-between p-4 z-20 transition-all select-none overflow-y-auto custom-scrollbar relative"
     >
       {/* Collapsible Edge Arrow Button Pinned to Border */}
       {onClose && (
@@ -121,7 +121,7 @@ export default function ChatContextPanel({
           onClick={onClose}
           aria-label={localize(profile.language, 'Collapse Context', 'طي لوحة المصادر')}
           title={localize(profile.language, 'Collapse Context Panel', 'طي لوحة المصادر')}
-          className="hidden xl:flex absolute -start-3.5 top-1/2 -translate-y-1/2 z-30 w-7 h-12 bg-[#0A203A] border border-[#16395E]/70 hover:border-[#0A96A5]/50 rounded-s-xl items-center justify-center text-slate-400 hover:text-[#0A96A5] shadow-xl transition-all active:scale-95 group cursor-pointer"
+          className="hidden xl:flex absolute -start-3.5 top-1/2 -translate-y-1/2 z-30 w-7 h-12 surface-page border border-[#16395E]/70 hover:border-[#0A96A5]/50 rounded-s-xl items-center justify-center text-sub hover:text-accent shadow-xl transition-all active:scale-95 group cursor-pointer"
         >
           <ChevronRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
         </button>
@@ -131,14 +131,14 @@ export default function ChatContextPanel({
         {/* Header */}
         <div className="flex items-center justify-between pb-2 border-b border-[#16395E]/50">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-xl bg-[#16395E]/40 border border-[#0A96A5]/40 text-[#0A96A5] shadow-sm">
+            <div className="p-1.5 rounded-xl bg-[#16395E]/40 border border-[#0A96A5]/40 text-accent shadow-sm">
               <Compass className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-100 flex items-center gap-1.5">
+              <h3 className="text-xs font-black uppercase tracking-wider text-main flex items-center gap-1.5">
                 {localize(profile.language, 'Context & Citations', 'السياق والمصادر')}
               </h3>
-              <p className="text-xs text-[#0A96A5]/80 font-semibold">
+              <p className="text-xs text-accent/80 font-semibold">
                 {localize(profile.language, 'Live Grounding Sources', 'مصادر التوثيق الحية')}
               </p>
             </div>
@@ -148,7 +148,7 @@ export default function ChatContextPanel({
               onClick={onClose}
               aria-label={localize(profile.language, 'Close Context', 'إغلاق لوحة المصادر')}
               title={localize(profile.language, 'Collapse Context Panel', 'طي لوحة المصادر')}
-              className="p-1.5 text-slate-400 hover:text-[#0A96A5] hover:bg-[#16395E]/30 rounded-xl transition-all"
+              className="p-1.5 text-sub hover:text-accent hover:bg-[#16395E]/30 rounded-xl transition-all"
             >
               <ChevronRight className="w-4 h-4 rtl:rotate-180" />
             </button>
@@ -157,7 +157,7 @@ export default function ChatContextPanel({
 
         {/* Citation Source Cards */}
         <div className="space-y-2">
-          <div className="text-xs font-black uppercase tracking-wider text-[#0A96A5] px-1">
+          <div className="text-xs font-black uppercase tracking-wider text-accent px-1">
             {localize(profile.language, 'Grounding & Evidence', 'المراجع والأدلة')}
           </div>
 
@@ -166,20 +166,20 @@ export default function ChatContextPanel({
               key={source.id}
               onClick={() => onCiteSource(source)}
               title={localize(profile.language, 'Click to ground explanation with this source', 'اضغط لتوثيق الشرح من هذا المصدر')}
-              className="p-3 rounded-xl bg-[#0A203A]/90 border border-[#16395E]/50 hover:border-[#0A96A5]/50 hover:bg-[#1A232E] transition-all cursor-pointer group shadow-sm"
+              className="p-3 rounded-xl surface-page/90 border border-[#16395E]/50 hover:border-[#0A96A5]/50 hover:bg-[#1A232E] transition-all cursor-pointer group shadow-sm"
             >
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-2">
                   {getSourceIcon(source.type)}
-                  <span className="text-xs font-bold text-slate-200 group-hover:text-[#0A96A5] transition-colors">
+                  <span className="text-xs font-bold text-main group-hover:text-accent transition-colors">
                     {source.name}
                   </span>
                 </div>
-                <span className="text-xs font-black uppercase px-2 py-0.5 rounded-full bg-[#2D0B16] border border-[#16395E]/60 text-[#0A96A5] shrink-0">
+                <span className="text-xs font-black uppercase px-2 py-0.5 rounded-full bg-[#2D0B16] border border-[#16395E]/60 text-accent shrink-0">
                   {source.tag}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 leading-snug line-clamp-2 ps-7">
+              <p className="text-xs text-sub leading-snug line-clamp-2 ps-7">
                 {source.description}
               </p>
             </div>
@@ -189,23 +189,23 @@ export default function ChatContextPanel({
 
       {/* Bottom Knowledge Map Progress Card */}
       <div className="mt-4 pt-4 border-t border-[#16395E]/50">
-        <div className="bg-[#0A203A]/90 border border-[#16395E]/60 rounded-2xl p-3.5 shadow-xl backdrop-blur-xl space-y-3">
+        <div className="surface-page/90 border border-[#16395E]/60 rounded-2xl p-3.5 shadow-xl backdrop-blur-xl space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[#0A96A5]" />
+            <span className="text-xs font-black uppercase tracking-wider text-sub flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-accent" />
               {localize(profile.language, 'Knowledge Map Progress', 'تقدم خارطة المعرفة')}
             </span>
-            <span className="text-xs font-mono font-black text-[#0A96A5]">
+            <span className="text-xs font-mono font-black text-accent">
               {masteredConcepts > 0 ? `+${masteredConcepts} Mastered` : 'Live Grounding'}
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+            <div className="flex items-center justify-between text-xs font-semibold text-sub">
               <span>{localize(profile.language, 'Curriculum Mastery', 'إتقان المنهج')}</span>
-              <span className="font-mono text-[#0A96A5] font-bold">{curriculumMastery}%</span>
+              <span className="font-mono text-accent font-bold">{curriculumMastery}%</span>
             </div>
-            <div className="w-full bg-[#0D2542] rounded-full h-2 overflow-hidden border border-[#16395E]/50">
+            <div className="w-full surface-card rounded-full h-2 overflow-hidden border border-[#16395E]/50">
               <div 
                 className="h-full bg-gradient-to-r from-[#16395E] via-[#1769AA] to-[#0A96A5] rounded-full transition-all duration-500"
                 style={{ width: `${Math.max(curriculumMastery, 2)}%` }}
@@ -214,15 +214,15 @@ export default function ChatContextPanel({
           </div>
 
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <div className="flex items-center gap-2 p-2 bg-[#0D2542] border border-[#16395E]/50 rounded-xl">
+            <div className="flex items-center gap-2 p-2 surface-card border border-[#16395E]/50 rounded-xl">
               <div className="w-2 h-2 rounded-full bg-[#0A96A5] animate-pulse" />
-              <div className="text-xs text-slate-300 font-semibold truncate">
+              <div className="text-xs text-sub font-semibold truncate">
                 {totalConcepts > 0 ? `${masteredConcepts}/${totalConcepts} Mastered` : `${masteredConcepts} Mastered`}
               </div>
             </div>
-            <div className="flex items-center gap-2 p-2 bg-[#0D2542] border border-[#16395E]/50 rounded-xl">
+            <div className="flex items-center gap-2 p-2 surface-card border border-[#16395E]/50 rounded-xl">
               <div className="w-2 h-2 rounded-full bg-sky-400" />
-              <div className="text-xs text-slate-300 font-semibold truncate">
+              <div className="text-xs text-sub font-semibold truncate">
                 {retentionRate > 0 ? `${retentionRate}% Retention` : '4 Verified Sources'}
               </div>
             </div>

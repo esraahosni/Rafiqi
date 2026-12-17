@@ -178,7 +178,7 @@ export default function ParentalConsentModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ duration: 0.2 }}
-        className="w-full max-w-xl rounded-3xl bg-[#0E0610] border border-[#4A1224] p-5 sm:p-7 shadow-2xl relative text-start text-white my-auto max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-xl rounded-3xl bg-[#0E0610] border border-[#4A1224] p-5 sm:p-7 shadow-2xl relative text-start text-main my-auto max-h-[90vh] overflow-y-auto"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#4A1224]/60 pb-4 mb-4">
@@ -188,14 +188,14 @@ export default function ParentalConsentModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 id="consent-title" className="text-base sm:text-lg font-black text-white">
+                <h2 id="consent-title" className="text-base sm:text-lg font-black text-main">
                   {isAr ? 'بوابة موافقة ولي الأمر الرسمية' : L('Parental & Guardian Consent Gate')}
                 </h2>
                 <span className="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-sky-400/10 text-sky-300 border border-sky-400/70">
                   COPPA / GDPR-K
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-sub mt-0.5">
                 {isAr
                   ? 'حماية بيانات الأطفال والتحقق من موافقة ولي الأمر قبل تفعيل المستشعرات'
                   : L('Verifiable parental consent required before activating sensors or cameras')}
@@ -206,7 +206,7 @@ export default function ParentalConsentModal({
             type="button"
             onClick={onCancel}
             aria-label={isAr ? 'إغلاق نافذة موافقة ولي الأمر' : L('Close parental consent modal')}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl hover:bg-white/5 text-slate-400 hover:text-white transition-colors focus-visible:ring-3 focus-visible:ring-[#38BDF8] focus:outline-none cursor-pointer"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl hover:bg-white/5 text-sub hover:text-main transition-colors focus-visible:ring-3 focus-visible:ring-[#38BDF8] focus:outline-none cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -215,7 +215,7 @@ export default function ParentalConsentModal({
         {/* Security / Privacy Assurance Notice */}
         <div className="p-3.5 rounded-2xl bg-[#150917] border border-sky-400/70 mb-4 flex items-start gap-3">
           <Lock className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="text-xs text-slate-300 leading-relaxed space-y-1">
+          <div className="text-xs text-sub leading-relaxed space-y-1">
             <p className="font-bold text-sky-200">
               {isAr ? 'خصوصية فائقة بدون تخزين للصور أو الفيديو' : L('Zero-Storage On-Device Processing')}
             </p>
@@ -231,7 +231,7 @@ export default function ParentalConsentModal({
           {/* Guardian Identity Fields */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="parent-full-name" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="parent-full-name" className="block text-xs font-semibold text-sub mb-1">
                 {isAr ? 'اسم ولي الأمر / الوصي الكامل *' : L('Parent / Guardian Full Name *')}
               </label>
               <input
@@ -241,11 +241,11 @@ export default function ParentalConsentModal({
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
                 placeholder={isAr ? 'مثال: أحمد محمد' : L('e.g., John Doe')}
-                className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224] text-white focus:outline-none focus:border-sky-400 text-sm focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224] text-main focus:outline-none focus:border-sky-400 text-sm focus-visible:ring-2 focus-visible:ring-sky-400"
               />
             </div>
             <div>
-              <label htmlFor="parent-verified-email" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="parent-verified-email" className="block text-xs font-semibold text-sub mb-1">
                 {isAr ? 'البريد الإلكتروني لولي الأمر *' : L('Parent Verified Email *')}
               </label>
               <input
@@ -255,13 +255,13 @@ export default function ParentalConsentModal({
                 value={parentEmail}
                 onChange={(e) => setParentEmail(e.target.value)}
                 placeholder={isAr ? 'parent@example.com' : L('parent@example.com')}
-                className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224] text-white focus:outline-none focus:border-sky-400 text-sm focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="min-h-[48px] w-full px-4 py-2.5 rounded-xl bg-[#080409] border border-[#4A1224] text-main focus:outline-none focus:border-sky-400 text-sm focus-visible:ring-2 focus-visible:ring-sky-400"
               />
             </div>
           </div>
 
           <div>
-            <span id="relationship-group-label" className="block text-xs font-semibold text-slate-300 mb-1">
+            <span id="relationship-group-label" className="block text-xs font-semibold text-sub mb-1">
               {isAr ? 'الصفة القانونية / صلة القرابة' : L('Legal Relationship')}
             </span>
             <div role="radiogroup" aria-labelledby="relationship-group-label" className="grid grid-cols-3 gap-2">
@@ -279,7 +279,7 @@ export default function ParentalConsentModal({
                   className={`py-2 px-2.5 rounded-xl border text-center transition-all focus-visible:ring-2 focus-visible:ring-sky-400 focus:outline-none ${
                     relationship === item.id
                       ? 'border-sky-400 bg-sky-400/10 text-sky-300 font-bold'
-                      : 'border-[#4A1224]/60 bg-[#080409] text-slate-400 hover:text-white'
+                      : 'border-[#4A1224]/60 bg-[#080409] text-sub hover:text-white'
                   }`}
                 >
                   {isAr ? item.labelAr : L(item.labelEn)}
@@ -290,7 +290,7 @@ export default function ParentalConsentModal({
 
           {/* Scopes Selection */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-2">
+            <label className="block text-xs font-semibold text-sub mb-2">
               {isAr ? 'صلاحيات الحساسات المعتمدة من ولي الأمر:' : L('Authorized Sensor Permissions:')}
             </label>
             <div className="space-y-2">
@@ -303,7 +303,7 @@ export default function ParentalConsentModal({
                   className="rounded text-sky-500 focus:ring-0 bg-[#150917] border-[#4A1224]"
                 />
                 <Camera className="w-4 h-4 text-sky-400 shrink-0" />
-                <span className="text-slate-200">
+                <span className="text-main">
                   {isAr
                     ? 'الكاميرا ومعالم الوجه (تتبع الإيماءات والرمش محلياً)'
                     : L('Camera & facial landmarks (on-device gesture tracking)')}
@@ -319,7 +319,7 @@ export default function ParentalConsentModal({
                   className="rounded text-sky-500 focus:ring-0 bg-[#150917] border-[#4A1224]"
                 />
                 <Mic className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="text-slate-200">
+                <span className="text-main">
                   {isAr
                     ? 'الميكروفون (تحليل الترددات الصوتية والأصوات التكيفية)'
                     : L('Microphone (adaptive vocal sound frequency analysis)')}
@@ -335,7 +335,7 @@ export default function ParentalConsentModal({
                   className="rounded text-sky-500 focus:ring-0 bg-[#150917] border-[#4A1224]"
                 />
                 <Eye className="w-4 h-4 text-cyan-400 shrink-0" />
-                <span className="text-slate-200">
+                <span className="text-main">
                   {isAr
                     ? 'تتبع حركة بؤبؤ العين والتثبيت (Eye-Gaze Navigation)'
                     : L('Gaze tracking & dwell calibration (Eye-Gaze Navigation)')}
@@ -351,7 +351,7 @@ export default function ParentalConsentModal({
                   className="rounded text-sky-500 focus:ring-0 bg-[#150917] border-[#4A1224]"
                 />
                 <Sparkles className="w-4 h-4 text-purple-400 shrink-0" />
-                <span className="text-slate-200">
+                <span className="text-main">
                   {isAr
                     ? 'المساعد التعليمي التكيفي بالذكاء الاصطناعي'
                     : L('Adaptive educational tutoring with AI models')}
@@ -384,14 +384,14 @@ export default function ParentalConsentModal({
             <button
               type="button"
               onClick={onCancel}
-              className="min-h-[48px] px-4 py-2.5 rounded-xl border border-[#4A1224] text-slate-300 hover:bg-white/5 font-semibold transition-all text-sm focus-visible:ring-2 focus-visible:ring-sky-400 focus:outline-none"
+              className="min-h-[48px] px-4 py-2.5 rounded-xl border border-[#4A1224] text-sub hover:bg-white/5 font-semibold transition-all text-sm focus-visible:ring-2 focus-visible:ring-sky-400 focus:outline-none"
             >
               {isAr ? 'إلغاء' : L('Cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !agreedToTerms}
-              className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white font-black text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all focus-visible:ring-2 focus-visible:ring-sky-400 focus:outline-none"
+              className="min-h-[48px] px-4 py-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white font-black text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all focus-visible:ring-2 focus-visible:ring-sky-400 focus:outline-none"
             >
               <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               <span>

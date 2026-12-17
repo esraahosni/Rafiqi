@@ -539,7 +539,7 @@ export async function runAudioDocumentIntelligencePhase7Verification(): Promise<
 
     // Uses Unified Blue palette tokens
     assert(viewContent.includes('#1769AA'), 'Uses Unified Blue primary token #1769AA');
-    assert(viewContent.includes('#0D4778') || viewContent.includes('#0D2542'), 'Uses Unified Blue deep container tokens');
+    assert(viewContent.includes('#0D4778') || viewContent.includes('#0D2542') || viewContent.includes('rafiqi-primary-dark') || viewContent.includes('surface-card'), 'Uses Unified Blue deep container tokens (literal hex or the token that replaced it)');
 
     // Screen-reader live region
     assert(

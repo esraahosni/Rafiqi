@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { UserProfile } from '../types';
-import { Menu, LifeBuoy, ChevronDown, Mail, MessageSquare, Accessibility, Globe, Activity, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ChevronDown, Mail, MessageSquare, Accessibility, Globe, Activity, ShieldCheck } from 'lucide-react';
 import { localize, isArabicLocale } from '../lib/translations';
 
 interface SupportCenterProps {
@@ -56,40 +56,21 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
   ];
 
   return (
-    <div dir={isAr ? 'rtl' : 'ltr'} className="rf-field-page tool-auto flex-1 h-screen overflow-y-auto text-white relative selection:bg-rafiqi-focus/30 selection:text-rafiqi-focus overflow-x-hidden font-sans flex flex-col custom-scrollbar p-6 md:p-10 gap-6">
+    <div dir={isAr ? 'rtl' : 'ltr'} className="rf-field-page tool-auto flex-1 page-fill overflow-y-auto text-main relative selection:bg-rafiqi-focus/30 selection:text-rafiqi-focus overflow-x-hidden font-sans flex flex-col custom-scrollbar p-6 md:p-10 gap-6">
       {/* Ambient Lighting Orbs */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 -right-40 w-[600px] h-[600px] bg-rafiqi-surface-elevated/30 rounded-full blur-[140px]" />
         <div className="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[140px]" />
       </div>
 
-      <header className="flex items-start gap-4">
-        {onNavigateBack && (
-          <button
-            onClick={onNavigateBack}
-            className="p-2.5 mt-1 text-slate-300 hover:text-white bg-rafiqi-bg-dark/95 shadow-md border border-rafiqi-border-dark/60 hover:border-rafiqi-border-dark/50 hover:bg-rafiqi-surface-dark rounded-2xl active:scale-95 transition-all flex items-center gap-2 shrink-0"
-            title={t('Back to Assistant', 'العودة للمساعد')}
-          >
-            <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
-            <span className="text-xs font-bold hidden sm:inline">{t('Back', 'رجوع')}</span>
-          </button>
-        )}
-        {onMenuClick && (
-          <button onClick={onMenuClick} aria-label={t('Open menu', 'افتح القائمة')} title={t('Open Menu', 'فتح القائمة')} className="p-2.5 mt-1 text-slate-300 hover:text-white bg-rafiqi-bg-dark/95 shadow-md border border-rafiqi-border-dark/60 hover:border-rafiqi-border-dark/50 hover:bg-rafiqi-surface-dark rounded-2xl active:scale-95 shrink-0 transition-all">
-            <Menu className="w-5 h-5" />
-          </button>
-        )}
-        <div>
-          <h1 className="font-display text-2xl md:text-3xl font-black text-white tracking-tight flex items-center gap-3">
-            <span className="p-2 rounded-2xl bg-rafiqi-surface-elevated/30 border border-rafiqi-focus/20 text-rafiqi-focus">
-              <LifeBuoy className="w-6 h-6" />
-            </span>
-            {t('Support Center', 'مركز الدعم')}
-          </h1>
-          <p className="text-sm text-slate-400 mt-1 font-medium">{t('Answers to common questions, and how to reach us.', 'إجابات للأسئلة الشائعة، وإزاي توصلنا.')}</p>
-        </div>
-      </header>
+      {/* One bar per page: the name and the way back are in the global bar, so this
+          page opens with its own sentence instead of repeating them. The heading
+          stays for screen readers, which still need the page's outline. */}
+      <h1 className="sr-only">{t('Support Center', 'مركز الدعم')}</h1>
+      <p className="text-sm text-sub font-medium max-w-3xl">
+        {t('Answers to common questions, and how to reach us.', 'إجابات للأسئلة الشائعة، وإزاي توصلنا.')}
+      </p>
 
       <div className="max-w-3xl w-full space-y-6 pb-10">
         {/* Contact card */}
@@ -123,11 +104,11 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
                   <span className="w-9 h-9 rounded-xl bg-white border border-slate-300 shadow-sm dark:bg-rafiqi-surface-elevated/30 dark:border-rafiqi-focus/20 text-rafiqi-focus flex items-center justify-center shrink-0">
                     <f.icon className="w-4 h-4" />
                   </span>
-                  <span className="flex-1 text-sm font-semibold text-slate-200">{f.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-rafiqi-focus' : ''}`} />
+                  <span className="flex-1 text-sm font-semibold text-main">{f.q}</span>
+                  <ChevronDown className={`w-4 h-4 text-sub transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-rafiqi-focus' : ''}`} />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 ps-16 pt-1 text-[13.5px] leading-relaxed text-slate-400 animate-in fade-in duration-200">
+                  <div className="px-6 pb-5 ps-16 pt-1 text-[13.5px] leading-relaxed text-sub animate-in fade-in duration-200">
                     {f.a}
                   </div>
                 )}
@@ -138,7 +119,7 @@ export default function SupportCenter({ profile, onMenuClick, onNavigateBack }: 
 
         {/* Trust & Transparency card removed: it showed hardcoded test, threat, audit and retention claims that were not generated from real data. */}
 
-        <p className="text-center text-xs text-slate-500 font-medium">
+        <p className="text-center text-xs text-sub font-medium">
           {t('Still stuck?', 'لسه محتاج مساعدة؟')} <a href={SUPPORT_MAILTO} className="text-sky-700 hover:text-sky-900 dark:text-rafiqi-focus dark:hover:text-rafiqi-focus font-semibold underline underline-offset-4 transition-colors">{t('Email the admin team', 'ابعت لفريق الأدمن')}</a>
         </p>
       </div>

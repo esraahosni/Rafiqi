@@ -121,8 +121,8 @@ export default function LiveTextCamera({
 
   return (
     <div className="space-y-3 text-start">
-      <h2 className="text-base font-bold text-[#F8FAFC]">{loc('Live text reading', 'قراءة النص مباشرة')}</h2>
-      <p className="text-xs text-[#A9C4DD]">
+      <h2 className="text-base font-bold text-main">{loc('Live text reading', 'قراءة النص مباشرة')}</h2>
+      <p className="text-xs text-sub">
         {loc(
           'While this is on, one camera picture every few seconds is sent to an AI service to read the text. Pictures are not saved by Rafiqi. Press stop to end it.',
           'طول ما ده شغال، صورة واحدة من الكاميرا كل كام ثانية بتتبعت لخدمة ذكاء اصطناعي عشان تقرأ النص. رفيقي مابيحفظش الصور. دوس إيقاف عشان تنهيه.'
@@ -139,7 +139,7 @@ export default function LiveTextCamera({
         <button
           type="button"
           onClick={begin}
-          className="px-4 py-2.5 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
+          className="px-4 py-2.5 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B9FE1]"
         >
           <Camera className="w-4 h-4" />
           <span>{loc('Start live reading', 'ابدأ القراءة المباشرة')}</span>
@@ -154,16 +154,16 @@ export default function LiveTextCamera({
           <span>{loc('Stop', 'إيقاف')}</span>
         </button>
       )}
-      {running && <p aria-live="polite" className="text-xs text-[#A9C4DD]">{loc(`Reading... pictures sent so far: ${frames}`, `بنقرأ... الصور المبعوتة لحد دلوقتي: ${frames}`)}</p>}
-      {!running && !text && !note && <p className="text-xs text-[#94A3B8]">{loc('Nothing read yet.', 'لسه ماقريناش حاجة.')}</p>}
-      {note && <p role="status" aria-live="polite" className="text-xs text-[#A9C4DD]">{note}</p>}
+      {running && <p aria-live="polite" className="text-xs text-sub">{loc(`Reading... pictures sent so far: ${frames}`, `بنقرأ... الصور المبعوتة لحد دلوقتي: ${frames}`)}</p>}
+      {!running && !text && !note && <p className="text-xs text-sub">{loc('Nothing read yet.', 'لسه ماقريناش حاجة.')}</p>}
+      {note && <p role="status" aria-live="polite" className="text-xs text-sub">{note}</p>}
       {text && (
-        <div className="p-4 rounded-xl bg-[#17355C] border border-[#24476F] space-y-2">
-          <p aria-live="polite" className="text-sm text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">{text}</p>
+        <div className="p-4 rounded-xl surface-raised border border-[#24476F] space-y-2">
+          <p aria-live="polite" className="text-sm text-main leading-relaxed whitespace-pre-wrap">{text}</p>
           <button
             type="button"
             onClick={() => { stopSpeaking(); speak(text, speechLocaleOf(lang)); }}
-            className="px-4 py-2 rounded-xl bg-[#1769AA] hover:bg-[#0D4778] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-rafiqi-primary hover:bg-rafiqi-primary-dark text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
           >
             <Volume2 className="w-4 h-4" />
             <span>{loc('Read again', 'اقرأ تاني')}</span>
