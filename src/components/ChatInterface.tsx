@@ -1930,7 +1930,7 @@ const ChatInterface = React.forwardRef<ChatInterfaceRef, ChatInterfaceProps>(({ 
                         >
                           {m.role === 'user' ? (
                             <div className="space-y-2 max-w-[88%] sm:max-w-[78%]">
-                              <div className="bg-[#112C4F] text-[#F8FAFC] px-5 py-3.5 rounded-2xl rounded-ee-sm text-sm sm:text-[15px] leading-relaxed">
+                              <div className="chat-user-bubble bg-[#112C4F] text-[#F8FAFC] px-5 py-3.5 rounded-2xl rounded-ee-sm text-sm sm:text-[15px] leading-relaxed">
                                 {(m.content || '').split('\n').filter((line) => !/^[Signs:\s*.*]$/i.test(line.trim())).map((line, i) => (
                                   <span key={i} className="block">{line}</span>
                                 ))}

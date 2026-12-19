@@ -204,7 +204,7 @@ export default function MarkdownMessage({
                   />
                 );
               },
-              strong: ({ node, ...p }: any) => <strong className="font-black text-white" {...p} />,
+              strong: ({ node, ...p }: any) => <strong className="font-black text-slate-900 dark:text-white" {...p} />,
               em: ({ node, ...p }: any) => <em className="italic text-slate-300" {...p} />,
               hr: ({ node, ...p }: any) => <hr className="my-4 border-[rgba(72,139,190,0.22)]" {...p} />,
               blockquote: ({ node, ...p }: any) => <blockquote className="border-s-4 border-[#1769AA] bg-[#0A203A]/80 px-4 py-3 rounded-e-2xl italic text-[#F4F7FB] my-4 border border-[rgba(72,139,190,0.22)]" {...p} />,
